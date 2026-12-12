@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "knowledge_version": "aigis-v0.2",
+  "base_version": "aigis-v0.1",
+  "exact_overrides_file": "exact_overrides_v0_2.json",
+  "proper_nouns_file": "proper_nouns_v0_2.json",
+  "pre_rules_file": "pre_rules_v0_2.json",
+  "post_rules_file": "post_rules_v0_2.json"
+}

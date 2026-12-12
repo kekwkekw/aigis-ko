@@ -271,11 +271,27 @@ bool IsWordLeadSpaceCandidate(wchar_t ch) noexcept {
     return (ch >= L'A' && ch <= L'Z') || (ch >= L'a' && ch <= L'z') || (ch >= L'0' && ch <= L'9');
 }
 
-bool StartsWithSingleKoreanParticle(const std::wstring& s, size_t pos) noexcept {
+bool IsBoundSuffix(const std::wstring& text, size_t pos, std::wstring_view suffix) noexcept {
+    return pos <= text.size() && text.compare(pos, suffix.size(), suffix) == 0 &&
+           IsParticleBoundary(text, pos + suffix.size());
+}
+
+bool IsRoEnding(const std::wstring& text, size_t pos) noexcept {
+    return IsBoundSuffix(text, pos, L"로") || IsBoundSuffix(text, pos, L"로부터") ||
+           IsBoundSuffix(text, pos, L"로서") || IsBoundSuffix(text, pos, L"로써") ||
+           IsBoundSuffix(text, pos, L"로는") || IsBoundSuffix(text, pos, L"로도");
+}
+
+bool StartsWithKoreanSuffix(const std::wstring& s, size_t pos) noexcept {
     if (pos >= s.size()) {
         return false;
     }
     const wchar_t c = s[pos];
+    if (IsRoEnding(s, pos) || (c == L'으' && IsRoEnding(s, pos + 1))) return true;
+    for (auto suffix : {L"이에요", L"예요", L"입니다", L"입니까", L"이라서", L"이야",
+                        L"들에게", L"들이", L"들을", L"들과", L"들의", L"들은", L"들"}) {
+        if (IsBoundSuffix(s, pos, suffix)) return true;
+    }
     // Standalone 1-char particles: 의(\uC758), 에(\uC5D0), 와(\uC640), 과(\uACFC), 도(\uB3C4), 만(\uB9CC), 이(\uC774), 가(\uAC00), 은(\uC740), 는(\uB294), 을(\uC744), 를(\uB97C), 로(\uB85C)
     if (c == 0xC758 || c == 0xC5D0 || c == 0xC640 || c == 0xACFC || c == 0xB3C4 ||
         c == 0xB9CC || c == 0xC774 || c == 0xAC00 || c == 0xC740 || c == 0xB294 ||
@@ -338,16 +354,23 @@ bool TryAdjustFollowingParticle(std::wstring& text, size_t particlePos, wchar_t 
         return false;
     }
 
-    // 으로(\uC73C\uB85C) vs 로(\uB85C)
-    if (p0 == 0xC73C && particlePos + 1 < text.size() && text[particlePos + 1] == 0xB85C &&
-        IsParticleBoundary(text, particlePos + 2)) {
+    if (!hasBatchim && IsBoundSuffix(text, particlePos, L"이에요")) {
+        text.replace(particlePos, 3, L"예요");
+        return true;
+    }
+    if (hasBatchim && IsBoundSuffix(text, particlePos, L"예요")) {
+        text.replace(particlePos, 2, L"이에요");
+        return true;
+    }
+    // 으로/로, including compounds such as 소녀로부터 and 보상으로서.
+    if (p0 == 0xC73C && IsRoEnding(text, particlePos + 1)) {
         if (!hasBatchim || isRieul) {
             text.replace(particlePos, 2, 1, 0xB85C);
             return true;
         }
         return false;
     }
-    if (p0 == 0xB85C && IsParticleBoundary(text, particlePos + 1)) {
+    if (p0 == 0xB85C && IsRoEnding(text, particlePos)) {
         if (hasBatchim && !isRieul) {
             const wchar_t euro[2] = {0xC73C, 0xB85C};
             text.replace(particlePos, 1, euro, 2);
@@ -480,6 +503,7 @@ void KnowledgeLayer::Clear() {
     loaded_ = false;
     version_.clear();
     exactOverrides_.clear();
+    standalone_.clear();
     properNouns_.clear();
     preRules_.clear();
     postRules_.clear();
@@ -506,8 +530,11 @@ bool KnowledgeLayer::LoadExactOverridesFile(const std::wstring& path, std::strin
         if (errOut) *errOut = "ExactOverrides parse failed: " + parseErr;
         return false;
     }
-    if (version_.empty()) {
-        version_ = GetStringField(root, "knowledge_version");
+    const auto fileVersion = GetStringField(root, "knowledge_version");
+    if (version_.empty()) version_ = fileVersion;
+    if (fileVersion != version_) {
+        if (errOut) *errOut = "Knowledge version mismatch in " + WideToUtf8(path);
+        return false;
     }
     if (const auto* entriesArr = root.Find("entries")) {
         if (entriesArr->type == JsonValue::Type::Array) {
@@ -548,8 +575,11 @@ bool KnowledgeLayer::LoadProperNounsFile(const std::wstring& path, std::string* 
         if (errOut) *errOut = "ProperNouns parse failed: " + parseErr;
         return false;
     }
-    if (version_.empty()) {
-        version_ = GetStringField(root, "knowledge_version");
+    const auto fileVersion = GetStringField(root, "knowledge_version");
+    if (version_.empty()) version_ = fileVersion;
+    if (fileVersion != version_) {
+        if (errOut) *errOut = "Knowledge version mismatch in " + WideToUtf8(path);
+        return false;
     }
     const auto* entriesArr = root.Find("entries");
     if (!entriesArr || entriesArr->type != JsonValue::Type::Array) {
@@ -585,6 +615,14 @@ bool KnowledgeLayer::LoadProperNounsFile(const std::wstring& path, std::string* 
                          if (a.priority != b.priority) return a.priority > b.priority;
                          return a.jpWide.size() > b.jpWide.size();
                      });
+    // Entire unqualified names are deterministic. Phrases still use the
+    // sentinel, grammar and particle pipeline. Do not flatten guarded entries.
+    for (const auto& noun : properNouns_) {
+        const auto& g = noun.guards;
+        if (g.domainScopes.empty() && g.requireContextContains.empty() && g.excludeIfContains.empty() &&
+            g.notPrecededBy.empty() && g.notFollowedBy.empty())
+            standalone_.try_emplace(WideToUtf8(noun.jpWide), WideToUtf8(noun.koWide));
+    }
     return true;
 }
 
@@ -598,8 +636,11 @@ bool KnowledgeLayer::LoadRewriteRulesFile(const std::wstring& path, bool isPost,
         if (errOut) *errOut = std::string(isPost ? "PostRules" : "PreRules") + " parse failed: " + parseErr;
         return false;
     }
-    if (version_.empty()) {
-        version_ = GetStringField(root, "knowledge_version");
+    const auto fileVersion = GetStringField(root, "knowledge_version");
+    if (version_.empty()) version_ = fileVersion;
+    if (fileVersion != version_) {
+        if (errOut) *errOut = "Knowledge version mismatch in " + WideToUtf8(path);
+        return false;
     }
     const auto* rulesArr = root.Find("rules");
     if (!rulesArr || rulesArr->type != JsonValue::Type::Array) {
@@ -659,14 +700,15 @@ bool KnowledgeLayer::LoadFromDirectory(const std::wstring& dirPath, std::string*
     std::wstring preFile = (base / L"pre_rules_v0.json").wstring();
     std::wstring postFile = (base / L"post_rules_v0.json").wstring();
 
-    std::filesystem::path manifestPath = base / L"manifest_v0_1.json";
+    std::filesystem::path manifestPath = base / L"manifest.json";
     if (!std::filesystem::is_regular_file(manifestPath, ec)) {
-        manifestPath = base / L"manifest.json";
+        manifestPath = base / L"manifest_v0_1.json";
     }
     if (!std::filesystem::is_regular_file(manifestPath, ec)) {
         manifestPath = base / L"manifest_v0.json";
     }
-    if (std::filesystem::is_regular_file(manifestPath, ec)) {
+    const bool hasManifest = std::filesystem::is_regular_file(manifestPath, ec);
+    if (hasManifest) {
         JsonValue manifest;
         std::string mErr;
         if (ParseJsonFile(WideToUtf8(manifestPath.wstring()), manifest, mErr) &&
@@ -685,6 +727,9 @@ bool KnowledgeLayer::LoadFromDirectory(const std::wstring& dirPath, std::string*
             resolveManifestChild("proper_nouns_file", properFile);
             resolveManifestChild("pre_rules_file", preFile);
             resolveManifestChild("post_rules_file", postFile);
+        } else {
+            if (errorOut) *errorOut = "Invalid knowledge manifest: " + mErr;
+            return false;
         }
     }
 
@@ -709,6 +754,13 @@ bool KnowledgeLayer::LoadFromDirectory(const std::wstring& dirPath, std::string*
         Logger::Instance().Logf("[KNOWLEDGE] %s", subErr.c_str());
     }
 
+    // A versioned bundle is one snapshot. Never stamp cache entries with a
+    // complete version when a partial update left mixed or missing files.
+    if (hasManifest && !(okExact && okProper && okPre && okPost)) {
+        if (errorOut) *errorOut = "Incomplete or mixed-version knowledge bundle: " + version_;
+        Clear();
+        return false;
+    }
     loaded_ = okExact || okProper || okPre || okPost;
     if (loaded_ && version_.empty()) {
         version_ = "aigis-v0";
@@ -729,6 +781,25 @@ bool KnowledgeLayer::LookupExactOverride(std::string_view normalizedSource, std:
     }
     outTranslated = it->second;
     return true;
+}
+
+bool KnowledgeLayer::LookupStandalone(std::string_view source, std::string& out) const {
+    if (!loaded_ || source.empty()) return false;
+    const std::string key(source);
+    for (const auto* table : {&exactOverrides_, &standalone_}) {
+        if (auto it = table->find(key); it != table->end()) {
+            out = it->second;
+            return true;
+        }
+    }
+    return false;
+}
+
+bool KnowledgeLayer::HasDomainRules() const noexcept {
+    const auto scoped = [](const auto& r) { return !r.guards.domainScopes.empty(); };
+    return std::any_of(properNouns_.begin(), properNouns_.end(), scoped) ||
+           std::any_of(preRules_.begin(), preRules_.end(), scoped) ||
+           std::any_of(postRules_.begin(), postRules_.end(), scoped);
 }
 
 PreProcessResult KnowledgeLayer::PreProcess(std::string_view tagMaskedSource, std::string_view screenTag) const {
@@ -853,7 +924,7 @@ PostProcessResult KnowledgeLayer::PostProcess(std::string_view translatedWithTag
             }
             if (binding.spaceBeforeNonParticle && afterPos < wtext.size() &&
                 IsWordLeadSpaceCandidate(wtext[afterPos]) &&
-                !StartsWithSingleKoreanParticle(wtext, afterPos)) {
+                !StartsWithKoreanSuffix(wtext, afterPos)) {
                 wtext.insert(afterPos, 1, L' ');
             }
             pos = afterPos;

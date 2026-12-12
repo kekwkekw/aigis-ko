@@ -1,0 +1,4784 @@
+{
+  "schema_version": 1,
+  "knowledge_version": "aigis-v0.3",
+  "description": "Aigis v0.3 proper names, combat terms, currencies and collaboration classes. Do not gloss family relationships by suffix.",
+  "entries": [
+    {
+      "id": "PN-001",
+      "jp": "女神アイギス",
+      "ko": "여신 아이기스",
+      "category": "deity",
+      "priority": 300,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-002",
+      "jp": "白の帝国軍",
+      "ko": "백의 제국군",
+      "category": "faction",
+      "priority": 295,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-003",
+      "jp": "白の帝国",
+      "ko": "백의 제국",
+      "category": "faction",
+      "priority": 290,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-004",
+      "jp": "遠近両配置マス",
+      "ko": "원근 양용 배치 칸",
+      "category": "grid",
+      "priority": 285,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-005",
+      "jp": "ちぃエフトラ",
+      "ko": "치이 에프토라",
+      "category": "character",
+      "priority": 280,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-006",
+      "jp": "配置マス",
+      "ko": "배치 칸",
+      "category": "grid",
+      "priority": 275,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-007",
+      "jp": "空きマス",
+      "ko": "빈 칸",
+      "category": "grid",
+      "priority": 275,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-008",
+      "jp": "遠距離マス",
+      "ko": "원거리 칸",
+      "category": "grid",
+      "priority": 275,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-009",
+      "jp": "近接マス",
+      "ko": "근접 칸",
+      "category": "grid",
+      "priority": 275,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-010",
+      "jp": "狼の巣",
+      "ko": "늑대의 소굴",
+      "category": "location",
+      "priority": 270,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-011",
+      "jp": "ダークエレメンタル",
+      "ko": "다크 엘리멘탈",
+      "category": "token",
+      "priority": 265,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-012",
+      "jp": "ライトエレメンタル",
+      "ko": "라이트 엘리멘탈",
+      "category": "token",
+      "priority": 265,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-013",
+      "jp": "カオスエレメンタル",
+      "ko": "카오스 엘리멘탈",
+      "category": "token",
+      "priority": 265,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-014",
+      "jp": "くぐつ使い",
+      "ko": "인형사",
+      "category": "class",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-015",
+      "jp": "風水使い",
+      "ko": "풍수사",
+      "category": "class",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-016",
+      "jp": "魔物使い",
+      "ko": "마물술사",
+      "category": "class",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-017",
+      "jp": "NPC殿",
+      "ko": "NPC 나리",
+      "category": "collab",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-018",
+      "jp": "※殿",
+      "ko": "※나리",
+      "category": "collab",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "require_context_contains": [
+        "城娘",
+        "NPC殿"
+      ],
+      "not_followed_by": [
+        "堂",
+        "軍",
+        "下"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-019",
+      "jp": "殿のいる",
+      "ko": "나리가 있는 ",
+      "category": "collab",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": false,
+      "require_context_contains": [
+        "城娘",
+        "NPC殿"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-020",
+      "jp": "エフトラ",
+      "ko": "에프토라",
+      "category": "character",
+      "priority": 250,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-021",
+      "jp": "アルレット",
+      "ko": "알레트",
+      "category": "character",
+      "priority": 250,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-022",
+      "jp": "ケラウノス",
+      "ko": "케라우노스",
+      "category": "character",
+      "priority": 250,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-023",
+      "jp": "ホロウクルス",
+      "ko": "호로우크루스",
+      "category": "character",
+      "priority": 250,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-024",
+      "jp": "オリュンポス",
+      "ko": "올림포스",
+      "category": "faction",
+      "priority": 250,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-025",
+      "jp": "ポセイオス",
+      "ko": "포세이오스",
+      "category": "character",
+      "priority": 250,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-026",
+      "jp": "太上老君",
+      "ko": "태상노군",
+      "category": "character",
+      "priority": 250,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-027",
+      "jp": "ヴァンパイアプリンセス",
+      "ko": "뱀파이어 프린세스",
+      "category": "class",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-028",
+      "jp": "ヴァンパイアハンター",
+      "ko": "뱀파이어 헌터",
+      "category": "class",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-029",
+      "jp": "ドラゴンプリンセス",
+      "ko": "드래곤 프린세스",
+      "category": "class",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-030",
+      "jp": "ドラゴンシャーマン",
+      "ko": "드래곤 샤먼",
+      "category": "class",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-031",
+      "jp": "ドラゴンライダー",
+      "ko": "드래곤 라이더",
+      "category": "class",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-032",
+      "jp": "ペガサスライダー",
+      "ko": "페가수스 라이더",
+      "category": "class",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-033",
+      "jp": "ヘビーアーマー",
+      "ko": "헤비 아머",
+      "category": "class",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-034",
+      "jp": "ダークファイター",
+      "ko": "다크 파이터",
+      "category": "class",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-035",
+      "jp": "プラチナアーマー",
+      "ko": "플래티넘 아머",
+      "category": "unit",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-036",
+      "jp": "報酬ユニット",
+      "ko": "보상 유닛",
+      "category": "term",
+      "priority": 240,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-037",
+      "jp": "ヘリオ",
+      "ko": "헤리오",
+      "category": "character",
+      "priority": 240,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "not_preceded_by": [
+        "ト"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-038",
+      "jp": "乙姫",
+      "ko": "오토히메",
+      "category": "character",
+      "priority": 240,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-039",
+      "jp": "城娘",
+      "ko": "성소녀",
+      "category": "collab",
+      "priority": 240,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-040",
+      "jp": "ジュンブライド",
+      "ko": "준 브라이드",
+      "category": "attr",
+      "priority": 235,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-041",
+      "jp": "ジューンブライド",
+      "ko": "준 브라이드",
+      "category": "attr",
+      "priority": 235,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-042",
+      "jp": "ネクロマンサー",
+      "ko": "네크로맨서",
+      "category": "class",
+      "priority": 235,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-043",
+      "jp": "エンチャンター",
+      "ko": "인챈터",
+      "category": "class",
+      "priority": 235,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-044",
+      "jp": "アベンジャー",
+      "ko": "어벤저",
+      "category": "class",
+      "priority": 235,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-045",
+      "jp": "ワルキューレ",
+      "ko": "발키리",
+      "category": "class",
+      "priority": 235,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "space_in_pre_before_katakana": true
+    },
+    {
+      "id": "PN-046",
+      "jp": "エレメンタル",
+      "ko": "엘리멘탈",
+      "category": "token",
+      "priority": 230,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-047",
+      "jp": "東の国",
+      "ko": "동쪽 나라",
+      "category": "location",
+      "priority": 230,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-048",
+      "jp": "アイギス",
+      "ko": "아이기스",
+      "category": "deity",
+      "priority": 230,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-049",
+      "jp": "アンナ",
+      "ko": "안나",
+      "category": "character",
+      "priority": 230,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "not_preceded_by": [
+        "リ",
+        "ロ",
+        "ジ",
+        "ミ",
+        "カ",
+        "セ",
+        "イ",
+        "テ"
+      ],
+      "not_followed_by": [
+        "ー",
+        "ン"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-050",
+      "jp": "政務官",
+      "ko": "정무관",
+      "category": "title",
+      "priority": 230,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-051",
+      "jp": "妖狐",
+      "ko": "요호",
+      "category": "race",
+      "priority": 230,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-052",
+      "jp": "サモナー",
+      "ko": "서머너",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-053",
+      "jp": "ビショップ",
+      "ko": "비숍",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-054",
+      "jp": "パイレーツ",
+      "ko": "해적",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-055",
+      "jp": "バンデット",
+      "ko": "산적",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-056",
+      "jp": "ソルジャー",
+      "ko": "솔저",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "not_followed_by": [
+        "ズ"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-057",
+      "jp": "アーチャー",
+      "ko": "아처",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "not_followed_by": [
+        "ズ"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-058",
+      "jp": "ヒーラー",
+      "ko": "힐러",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "not_followed_by": [
+        "ズ"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-059",
+      "jp": "ウィッチ",
+      "ko": "위치",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "not_followed_by": [
+        "ズ",
+        "ー"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-060",
+      "jp": "ダンサー",
+      "ko": "댄서",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-061",
+      "jp": "メイジ",
+      "ko": "메이지",
+      "category": "class",
+      "priority": 220,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "not_followed_by": [
+        "ー",
+        "ャ",
+        "ュ"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-062",
+      "jp": "ニーヴ",
+      "ko": "니브",
+      "category": "character",
+      "priority": 220,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-063",
+      "jp": "混沌霊",
+      "ko": "혼돈령",
+      "category": "race",
+      "priority": 220,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-064",
+      "jp": "魔蛸",
+      "ko": "마문어",
+      "category": "enemy",
+      "priority": 220,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-065",
+      "jp": "縁日",
+      "ko": "축제날",
+      "category": "event",
+      "priority": 220,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-066",
+      "jp": "炎熱波",
+      "ko": "염열파",
+      "category": "weather",
+      "priority": 220,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-067",
+      "jp": "英傑",
+      "ko": "영걸",
+      "category": "rarity",
+      "priority": 218,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-068",
+      "jp": "引き付け",
+      "ko": "유인",
+      "category": "mechanic",
+      "priority": 215,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "not_followed_by": [
+        "る",
+        "て",
+        "た",
+        "られ",
+        "させ",
+        "、",
+        "ず",
+        "な",
+        "ま",
+        "せ",
+        "さ",
+        "し",
+        "ば",
+        "が"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-069",
+      "jp": "クラス",
+      "ko": "클래스",
+      "category": "term",
+      "priority": 210,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "not_followed_by": [
+        "メイト"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-070",
+      "jp": "トークン",
+      "ko": "토큰",
+      "category": "term",
+      "priority": 205,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-071",
+      "jp": "プラチナ",
+      "ko": "플래티넘",
+      "category": "rarity",
+      "priority": 205,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "not_preceded_by": [
+        "ー"
+      ],
+      "not_followed_by": [
+        "ス",
+        "ム",
+        "ー"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-072",
+      "jp": "ちび",
+      "ko": "꼬마",
+      "category": "prefix",
+      "priority": 200,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "not_preceded_by": [
+        "お",
+        "ご",
+        "ち"
+      ],
+      "not_followed_by": [
+        "っこ",
+        "る",
+        "た",
+        "っ",
+        "ちゃ",
+        "て",
+        "り",
+        "れ",
+        "ぃ"
+      ],
+      "enabled": true,
+      "space_in_pre_before_katakana": true
+    },
+    {
+      "id": "PN-101",
+      "jp": "エルダードラゴンシャーマン",
+      "ko": "엘더 드래곤 샤먼",
+      "category": "class",
+      "priority": 268,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-102",
+      "jp": "ドラゴンシャーマンロード",
+      "ko": "드래곤 샤먼 로드",
+      "category": "class",
+      "priority": 268,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-103",
+      "jp": "デモンシャーマンロード",
+      "ko": "데몬 샤먼 로드",
+      "category": "class",
+      "priority": 266,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-104",
+      "jp": "フェンリルシャーマンロード",
+      "ko": "펜릴 샤먼 로드",
+      "category": "class",
+      "priority": 266,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-105",
+      "jp": "モンスタースレイヤー",
+      "ko": "몬스터 슬레이어",
+      "category": "class",
+      "priority": 265,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-106",
+      "jp": "イモータルプリンセス",
+      "ko": "이모탈 프린세스",
+      "category": "class",
+      "priority": 265,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-107",
+      "jp": "セレスティアルヒーラー",
+      "ko": "셀레스티얼 힐러",
+      "category": "class",
+      "priority": 265,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-108",
+      "jp": "ダークハイプリースト",
+      "ko": "다크 하이 프리스트",
+      "category": "class",
+      "priority": 265,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-109",
+      "jp": "マスターアルケミスト",
+      "ko": "마스터 알케미스트",
+      "category": "class",
+      "priority": 264,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-110",
+      "jp": "グランドエンチャンター",
+      "ko": "그랜드 인챈터",
+      "category": "class",
+      "priority": 264,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-111",
+      "jp": "シーエルダービショップ",
+      "ko": "시 엘더 비숍",
+      "category": "class",
+      "priority": 264,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-112",
+      "jp": "キングオブパイレーツ",
+      "ko": "해적왕",
+      "category": "class",
+      "priority": 263,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-113",
+      "jp": "クイーンオブドルイド",
+      "ko": "퀸 오브 드루이드",
+      "category": "class",
+      "priority": 263,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-114",
+      "jp": "インペリアルナイト",
+      "ko": "임페리얼 나이트",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-115",
+      "jp": "グランドサモナー",
+      "ko": "그랜드 서머너",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-116",
+      "jp": "ハイエンチャンター",
+      "ko": "하이 인챈터",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-117",
+      "jp": "ハイアルケミスト",
+      "ko": "하이 알케미스트",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-118",
+      "jp": "エルダービショップ",
+      "ko": "엘더 비숍",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-119",
+      "jp": "エルダーマーチャント",
+      "ko": "엘더 상인",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-120",
+      "jp": "マスタードルイド",
+      "ko": "마스터 드루이드",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-121",
+      "jp": "マスターレンジャー",
+      "ko": "마스터 레인저",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-122",
+      "jp": "スカイヴァンガード",
+      "ko": "스카이 뱅가드",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-123",
+      "jp": "ヘルネクロマンサー",
+      "ko": "헬 네크로맨서",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-124",
+      "jp": "ハイエロファント",
+      "ko": "하이에로펀트",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-125",
+      "jp": "シーハイビショップ",
+      "ko": "시 하이 비숍",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-126",
+      "jp": "タイダルビショップ",
+      "ko": "타이달 비숍",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-127",
+      "jp": "アクアナイト",
+      "ko": "아쿠아 나이트",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-128",
+      "jp": "ミソロジアナイト",
+      "ko": "미솔로지아 나이트",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-129",
+      "jp": "ナチュラリスナイト",
+      "ko": "내추럴리스 나이트",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-130",
+      "jp": "ルーンフェンサー",
+      "ko": "룬 펜서",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-131",
+      "jp": "アビスセンチネル",
+      "ko": "어비스 센티널",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-132",
+      "jp": "アビスパラディン",
+      "ko": "어비스 팔라딘",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-133",
+      "jp": "スカイキャバリア",
+      "ko": "스카이 캐벌리어",
+      "category": "class",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-134",
+      "jp": "クロノウィッチ",
+      "ko": "크로노 위치",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-135",
+      "jp": "ダークストーカー",
+      "ko": "다크 스토커",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-136",
+      "jp": "ダークプリースト",
+      "ko": "다크 프리스트",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-137",
+      "jp": "デモンサモナー",
+      "ko": "데몬 서머너",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-138",
+      "jp": "デモンシャーマン",
+      "ko": "데몬 샤먼",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-139",
+      "jp": "ハデスシャーマン",
+      "ko": "하데스 샤먼",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-140",
+      "jp": "フェンリルシャーマン",
+      "ko": "펜릴 샤먼",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-141",
+      "jp": "シャーマンロード",
+      "ko": "샤먼 로드",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-142",
+      "jp": "ハイシャーマン",
+      "ko": "하이 샤먼",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-143",
+      "jp": "ハイビショップ",
+      "ko": "하이 비숍",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-144",
+      "jp": "シービショップ",
+      "ko": "시 비숍",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-145",
+      "jp": "スカイヒーラー",
+      "ko": "스카이 힐러",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-146",
+      "jp": "スーパーダンサー",
+      "ko": "슈퍼 댄서",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-147",
+      "jp": "トップダンサー",
+      "ko": "톱 댄서",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-148",
+      "jp": "ハイレンジャー",
+      "ko": "하이 레인저",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-149",
+      "jp": "マスターシーフ",
+      "ko": "마스터 시프",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-150",
+      "jp": "トレジャーハンター",
+      "ko": "트레저 헌터",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-151",
+      "jp": "シャドウハンター",
+      "ko": "섀도우 헌터",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-152",
+      "jp": "チェイスハンター",
+      "ko": "체이스 헌터",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-153",
+      "jp": "ロイヤルガード",
+      "ko": "로열 가드",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-154",
+      "jp": "ボウライダー",
+      "ko": "보우 라이더",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-155",
+      "jp": "シーソルジャー",
+      "ko": "시 솔저",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-156",
+      "jp": "ハデスソルジャー",
+      "ko": "하데스 솔저",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-157",
+      "jp": "アークエンジェル",
+      "ko": "아크 엔젤",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-158",
+      "jp": "アークメイジ",
+      "ko": "아크 메이지",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-159",
+      "jp": "アークウィッチ",
+      "ko": "아크 위치",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-160",
+      "jp": "テンプルナイト",
+      "ko": "템플 나이트",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-161",
+      "jp": "オークウォリアー",
+      "ko": "오크 워리어",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-162",
+      "jp": "サベージファイター",
+      "ko": "새비지 파이터",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-163",
+      "jp": "インファイター",
+      "ko": "인파이터",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-164",
+      "jp": "エアセイラー",
+      "ko": "에어 세일러",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-165",
+      "jp": "ナイトテイマー",
+      "ko": "나이트 테이머",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-166",
+      "jp": "グラディエーター",
+      "ko": "글래디에이터",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-167",
+      "jp": "メイジアーマー",
+      "ko": "메이지 아머",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-168",
+      "jp": "ダークエルフ",
+      "ko": "다크 엘프",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-169",
+      "jp": "イビルアイ",
+      "ko": "이블 아이",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-170",
+      "jp": "太元神仙",
+      "ko": "태원신선",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-171",
+      "jp": "マヨヒガわらし",
+      "ko": "마요이가 와라시",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-172",
+      "jp": "夜行わらし",
+      "ko": "야행 와라시",
+      "category": "class",
+      "priority": 261,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-173",
+      "jp": "ゴールドアーマー",
+      "ko": "골드 아머",
+      "category": "unit",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-174",
+      "jp": "ブラックアーマー",
+      "ko": "블랙 아머",
+      "category": "unit",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-175",
+      "jp": "レインボウアーマー",
+      "ko": "레인보우 아머",
+      "category": "unit",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-176",
+      "jp": "アイアンゴーレム",
+      "ko": "아이언 골렘",
+      "category": "unit",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-177",
+      "jp": "ドラゴンゴーレム",
+      "ko": "드래곤 골렘",
+      "category": "unit",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-178",
+      "jp": "アイスエレメンタル",
+      "ko": "아이스 엘리멘탈",
+      "category": "token",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-179",
+      "jp": "サンダーエレメンタル",
+      "ko": "선더 엘리멘탈",
+      "category": "token",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-180",
+      "jp": "ファイアエレメンタル",
+      "ko": "파이어 엘리멘탈",
+      "category": "token",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-181",
+      "jp": "アースエレメンタル",
+      "ko": "어스 엘리멘탈",
+      "category": "token",
+      "priority": 262,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-182",
+      "jp": "ゴールドゲット",
+      "ko": "골드 획득",
+      "category": "mechanic",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-183",
+      "jp": "プレゼントボックス",
+      "ko": "선물 상자",
+      "category": "unit",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-184",
+      "jp": "アンナホープネス",
+      "ko": "안나 호프니스",
+      "category": "unit",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-185",
+      "jp": "プラチナヘンゼル",
+      "ko": "플래티넘 헨젤",
+      "category": "unit",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-186",
+      "jp": "メカゴブリンクイーン",
+      "ko": "메카 고블린 퀸",
+      "category": "unit",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-187",
+      "jp": "ゴブリンクイーン",
+      "ko": "고블린 퀸",
+      "category": "unit",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-188",
+      "jp": "パンプキンキング",
+      "ko": "펌프킨 킹",
+      "category": "unit",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-189",
+      "jp": "ジャイアントキリング",
+      "ko": "자이언트 킬링",
+      "category": "skill",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-190",
+      "jp": "アニメイトデッド",
+      "ko": "애니메이트 데드",
+      "category": "skill",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-191",
+      "jp": "リビングエンド",
+      "ko": "리빙 엔드",
+      "category": "skill",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-192",
+      "jp": "タイムストップ",
+      "ko": "타임 스톱",
+      "category": "skill",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-193",
+      "jp": "スターゲイザー",
+      "ko": "스타게이저",
+      "category": "skill",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-194",
+      "jp": "ソウルバイト",
+      "ko": "소울 바이트",
+      "category": "skill",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-195",
+      "jp": "グランアリエッタ",
+      "ko": "그랑 아리에타",
+      "category": "character",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-196",
+      "jp": "ブレイカー",
+      "ko": "브레이커",
+      "category": "term",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-197",
+      "jp": "キャバリア",
+      "ko": "캐벌리어",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-198",
+      "jp": "センチネル",
+      "ko": "센티널",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-199",
+      "jp": "パラディン",
+      "ko": "팔라딘",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-200",
+      "jp": "フレイム",
+      "ko": "플레임",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-201",
+      "jp": "スケイル",
+      "ko": "스케일",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-202",
+      "jp": "サンダー",
+      "ko": "선더",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-203",
+      "jp": "ウィンド",
+      "ko": "윈드",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-204",
+      "jp": "ランページ",
+      "ko": "램페이지",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-205",
+      "jp": "デモニック",
+      "ko": "데모닉",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-206",
+      "jp": "デッドリー",
+      "ko": "데들리",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-207",
+      "jp": "ダムネーション",
+      "ko": "댐네이션",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-208",
+      "jp": "セクスタプル",
+      "ko": "섹스터플",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-209",
+      "jp": "ディライト",
+      "ko": "딜라이트",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-210",
+      "jp": "アビサル",
+      "ko": "어비설",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-211",
+      "jp": "タイダル",
+      "ko": "타이달",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-212",
+      "jp": "サングィン",
+      "ko": "생귄",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-213",
+      "jp": "ミソロジア",
+      "ko": "미솔로지아",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-214",
+      "jp": "アヤカシ",
+      "ko": "아야카시",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-215",
+      "jp": "チアフル",
+      "ko": "치어풀",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-216",
+      "jp": "悪疫",
+      "ko": "역병",
+      "category": "term",
+      "priority": 258,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-217",
+      "jp": "ソウル",
+      "ko": "소울",
+      "category": "term",
+      "priority": 255,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-218",
+      "jp": "アース",
+      "ko": "어스",
+      "category": "term",
+      "priority": 255,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_preceded_by": [
+        "ピ",
+        "ギ",
+        "フ",
+        "テ",
+        "メ"
+      ]
+    },
+    {
+      "id": "PN-219",
+      "jp": "アビス",
+      "ko": "어비스",
+      "category": "term",
+      "priority": 255,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-220",
+      "jp": "イビル",
+      "ko": "이블",
+      "category": "term",
+      "priority": 255,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-221",
+      "jp": "イービル",
+      "ko": "이블",
+      "category": "term",
+      "priority": 255,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-222",
+      "jp": "イーヴィル",
+      "ko": "이블",
+      "category": "term",
+      "priority": 255,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-223",
+      "jp": "アクア",
+      "ko": "아쿠아",
+      "category": "term",
+      "priority": 255,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_followed_by": [
+        "マ"
+      ]
+    },
+    {
+      "id": "PN-224",
+      "jp": "ベルゼビュート",
+      "ko": "벨제뷰트",
+      "category": "character",
+      "priority": 246,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-225",
+      "jp": "アブグルント",
+      "ko": "아브그룬트",
+      "category": "character",
+      "priority": 246,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-226",
+      "jp": "ハイデマリー",
+      "ko": "하이데마리",
+      "category": "character",
+      "priority": 246,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-227",
+      "jp": "マンドラゴラ",
+      "ko": "만드라고라",
+      "category": "character",
+      "priority": 246,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-228",
+      "jp": "アスバール",
+      "ko": "아스발",
+      "category": "character",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-229",
+      "jp": "アルティア",
+      "ko": "알티아",
+      "category": "character",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-230",
+      "jp": "マルゴット",
+      "ko": "마르고트",
+      "category": "character",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-231",
+      "jp": "エルネスタ",
+      "ko": "에르네스타",
+      "category": "character",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-232",
+      "jp": "アンブローズ",
+      "ko": "앰브로즈",
+      "category": "character",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-233",
+      "jp": "イングリッド",
+      "ko": "잉그리드",
+      "category": "character",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-234",
+      "jp": "シナツヒコ",
+      "ko": "시나츠히코",
+      "category": "character",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-235",
+      "jp": "コジュウロウ",
+      "ko": "코주로",
+      "category": "character",
+      "priority": 245,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-236",
+      "jp": "アリエッタ",
+      "ko": "아리에타",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-237",
+      "jp": "アトナテス",
+      "ko": "아토나테스",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-238",
+      "jp": "エレニア",
+      "ko": "에레니아",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-239",
+      "jp": "アンブレ",
+      "ko": "앙브레",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-240",
+      "jp": "ナディア",
+      "ko": "나디아",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-241",
+      "jp": "ビビアン",
+      "ko": "비비안",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-242",
+      "jp": "プラセル",
+      "ko": "플라셀",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-243",
+      "jp": "ヘンドリカ",
+      "ko": "헨드리카",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-244",
+      "jp": "モリグナン",
+      "ko": "모리그난",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-245",
+      "jp": "リズリー",
+      "ko": "리즈리",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-246",
+      "jp": "ルビナス",
+      "ko": "루비나스",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-247",
+      "jp": "スーシェン",
+      "ko": "수셴",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-248",
+      "jp": "オーシェン",
+      "ko": "오셴",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-249",
+      "jp": "キャロップ",
+      "ko": "캐롭",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-250",
+      "jp": "エルミラ",
+      "ko": "엘미라",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-251",
+      "jp": "カーニア",
+      "ko": "카니아",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-252",
+      "jp": "トリステラ",
+      "ko": "트리스테라",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-253",
+      "jp": "エイプリル",
+      "ko": "에이프릴",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-254",
+      "jp": "ブレリア",
+      "ko": "브레리아",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-255",
+      "jp": "ドワイト",
+      "ko": "드와이트",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-256",
+      "jp": "カーパト",
+      "ko": "카파토",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-257",
+      "jp": "バーガン",
+      "ko": "버간",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-258",
+      "jp": "ハシム",
+      "ko": "하심",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-259",
+      "jp": "スミレ",
+      "ko": "스미레",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-260",
+      "jp": "バイン",
+      "ko": "바인",
+      "category": "character",
+      "priority": 244,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_preceded_by": [
+        "ディ",
+        "コン",
+        "サ"
+      ],
+      "not_followed_by": [
+        "ド"
+      ]
+    },
+    {
+      "id": "PN-261",
+      "jp": "アルヴァ",
+      "ko": "알바",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-262",
+      "jp": "イムラウ",
+      "ko": "이무라우",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-263",
+      "jp": "ユージェン",
+      "ko": "유젠",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-264",
+      "jp": "ソラス",
+      "ko": "솔라스",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-265",
+      "jp": "サナラ",
+      "ko": "사나라",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-266",
+      "jp": "トゥアン",
+      "ko": "투안",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-267",
+      "jp": "バシラ",
+      "ko": "바실라",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-268",
+      "jp": "ケイティ",
+      "ko": "케이티",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-269",
+      "jp": "アージェ",
+      "ko": "아제",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_followed_by": [
+        "ン"
+      ]
+    },
+    {
+      "id": "PN-270",
+      "jp": "フィネス",
+      "ko": "피네스",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-271",
+      "jp": "ラーワル",
+      "ko": "라왈",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-272",
+      "jp": "ディエーラ",
+      "ko": "디에라",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-273",
+      "jp": "ルキファ",
+      "ko": "루키파",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-274",
+      "jp": "エスネア",
+      "ko": "에스네아",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-275",
+      "jp": "アウローラ",
+      "ko": "아우로라",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-276",
+      "jp": "アデライド",
+      "ko": "아델라이드",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-277",
+      "jp": "アルテミス",
+      "ko": "아르테미스",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-278",
+      "jp": "アレクシア",
+      "ko": "알렉시아",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-279",
+      "jp": "イフリート",
+      "ko": "이프리트",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-280",
+      "jp": "アリエル",
+      "ko": "아리엘",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-281",
+      "jp": "アネット",
+      "ko": "아네트",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-282",
+      "jp": "ガリウス",
+      "ko": "갈리우스",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-283",
+      "jp": "クラールフ",
+      "ko": "클라르프",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-284",
+      "jp": "ドロテア",
+      "ko": "도로테아",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-285",
+      "jp": "アルセーヌ",
+      "ko": "아르센",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-286",
+      "jp": "クロノシア",
+      "ko": "크로노시아",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-287",
+      "jp": "エフネ",
+      "ko": "에프네",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-288",
+      "jp": "トラム",
+      "ko": "트람",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_preceded_by": [
+        "ス",
+        "ウ",
+        "ア"
+      ],
+      "not_followed_by": [
+        "プ"
+      ]
+    },
+    {
+      "id": "PN-289",
+      "jp": "リンネ",
+      "ko": "린네",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_preceded_by": [
+        "グ",
+        "フ"
+      ]
+    },
+    {
+      "id": "PN-290",
+      "jp": "アイシャ",
+      "ko": "아이샤",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-291",
+      "jp": "ラピス",
+      "ko": "라피스",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-292",
+      "jp": "イージス",
+      "ko": "이지스",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-293",
+      "jp": "エレメンタラー",
+      "ko": "엘리멘탈러",
+      "category": "class",
+      "priority": 226,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-294",
+      "jp": "アルケミスト",
+      "ko": "알케미스트",
+      "category": "class",
+      "priority": 226,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-295",
+      "jp": "マーチャント",
+      "ko": "상인",
+      "category": "class",
+      "priority": 226,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-296",
+      "jp": "シャーマン",
+      "ko": "샤먼",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-297",
+      "jp": "レンジャー",
+      "ko": "레인저",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_followed_by": [
+        "ズ"
+      ]
+    },
+    {
+      "id": "PN-298",
+      "jp": "ドルイド",
+      "ko": "드루이드",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-299",
+      "jp": "スナイパー",
+      "ko": "스나이퍼",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_followed_by": [
+        "ズ"
+      ]
+    },
+    {
+      "id": "PN-300",
+      "jp": "プリンセス",
+      "ko": "프린세스",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-301",
+      "jp": "エンジェル",
+      "ko": "엔젤",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_followed_by": [
+        "ズ"
+      ]
+    },
+    {
+      "id": "PN-302",
+      "jp": "セーラー",
+      "ko": "세일러",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_followed_by": [
+        "ズ"
+      ]
+    },
+    {
+      "id": "PN-303",
+      "jp": "ウォリアー",
+      "ko": "워리어",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-304",
+      "jp": "シーフ",
+      "ko": "시프",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_preceded_by": [
+        "レ",
+        "オ",
+        "テ",
+        "メ"
+      ]
+    },
+    {
+      "id": "PN-305",
+      "jp": "ローグ",
+      "ko": "로그",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_preceded_by": [
+        "プ",
+        "プロ",
+        "ク",
+        "モ",
+        "フ",
+        "ブ",
+        "ス"
+      ],
+      "not_followed_by": [
+        "ス",
+        "ラ"
+      ]
+    },
+    {
+      "id": "PN-306",
+      "jp": "モンク",
+      "ko": "몽크",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_preceded_by": [
+        "ス",
+        "ア"
+      ]
+    },
+    {
+      "id": "PN-307",
+      "jp": "サムライ",
+      "ko": "사무라이",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-308",
+      "jp": "キョンシー",
+      "ko": "강시",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-309",
+      "jp": "呪術使い",
+      "ko": "주술술사",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-310",
+      "jp": "メイド",
+      "ko": "메이드",
+      "category": "class",
+      "priority": 225,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_preceded_by": [
+        "マ",
+        "ハ",
+        "パ",
+        "オ"
+      ],
+      "not_followed_by": [
+        "イ",
+        "ン"
+      ]
+    },
+    {
+      "id": "PN-311",
+      "jp": "ナイト",
+      "ko": "나이트",
+      "category": "class",
+      "priority": 224,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_followed_by": [
+        "メ"
+      ],
+      "not_preceded_by": [
+        "イグ",
+        "ユ",
+        "フ",
+        "マ",
+        "ド",
+        "モ"
+      ]
+    },
+    {
+      "id": "PN-312",
+      "jp": "ハンター",
+      "ko": "헌터",
+      "category": "class",
+      "priority": 222,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_preceded_by": [
+        "エ",
+        "チ"
+      ]
+    },
+    {
+      "id": "PN-313",
+      "jp": "ファイター",
+      "ko": "파이터",
+      "category": "class",
+      "priority": 222,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_followed_by": [
+        "ズ"
+      ]
+    },
+    {
+      "id": "PN-314",
+      "jp": "サファイア",
+      "ko": "사파이어",
+      "category": "rarity",
+      "priority": 208,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-315",
+      "jp": "ブロンズ",
+      "ko": "브론즈",
+      "category": "rarity",
+      "priority": 206,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-316",
+      "jp": "シルバー",
+      "ko": "실버",
+      "category": "rarity",
+      "priority": 206,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_followed_by": [
+        "バ"
+      ]
+    },
+    {
+      "id": "PN-317",
+      "jp": "ゴールド",
+      "ko": "골드",
+      "category": "rarity",
+      "priority": 206,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_followed_by": [
+        "ラ"
+      ]
+    },
+    {
+      "id": "PN-318",
+      "jp": "ブラック",
+      "ko": "블랙",
+      "category": "rarity",
+      "priority": 206,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_followed_by": [
+        "ホ",
+        "リ",
+        "ア"
+      ]
+    },
+    {
+      "id": "PN-319",
+      "jp": "アイアン",
+      "ko": "아이언",
+      "category": "rarity",
+      "priority": 206,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_followed_by": [
+        "グ"
+      ]
+    },
+    {
+      "id": "PN-320",
+      "jp": "アビリティ",
+      "ko": "어빌리티",
+      "category": "term",
+      "priority": 210,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-321",
+      "jp": "レアリティ",
+      "ko": "레어리티",
+      "category": "term",
+      "priority": 210,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-322",
+      "jp": "スキル",
+      "ko": "스킬",
+      "category": "term",
+      "priority": 208,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_preceded_by": [
+        "マ",
+        "レ"
+      ]
+    },
+    {
+      "id": "PN-323",
+      "jp": "コスト",
+      "ko": "코스트",
+      "category": "term",
+      "priority": 208,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_preceded_by": [
+        "ロ"
+      ]
+    },
+    {
+      "id": "PN-324",
+      "jp": "ゴーレム",
+      "ko": "골렘",
+      "category": "term",
+      "priority": 206,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-325",
+      "jp": "ゴブリン",
+      "ko": "고블린",
+      "category": "term",
+      "priority": 206,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-326",
+      "jp": "アンデッド",
+      "ko": "언데드",
+      "category": "term",
+      "priority": 206,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-327",
+      "jp": "ヴァンパイア",
+      "ko": "뱀파이어",
+      "category": "term",
+      "priority": 206,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-328",
+      "jp": "ドラゴン",
+      "ko": "드래곤",
+      "category": "term",
+      "priority": 206,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_followed_by": [
+        "ボ"
+      ]
+    },
+    {
+      "id": "PN-329",
+      "jp": "遠近両マス",
+      "ko": "원근 양용 칸",
+      "category": "grid",
+      "priority": 280,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-330",
+      "jp": "マスに配置",
+      "ko": "칸에 배치",
+      "category": "grid",
+      "priority": 270,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true,
+      "not_preceded_by": [
+        "置",
+        "き",
+        "離",
+        "接",
+        "両"
+      ]
+    },
+    {
+      "id": "PN-331",
+      "jp": "コメット",
+      "ko": "코메트",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-332",
+      "jp": "アニムス",
+      "ko": "아니무스",
+      "category": "term",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-333",
+      "jp": "徐華",
+      "ko": "서화",
+      "category": "character",
+      "priority": 242,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-334",
+      "jp": "モンスター娘",
+      "ko": "몬스터 소녀",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-335",
+      "jp": "モンスター娘TD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-336",
+      "jp": "モンスター娘ＴＤ",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-337",
+      "jp": "モンスター娘 TD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-338",
+      "jp": "モンスタームスメ",
+      "ko": "몬스터 소녀",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-339",
+      "jp": "モンスタームスメTD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-340",
+      "jp": "モンスタームスメＴＤ",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-341",
+      "jp": "モンスタームスメ TD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-342",
+      "jp": "モンスターむすめ",
+      "ko": "몬스터 소녀",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-343",
+      "jp": "モンスターむすめTD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-344",
+      "jp": "モンスターむすめＴＤ",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-345",
+      "jp": "モンスターむすめ TD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-346",
+      "jp": "モンスター ムスメ",
+      "ko": "몬스터 소녀",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-347",
+      "jp": "モンスター ムスメTD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-348",
+      "jp": "モンスター ムスメＴＤ",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-349",
+      "jp": "モンスター ムスメ TD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-350",
+      "jp": "モンスター 娘",
+      "ko": "몬스터 소녀",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-351",
+      "jp": "モンスター 娘TD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-352",
+      "jp": "モンスター 娘ＴＤ",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-353",
+      "jp": "モンスター 娘 TD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-354",
+      "jp": "モン娘",
+      "ko": "몬스터 소녀",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-355",
+      "jp": "モン娘TD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-356",
+      "jp": "モン娘ＴＤ",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-357",
+      "jp": "モン娘 TD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-358",
+      "jp": "モンむす",
+      "ko": "몬스터 소녀",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-359",
+      "jp": "モンむすTD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-360",
+      "jp": "モンむすＴＤ",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-361",
+      "jp": "モンむす TD",
+      "ko": "몬스터 소녀 TD",
+      "category": "collab",
+      "priority": 415,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-362",
+      "jp": "ムスメ",
+      "ko": "소녀",
+      "category": "collab",
+      "priority": 320,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "not_preceded_by": [
+        "の",
+        "我が",
+        "わが",
+        "うちの",
+        "愛",
+        "実",
+        "義",
+        "一人",
+        "お",
+        "母",
+        "父",
+        "親",
+        "看板"
+      ],
+      "not_followed_by": [
+        "さん",
+        "さま",
+        "様",
+        "婿",
+        "の父",
+        "の母"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-363",
+      "jp": "むすめたち",
+      "ko": "소녀들",
+      "category": "collab",
+      "priority": 320,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "not_preceded_by": [
+        "の",
+        "我が",
+        "わが",
+        "愛",
+        "実",
+        "義",
+        "一人",
+        "お"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-364",
+      "jp": "雪娘",
+      "ko": "설녀",
+      "category": "class",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-365",
+      "jp": "カッパードラゴン娘",
+      "ko": "카퍼 드래곤 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-366",
+      "jp": "クラーケン娘",
+      "ko": "크라켄 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-367",
+      "jp": "スライム娘",
+      "ko": "슬라임 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-368",
+      "jp": "ペガサス娘",
+      "ko": "페가수스 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-369",
+      "jp": "サンダーペガサス娘",
+      "ko": "선더 페가수스 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-370",
+      "jp": "ポイズンスライム娘",
+      "ko": "포이즌 슬라임 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-371",
+      "jp": "不死鳥娘",
+      "ko": "불사조 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-372",
+      "jp": "淫魔娘",
+      "ko": "음마 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-373",
+      "jp": "百腕娘",
+      "ko": "백완 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-374",
+      "jp": "真鍮竜娘",
+      "ko": "황동룡 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-375",
+      "jp": "蠅王娘",
+      "ko": "파리왕 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-376",
+      "jp": "鉄腕娘",
+      "ko": "철완 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-377",
+      "jp": "魅魔娘",
+      "ko": "매마 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-378",
+      "jp": "黒竜娘",
+      "ko": "흑룡 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-379",
+      "jp": "リリス娘",
+      "ko": "릴리스 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-380",
+      "jp": "サキュバス娘",
+      "ko": "서큐버스 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-381",
+      "jp": "フェニックス娘",
+      "ko": "피닉스 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-382",
+      "jp": "ベルゼブブ娘",
+      "ko": "벨제붑 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-383",
+      "jp": "ブラスドラゴン娘",
+      "ko": "브라스 드래곤 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-384",
+      "jp": "ブラックドラゴン娘",
+      "ko": "블랙 드래곤 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-385",
+      "jp": "ドラゴン娘",
+      "ko": "드래곤 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-386",
+      "jp": "アラクネ娘",
+      "ko": "아라크네 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-387",
+      "jp": "第六天黒竜魔王娘",
+      "ko": "제육천 흑룡마왕 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-388",
+      "jp": "妖怪娘",
+      "ko": "요괴 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-389",
+      "jp": "九尾娘",
+      "ko": "구미호 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-390",
+      "jp": "青鬼娘",
+      "ko": "푸른 오니 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-391",
+      "jp": "猫娘",
+      "ko": "고양이 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-392",
+      "jp": "狐娘",
+      "ko": "여우 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-393",
+      "jp": "魔蛸娘",
+      "ko": "마문어 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-394",
+      "jp": "山賊娘",
+      "ko": "산적 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-395",
+      "jp": "白虎娘",
+      "ko": "백호 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-396",
+      "jp": "青龍娘",
+      "ko": "청룡 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-397",
+      "jp": "鬼娘",
+      "ko": "오니 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-398",
+      "jp": "魔導鎧娘",
+      "ko": "마도 갑옷 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-399",
+      "jp": "風雷娘",
+      "ko": "풍뢰 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-400",
+      "jp": "超不死鳥娘",
+      "ko": "초불사조 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-401",
+      "jp": "超百腕娘",
+      "ko": "초백완 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-402",
+      "jp": "超真鍮竜娘",
+      "ko": "초황동룡 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-403",
+      "jp": "超蠅王娘",
+      "ko": "초파리왕 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-404",
+      "jp": "超鉄腕娘",
+      "ko": "초철완 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-405",
+      "jp": "超黒竜娘",
+      "ko": "초흑룡 소녀",
+      "category": "collab",
+      "priority": 390,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "space_in_pre_before_katakana": true,
+      "not_followed_by": [
+        "娘",
+        "々"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "PN-406",
+      "jp": "カッパードラゴン娘セレン",
+      "ko": "카퍼 드래곤 소녀 세렌",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-407",
+      "jp": "カッパードラゴン娘のセレン",
+      "ko": "카퍼 드래곤 소녀 세렌",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-408",
+      "jp": "クラーケン娘オキュー",
+      "ko": "크라켄 소녀 오큐",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-409",
+      "jp": "クラーケン娘のオキュー",
+      "ko": "크라켄 소녀 오큐",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-410",
+      "jp": "スライム娘リン",
+      "ko": "슬라임 소녀 린",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-411",
+      "jp": "スライム娘のリン",
+      "ko": "슬라임 소녀 린",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-412",
+      "jp": "ペガサス娘スズ",
+      "ko": "페가수스 소녀 스즈",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-413",
+      "jp": "ペガサス娘のスズ",
+      "ko": "페가수스 소녀 스즈",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-414",
+      "jp": "サンダーペガサス娘スズ",
+      "ko": "선더 페가수스 소녀 스즈",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-415",
+      "jp": "サンダーペガサス娘のスズ",
+      "ko": "선더 페가수스 소녀 스즈",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-416",
+      "jp": "リリス娘クロミ",
+      "ko": "릴리스 소녀 쿠로미",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-417",
+      "jp": "リリス娘のクロミ",
+      "ko": "릴리스 소녀 쿠로미",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-418",
+      "jp": "フェニックス娘アテエル",
+      "ko": "피닉스 소녀 아테엘",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-419",
+      "jp": "フェニックス娘のアテエル",
+      "ko": "피닉스 소녀 아테엘",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-420",
+      "jp": "ベルゼブブ娘アゼプ",
+      "ko": "벨제붑 소녀 아제프",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-421",
+      "jp": "ベルゼブブ娘のアゼプ",
+      "ko": "벨제붑 소녀 아제프",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-422",
+      "jp": "ブラスドラゴン娘セレン",
+      "ko": "브라스 드래곤 소녀 세렌",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-423",
+      "jp": "ブラスドラゴン娘のセレン",
+      "ko": "브라스 드래곤 소녀 세렌",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-424",
+      "jp": "ブラックドラゴン娘マウロ",
+      "ko": "블랙 드래곤 소녀 마우로",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-425",
+      "jp": "ブラックドラゴン娘のマウロ",
+      "ko": "블랙 드래곤 소녀 마우로",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-426",
+      "jp": "第六天黒竜魔王娘マウロ",
+      "ko": "제육천 흑룡마왕 소녀 마우로",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-427",
+      "jp": "第六天黒竜魔王娘のマウロ",
+      "ko": "제육천 흑룡마왕 소녀 마우로",
+      "category": "collab",
+      "priority": 410,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-428",
+      "jp": "アエロ",
+      "ko": "아에로",
+      "category": "character",
+      "priority": 330,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-429",
+      "jp": "迅雷の娘シュン",
+      "ko": "뇌전의 소녀 슌",
+      "category": "character",
+      "priority": 330,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-430",
+      "jp": "大華",
+      "ko": "대화",
+      "category": "location",
+      "priority": 330,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-431",
+      "jp": "華の国",
+      "ko": "화의 나라",
+      "category": "location",
+      "priority": 330,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-432",
+      "jp": "徐華娘娘",
+      "ko": "서화 낭랑",
+      "category": "character",
+      "priority": 330,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-433",
+      "jp": "伏綺娘娘",
+      "ko": "복기 낭랑",
+      "category": "character",
+      "priority": 330,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-434",
+      "jp": "プラクティスクエスト",
+      "ko": "연습 퀘스트",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-435",
+      "jp": "範囲内の味方",
+      "ko": "범위 내 아군",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-436",
+      "jp": "周囲の味方",
+      "ko": "주변 아군",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-437",
+      "jp": "一部の味方",
+      "ko": "일부 아군",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-438",
+      "jp": "敵味方",
+      "ko": "적과 아군",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-439",
+      "jp": "全味方",
+      "ko": "모든 아군",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-440",
+      "jp": "鈍足",
+      "ko": "둔화",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-441",
+      "jp": "鈍足化",
+      "ko": "둔화",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-442",
+      "jp": "継続ダメージ",
+      "ko": "지속 피해",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-443",
+      "jp": "報酬",
+      "ko": "보상",
+      "category": "game_term",
+      "priority": 260,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-444",
+      "jp": "神聖結晶",
+      "ko": "신성결정",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-445",
+      "jp": "覚醒の大宝玉",
+      "ko": "각성의 대보옥",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-446",
+      "jp": "覚醒の宝珠",
+      "ko": "각성의 보주",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-447",
+      "jp": "刻水晶",
+      "ko": "각수정",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-448",
+      "jp": "虹水晶",
+      "ko": "무지개 수정",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-449",
+      "jp": "魔水晶",
+      "ko": "마수정",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-450",
+      "jp": "10連召喚チケット",
+      "ko": "10연 소환 티켓",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-451",
+      "jp": "10連チケット",
+      "ko": "10연 티켓",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-452",
+      "jp": "10連召喚",
+      "ko": "10연 소환",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    },
+    {
+      "id": "PN-453",
+      "jp": "委任チケット",
+      "ko": "위임 티켓",
+      "category": "game_term",
+      "priority": 351,
+      "use_sentinel": true,
+      "fix_particle": true,
+      "space_before_non_particle": true,
+      "enabled": true
+    }
+  ]
+}

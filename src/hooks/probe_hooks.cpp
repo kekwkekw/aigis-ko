@@ -4,6 +4,7 @@
 #include "core/logger.hpp"
 #include "core/mem_safe.hpp"
 #include "core/mini_json.hpp"
+#include "core/panel_layout.hpp"
 #include "core/text_encoding.hpp"
 #include "core/translation_core.hpp"
 #include "diagnostics/healthcheck.hpp"
@@ -31,8 +32,14 @@ diagnostics::HealthcheckReport g_healthReport;
 std::mutex g_healthMutex;
 core::CoverageTracker g_coverageTracker;
 core::TranslationCore g_translationCore;
-core::AutoTranslateManager g_autoTranslate;
-std::atomic<ULONGLONG> g_lastScreenPollTick{0};
+// InitializeASI pins this module. Process-exit detach must never join threads
+// or destroy active hooks while the Windows loader lock is held.
+auto& g_autoTranslate = *new core::AutoTranslateManager;
+std::atomic<bool> g_runtimeReady{false};
+uint32_t g_storyWriter = 0;
+HANDLE g_stopDiagnostics = nullptr;
+HANDLE g_diagnostics = nullptr;
+std::atomic<uint64_t> g_staticRejected{0};
 std::atomic<ULONGLONG> g_lastFlushTick{0};
 std::atomic<ULONGLONG> g_lastTexPollTick{0};
 int g_lastLoggedTexState = -1;
@@ -132,13 +139,13 @@ struct ActiveHook {
     SafetyHookMid mid;
 };
 
-ActiveHook g_hTextDrawSlot28;
-ActiveHook g_hTextDrawSlot40;
-ActiveHook g_hTextDrawStream;
-ActiveHook g_hTextProp70d350;
-ActiveHook g_hFontW3Slot12;
-ActiveHook g_hFontW3Slot14;
-ActiveHook g_hMousePoll;
+auto& g_hTextDrawSlot28 = *new ActiveHook;
+auto& g_hTextDrawSlot40 = *new ActiveHook;
+auto& g_hTextDrawStream = *new ActiveHook;
+auto& g_hTextProp70d350 = *new ActiveHook;
+auto& g_hFontW3Slot12 = *new ActiveHook;
+auto& g_hFontW3Slot14 = *new ActiveHook;
+auto& g_hMousePoll = *new ActiveHook;
 
 std::mutex g_internMutex;
 std::unordered_set<std::string> g_internedStrings;
@@ -295,10 +302,7 @@ void PollScreenAndFlushTick() {
     const ULONGLONG now = GetTickCount64();
 
     if (g_cfg.enableCoverage || g_cfg.autoTranslate.enabled) {
-        const ULONGLONG prev = g_lastScreenPollTick.load(std::memory_order_relaxed);
-        if (now - prev >= 250 &&
-            g_lastScreenPollTick.compare_exchange_weak(
-                const_cast<ULONGLONG&>(prev), now, std::memory_order_relaxed)) {
+        {
             const std::wstring scrPath = g_cfg.gameDir + L"aigiskr_screen.req";
             if (GetFileAttributesW(scrPath.c_str()) != INVALID_FILE_ATTRIBUTES) {
                 FILE* f = nullptr;
@@ -333,23 +337,62 @@ void PollScreenAndFlushTick() {
     }
 
     // Release mode (EnableCoverage=0): periodically refresh healthcheck JSON & emit texture state transition once.
-    const ULONGLONG prevTex = g_lastTexPollTick.load(std::memory_order_relaxed);
-    if (now - prevTex >= 10000 &&
-        g_lastTexPollTick.compare_exchange_weak(
-            const_cast<ULONGLONG&>(prevTex), now, std::memory_order_relaxed)) {
+    if (now - g_lastTexPollTick.load() >= 10000) {
+        g_lastTexPollTick.store(now);
         UpdateTextureAndWriteHealthcheck(true, false, true);
     }
+}
+
+DWORD WINAPI DiagnosticsLoop(void*) {
+    ULONGLONG lastStats = GetTickCount64();
+    g_lastTexPollTick.store(lastStats);
+    while (WaitForSingleObject(g_stopDiagnostics, 250) == WAIT_TIMEOUT) {
+        try {
+            PollScreenAndFlushTick();
+            const auto now = GetTickCount64();
+            if (now - lastStats < 30000 || !g_cfg.autoTranslate.enabled) continue;
+            lastStats = now;
+            const auto s = g_autoTranslate.GetStats();
+            core::Logger::Instance().Logf(
+                "[RUNTIME] pending=%zu queued=%llu completed=%llu failed_attempts=%llu filtered=%llu hits=%llu misses=%llu glossary=%llu retries=%llu exhausted=%llu measures_evicted=%llu full=%llu rejected=%llu static_rejected=%llu",
+                s.pendingCount, s.jobsQueued, s.jobsCompleted, s.jobsFailed, s.filteredOut, s.cacheHits, s.cacheMisses,
+                s.klExactHits, s.retriesScheduled, s.retriesExhausted, s.measurementsEvicted,
+                s.jobsDroppedQueueFull, s.tagRejected, g_staticRejected.load());
+            core::Logger::Instance().Logf("[RUNTIME_TIMING] first_queued_us=%llu first_completed_us=%llu",
+                s.firstQueuedUs, s.firstCompletedUs);
+            ReportLiveTextStats();
+        } catch (...) {
+            core::Logger::Instance().LogLine("[DIAG] poll failed");
+        }
+    }
+    return 0;
 }
 
 void ApplyInternedReplacement(SafetyHookContext& ctx,
                               const std::string& replacementText,
                               const std::string& sourceText,
                               const char* logTag) {
+    core::panel::Metrics metrics;
+    if (core::panel::Description(sourceText) && t_hookReentry == 1 &&
+        g_hTextDrawSlot40.targetRva) {
+        const float width = EffectiveTextWidth(ctx.ecx);
+        if (width > 0) {
+            // Only the resolved ALTextDraw measurement method. The re-entry
+            // guard bypasses translation for these three plain glyphs.
+            using Probe = int(__thiscall*)(void*, const char*);
+            auto measure = reinterpret_cast<Probe>(g_layout.base + g_hTextDrawSlot40.targetRva);
+            auto self = reinterpret_cast<void*>(ctx.ecx);
+            metrics = core::panel::Measure(width, measure(self,"가"), measure(self,"0"), measure(self," "));
+        }
+    }
+    const auto fitted = core::panel::Fit(sourceText, replacementText, metrics,
+        std::string_view(logTag) == "AUTO_CACHE" || std::string_view(logTag) == "LIVE_REFRESH");
+    const auto& display = fitted.empty() ? replacementText : fitted;
     const char* internedPtr = nullptr;
     bool shouldLog = false;
     {
         std::lock_guard<std::mutex> lock(g_internMutex);
-        auto [it, _] = g_internedStrings.insert(replacementText);
+        auto [it, _] = g_internedStrings.insert(display);
         internedPtr = it->c_str();
         if (g_cfg.logTextEvents) {
             shouldLog = g_loggedReplacedSources.insert(std::string(logTag) + ":" + sourceText).second;
@@ -358,13 +401,14 @@ void ApplyInternedReplacement(SafetyHookContext& ctx,
     *reinterpret_cast<uint32_t*>(ctx.esp + 4) = reinterpret_cast<uint32_t>(internedPtr);
     if (g_cfg.logTextEvents && shouldLog) {
         core::Logger::Instance().Logf("[%s] translated '%s' -> '%s'",
-                                       logTag, sourceText.c_str(), replacementText.c_str());
+                                       logTag, sourceText.c_str(), display.c_str());
     }
 }
 
 void MaybeApplyTextReplacement(SafetyHookContext& ctx, const core::DecodedText& decoded, uint32_t retAddr,
                               bool measuring = false, bool* sequenceAwaiting = nullptr) {
     if (sequenceAwaiting) *sequenceAwaiting = false;
+    if (!g_runtimeReady.load(std::memory_order_acquire)) return;
     std::string liveTarget;
     if (LiveReplayReplacement(ctx.ecx, decoded.utf8, liveTarget)) {
         ApplyInternedReplacement(ctx, liveTarget, decoded.utf8, "LIVE_REFRESH");
@@ -378,7 +422,6 @@ void MaybeApplyTextReplacement(SafetyHookContext& ctx, const core::DecodedText& 
         return;
     }
 
-    PollScreenAndFlushTick();
     const uint32_t callerRva = (retAddr >= g_layout.base)
                                    ? static_cast<uint32_t>(retAddr - g_layout.base)
                                    : 0u;
@@ -397,7 +440,9 @@ void MaybeApplyTextReplacement(SafetyHookContext& ctx, const core::DecodedText& 
 
         std::string activeContext;
         const std::string curScreen = g_coverageTracker.GetCurrentScreen();
-        if (callerRva == 0xAD6C0u) {
+        if (core::IsStoryWriter(callerRva, g_storyWriter)) {
+            activeContext = "Story";
+        } else if (callerRva == 0xAD6C0u) {
             activeContext = "Story.Speaker";
         } else if (curScreen == "UnitStatus") {
             activeContext = (callerRva == 0x74DFBu) ? "UnitStatus" : "NameText.RealName";
@@ -428,29 +473,22 @@ void MaybeApplyTextReplacement(SafetyHookContext& ctx, const core::DecodedText& 
                 g_coverageTracker.Record(normSource, bucket, tr.matchedRule, callerRva);
             }
         } else if (tr.outcome == core::TranslateOutcome::TagMismatchFallback) {
-            bool shouldLog = false;
-            {
-                std::lock_guard<std::mutex> lock(g_internMutex);
-                shouldLog = g_loggedReplacedSources.insert("P4ERR:" + decoded.utf8).second;
-            }
-            if (shouldLog) {
-                core::Logger::Instance().Logf("[PHASE4] tag_mismatch_fallback src='%s'", decoded.utf8.c_str());
-            }
+            ++g_staticRejected;
             if (g_cfg.enableCoverage) {
                 g_coverageTracker.Record(normSource, core::CoverageBucket::TagRejected, tr.matchedRule, callerRva);
             }
         } else {
             // 3. AutoTranslate cache hit or asynchronous non-blocking queue submission.
             if (g_cfg.autoTranslate.enabled) {
-                std::string autoText;
+                std::string autoText, pendingKey;
                 const auto autoOutcome = g_autoTranslate.LookupCacheOrQueue(
-                    normSource, callerRva, curScreen, autoText);
+                    normSource, callerRva, activeContext, autoText, measuring, &pendingKey);
                 if (autoOutcome == core::AutoLookupOutcome::CacheHit) {
                     ApplyInternedReplacement(ctx, autoText, decoded.utf8, "AUTO_CACHE");
                 } else if (autoOutcome == core::AutoLookupOutcome::Queued ||
                            autoOutcome == core::AutoLookupOutcome::AlreadyPending) {
                     if (sequenceAwaiting) *sequenceAwaiting = true;
-                    else if (!measuring) TrackPendingLiveText(ctx.ecx, decoded.utf8, normSource, callerRva);
+                    else if (!measuring) TrackPendingLiveText(ctx.ecx, decoded.utf8, pendingKey, callerRva);
                 }
             }
             if (g_cfg.enableCoverage) {
@@ -560,7 +598,6 @@ void PollAndApplyVirtualClick(SafetyHookContext& ctx) {
 }
 
 void __cdecl OnMousePollMid(SafetyHookContext& ctx) {
-    PollScreenAndFlushTick();
     PollAndApplyVirtualClick(ctx);
 }
 
@@ -937,10 +974,14 @@ bool InstallProbeHooks(const core::ProbeConfig& cfg) {
         }
     }
 
-    if (cfg.autoTranslate.enabled) {
+    const bool canRender = !cfg.enableHangulFont || fontArmed;
+    if (!canRender)
+        core::Logger::Instance().LogLine("[FONT] required Korean font unavailable; text replacement suspended");
+    if (cfg.autoTranslate.enabled && canRender && cfg.enableTranslation) {
+        g_storyWriter = ResolveStoryWriter(g_layout);
         g_autoTranslate.Initialize(cfg.autoTranslate, &g_coverageTracker);
         if (cfg.enableTranslation && cfg.autoTranslate.liveTextRefresh && slot28Armed && slot40Armed && g_hTextDrawStream.mid) {
-            if (!InstallLiveTextRefresh(g_layout, g_autoTranslate, g_hTextDrawSlot28.targetRva, g_hTextDrawStream.targetRva))
+            if (!InstallLiveTextRefresh(g_layout, g_autoTranslate, g_hTextDrawSlot28.targetRva, g_hTextDrawStream.targetRva, g_storyWriter))
                 core::Logger::Instance().LogLine("[LIVE_REFRESH] unavailable: signature/layout gate failed; normal cache translation remains active");
         }
     }
@@ -968,11 +1009,28 @@ bool InstallProbeHooks(const core::ProbeConfig& cfg) {
         core::Logger::Instance().Logf("[SUMMARY] Build state: %s", diagnostics::BuildSafetyStateName(summarySnap.state));
     }
 
+    g_runtimeReady.store(canRender && slot28Armed && slot40Armed, std::memory_order_release);
+    g_stopDiagnostics = CreateEventW(nullptr, TRUE, FALSE, nullptr);
+    if (g_stopDiagnostics)
+        g_diagnostics = CreateThread(nullptr, 0, DiagnosticsLoop, nullptr, 0, nullptr);
+    if (!g_diagnostics)
+        core::Logger::Instance().LogLine("[DIAG] background polling unavailable");
     core::Logger::Instance().Logf("[HOOK] InstallProbeHooks complete: armed=%d", armed);
     return armed > 0;
 }
 
 void ShutdownProbeHooks(bool releaseHooks) {
+    g_runtimeReady.store(false, std::memory_order_release);
+    if (g_stopDiagnostics) {
+        SetEvent(g_stopDiagnostics);
+        if (g_diagnostics) {
+            WaitForSingleObject(g_diagnostics, INFINITE);
+            CloseHandle(g_diagnostics);
+            g_diagnostics = nullptr;
+        }
+        CloseHandle(g_stopDiagnostics);
+        g_stopDiagnostics = nullptr;
+    }
     ShutdownLiveTextRefresh(releaseHooks);
     if (g_cfg.autoTranslate.enabled) {
         g_autoTranslate.Shutdown(releaseHooks);

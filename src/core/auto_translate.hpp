@@ -6,6 +6,7 @@
 #include "core/knowledge_layer.hpp"
 
 #include <atomic>
+#include <chrono>
 #include <condition_variable>
 #include <cstdint>
 #include <deque>
@@ -57,6 +58,9 @@ struct AutoTranslateStats {
     uint64_t jobsCompleted = 0;
     uint64_t jobsFailed = 0;
     uint64_t jobsDeduplicated = 0;
+    uint64_t measurementsEvicted = 0, retriesExhausted = 0, retriesScheduled = 0;
+    size_t pendingCount = 0;
+    uint64_t firstQueuedUs = 0, firstCompletedUs = 0;
     uint64_t jobsDroppedQueueFull = 0;
     uint64_t tagRejected = 0;
     uint64_t renderThreadBackendCalls = 0;
@@ -94,6 +98,15 @@ struct AutoTranslateStats {
     uint64_t renderThreadHostIpcCalls = 0;
 };
 
+inline uint64_t RuntimeClockUs() noexcept {
+    return std::chrono::duration_cast<std::chrono::microseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+// A resolved writer identifies story lines independently of the replay feature.
+constexpr bool IsStoryWriter(uint32_t caller, uint32_t writer) noexcept {
+    return writer != 0 && caller == writer;
+}
+
 /// Evaluate whether a normalized UTF-8 string (that already missed overrides/curated DB)
 /// is safe and eligible for local runtime auto-translation.
 CandidateFilterResult EvaluateAutoTranslateCandidate(std::string_view normalizedSource,
@@ -118,7 +131,7 @@ public:
     bool Initialize(const AutoTranslateConfig& cfg, const CoverageTracker* coverageTracker = nullptr);
 
     /// Gracefully stop worker thread and release backend cleanly.
-    /// Wait/free semantics match DLL_PROCESS_DETACH safety: pass allowModuleUnload=false on exit detach.
+    /// Explicit call outside loader lock only. Always joins the worker before backend cleanup.
     void Shutdown(bool allowModuleUnload = true);
 
     /// Tier 1 lookup (before Curated Exact/Template/Regex): check optional manual overrides.
@@ -131,7 +144,9 @@ public:
     AutoLookupOutcome LookupCacheOrQueue(std::string_view normalizedSource,
                                          uint32_t callerRva,
                                          std::string_view screenTag,
-                                         std::string& outTranslated);
+                                         std::string& outTranslated,
+                                         bool measurement = false,
+                                         std::string* pendingKey = nullptr);
 
     /// Wait until background queue drains (unit test helper only; never call on render thread).
     bool WaitForIdleForTesting(uint32_t timeoutMs = 5000);
@@ -140,18 +155,26 @@ public:
 
     // Completion notification for UI hooks. No backend, enqueue, stats, or disk access.
     uint64_t CompletionRevision() const noexcept { return completionRevision_.load(std::memory_order_acquire); }
-    bool LookupCompleted(std::string_view source, std::string& out) const;
+    bool LookupCompleted(std::string_view source, std::string& out, std::string_view screen = {}) const;
+    bool LookupCompletedKey(const std::string& key, std::string& out) const;
 
 private:
     struct PendingJob {
         std::string normalizedSource;
         uint32_t callerRva = 0;
         std::string screenTag;
+        std::string key;
+        bool measurement = false;
+        unsigned failures = 0;
+        std::chrono::steady_clock::time_point ready{};
+
     };
 
+    std::string CacheKey(std::string_view source, std::string_view screen) const;
+    bool KnownTerm(std::string_view source, std::string& out) const;
     void StopInternal(bool allowModuleUnload, bool destroyBackend);
     void LoadOverridesUnlocked(const std::wstring& path);
-    void LoadJsonlCacheUnlocked(const std::wstring& path, bool isSeed);
+    void LoadJsonlCacheUnlocked(const std::wstring& path, bool isSeed, std::string_view expectedEngine);
     bool AppendJsonlRecord(const PendingJob& job,
                            std::string_view translated,
                            std::string_view engineVer,
@@ -173,8 +196,13 @@ private:
     std::unordered_map<std::string, std::string> cacheKlVer_;
     KnowledgeLayer knowledge_;
     std::unordered_set<std::string> pendingKeys_;
+    std::unordered_set<std::string> unbound_; // pending measurement without a visible subscriber
     std::unordered_set<std::string> failedKeys_;
     std::deque<PendingJob> queue_;
+    std::unordered_map<std::string, std::chrono::steady_clock::time_point> retryAfter_;
+    uint64_t measurementsEvicted_ = 0, retriesExhausted_ = 0, retriesScheduled_ = 0;
+    std::string promotedActive_;
+    uint64_t firstQueuedUs_ = 0, firstCompletedUs_ = 0;
 
     std::thread worker_;
     std::thread::id workerThreadId_;

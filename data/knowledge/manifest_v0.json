@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "knowledge_version": "aigis-v0",
+  "description": "Aigis Knowledge Layer v0 manifest for runtime AutoTranslate worker & offline seeder",
+  "exact_overrides_file": "exact_overrides_v0.json",
+  "proper_nouns_file": "proper_nouns_v0.json",
+  "pre_rules_file": "pre_rules_v0.json",
+  "post_rules_file": "post_rules_v0.json",
+  "glossary_file": "glossary_v0.json"
+}

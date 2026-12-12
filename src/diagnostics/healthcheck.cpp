@@ -11,6 +11,7 @@
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
+#include <mutex>
 #include <sstream>
 #include <unordered_set>
 
@@ -158,36 +159,71 @@ TextureProfileState EvaluateTextureHealth(HealthcheckReport& report,
     tex.statusPath = ttStatusPath;
 
     if (!manifestPath.empty()) {
-        aigiskr::core::JsonValue root;
-        std::string parseErr;
-        if (aigiskr::core::ParseJsonFile(manifestPath, root, parseErr) &&
-            root.type == aigiskr::core::JsonValue::Type::Object) {
-            const auto* rolesVal = root.Find("roles");
-            if (rolesVal && rolesVal->type == aigiskr::core::JsonValue::Type::Array) {
-                tex.manifestPresent = true;
-                tex.manifestRolesTotal = rolesVal->arrVal.size();
-                std::unordered_set<std::string> uniqueHashes;
-                for (const auto& entry : rolesVal->arrVal) {
-                    if (entry.type != aigiskr::core::JsonValue::Type::Object) continue;
-                    const auto* statusVal = entry.Find("status");
-                    if (statusVal && statusVal->AsString() == "CONFIRMED") {
-                        ++tex.manifestConfirmedRoles;
+        // Only the manifest is immutable between replacements. Status and its
+        // session freshness are evaluated from disk on every diagnostic tick.
+        struct ManifestCache {
+            std::string path, version, sha;
+            BY_HANDLE_FILE_INFORMATION info{};
+            size_t total{}, confirmed{}, hashes{};
+        };
+        static ManifestCache last;
+        static std::mutex mutex;
+        std::lock_guard lock(mutex);
+        struct File {
+            HANDLE h;
+            ~File() { if (h != INVALID_HANDLE_VALUE) CloseHandle(h); }
+        } file{CreateFileW(core::Utf8ToWide(manifestPath).c_str(), FILE_READ_ATTRIBUTES,
+                           FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr)};
+        BY_HANDLE_FILE_INFORMATION info{};
+        const bool stable = file.h != INVALID_HANDLE_VALUE && GetFileInformationByHandle(file.h, &info);
+        const auto& prev = last.info;
+        if (stable && last.path == manifestPath &&
+            prev.dwVolumeSerialNumber == info.dwVolumeSerialNumber &&
+            prev.nFileIndexHigh == info.nFileIndexHigh && prev.nFileIndexLow == info.nFileIndexLow &&
+            prev.nFileSizeHigh == info.nFileSizeHigh && prev.nFileSizeLow == info.nFileSizeLow &&
+            CompareFileTime(&prev.ftLastWriteTime, &info.ftLastWriteTime) == 0) {
+            tex.manifestPresent = true;
+            tex.manifestRolesTotal = last.total;
+            tex.manifestConfirmedRoles = last.confirmed;
+            tex.manifestUniqueHashes = last.hashes;
+            report.textureManifestSha256 = last.sha;
+            report.textureManifestVersion = last.version;
+        } else {
+            last = {};
+            aigiskr::core::JsonValue root;
+            std::string parseErr;
+            if (aigiskr::core::ParseJsonFile(manifestPath, root, parseErr) &&
+                root.type == aigiskr::core::JsonValue::Type::Object) {
+                const auto* rolesVal = root.Find("roles");
+                if (rolesVal && rolesVal->type == aigiskr::core::JsonValue::Type::Array) {
+                    tex.manifestPresent = true;
+                    tex.manifestRolesTotal = rolesVal->arrVal.size();
+                    std::unordered_set<std::string> uniqueHashes;
+                    for (const auto& entry : rolesVal->arrVal) {
+                        if (entry.type != aigiskr::core::JsonValue::Type::Object) continue;
+                        const auto* statusVal = entry.Find("status");
+                        if (statusVal && statusVal->AsString() == "CONFIRMED") {
+                            ++tex.manifestConfirmedRoles;
+                        }
+                        for (const auto& h : ExtractStringArray(entry, "all_hashes")) {
+                            uniqueHashes.insert(h);
+                        }
                     }
-                    for (const auto& h : ExtractStringArray(entry, "all_hashes")) {
-                        uniqueHashes.insert(h);
-                    }
+                    tex.manifestUniqueHashes = uniqueHashes.size();
+                    uint64_t schemaVer = ExtractUint64(root, "schema_version", 0);
+                    uint64_t manifestBytes = 0;
+                    std::string manifestSha;
+                    aigiskr::core::ComputeFileSha256Hex(aigiskr::core::Utf8ToWide(manifestPath), manifestSha, manifestBytes);
+                    report.textureManifestSha256 = manifestSha;
+                    report.textureManifestVersion = "schema_v" + std::to_string(schemaVer) +
+                                                    " (roles=" + std::to_string(tex.manifestConfirmedRoles) + "/" +
+                                                    std::to_string(tex.manifestRolesTotal) +
+                                                    ", hashes=" + std::to_string(tex.manifestUniqueHashes) + ")";
                 }
-                tex.manifestUniqueHashes = uniqueHashes.size();
-                uint64_t schemaVer = ExtractUint64(root, "schema_version", 0);
-                uint64_t manifestBytes = 0;
-                std::string manifestSha;
-                aigiskr::core::ComputeFileSha256Hex(aigiskr::core::Utf8ToWide(manifestPath), manifestSha, manifestBytes);
-                report.textureManifestSha256 = manifestSha;
-                report.textureManifestVersion = "schema_v" + std::to_string(schemaVer) +
-                                                " (roles=" + std::to_string(tex.manifestConfirmedRoles) + "/" +
-                                                std::to_string(tex.manifestRolesTotal) +
-                                                ", hashes=" + std::to_string(tex.manifestUniqueHashes) + ")";
             }
+            if (stable && tex.manifestPresent && !report.textureManifestSha256.empty())
+                last = {manifestPath, report.textureManifestVersion, report.textureManifestSha256, info,
+                        tex.manifestRolesTotal, tex.manifestConfirmedRoles, tex.manifestUniqueHashes};
         }
     }
 

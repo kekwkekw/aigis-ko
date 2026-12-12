@@ -7,3 +7,8 @@
 *.exe binary
 *.dll binary
 *.asi binary
+
+# Keep the exact bytes used for release input checks.
+data/** -text
+packaging/** -text
+LICENSES/** -text

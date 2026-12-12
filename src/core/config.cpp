@@ -280,7 +280,7 @@ ProbeConfig LoadProbeConfig(const std::wstring& iniPath,
     at.knowledgeDir = resolvePluginRel(ReadIniStringW(
         L"AutoTranslate", L"KnowledgeDir", L"AigisKR\\data\\knowledge", iniPath.c_str()));
     at.retranslateStale = (ReadIniInt(L"AutoTranslate", L"RetranslateStale", 0, iniPath.c_str()) != 0);
-    at.workerThreads = static_cast<uint32_t>(std::max<int>(1, ReadIniInt(L"AutoTranslate", L"WorkerThreads", 1, iniPath.c_str())));
+
     at.queueMax = static_cast<uint32_t>(std::max<int>(1, ReadIniInt(L"AutoTranslate", L"QueueMax", 4096, iniPath.c_str())));
     at.translateUI = (ReadIniInt(L"AutoTranslate", L"TranslateUI", 1, iniPath.c_str()) != 0);
     at.translateStory = (ReadIniInt(L"AutoTranslate", L"TranslateStory", 1, iniPath.c_str()) != 0);

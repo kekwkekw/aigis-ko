@@ -23,6 +23,9 @@ struct HdTransSelectionResult {
 /// Probe whether a directory contains a valid hdTrans engine layout (J2KEngine.dll + dicts.hdsnap).
 bool ProbeHdTransEngineRoot(const std::wstring& rootPath, std::string* detailOut = nullptr);
 
+/// Match the host version string without starting the child process or loading the DLL.
+std::string ProbeHdTransCacheVersion(const std::wstring& rootPath);
+
 /// Resolve host executable + Bundled/External/Auto hdTrans selection cleanly without loading J2KEngine.dll.
 HdTransSelectionResult ResolveHdTransSelection(const AutoTranslateConfig& cfg);
 

@@ -122,10 +122,31 @@ try {
     $atKlVer = if ($atNode -and $atNode.knowledge_version) { [string]$atNode.knowledge_version } else { "NONE" }
 
     $arch = if ([Environment]::Is64BitOperatingSystem) { "x64" } else { "x86" }
+    $receipt = $null
+    try {
+        $receipt = Get-Content -LiteralPath (Join-Path $Root "scripts\AigisKR\data\release.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+    } catch { $receipt = $null }
+    $packageVersion = if ($receipt.version) { $receipt.version } else { "UNKNOWN" }
+    $textureUpdate = $null
+    try {
+        $textureUpdate = Get-Content -LiteralPath (Join-Path $Root "TT\texture_update.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+    } catch { $textureUpdate = $null }
     $metaLines = @(
         "AigisKR Support Bundle Summary",
         "GeneratedUtc: $((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'))",
-        "AigisKRVersion: 0.1.0",
+        "AigisKRVersion: $packageVersion",
+        "ReleaseInputSha256: $($receipt.input_sha256)",
+        "BundledDictionarySha256: $($receipt.generations.dictionary)",
+        "BundledTexturesSha256: $($receipt.generations.textures)",
+        "BundledKnowledgeVersion: $($receipt.knowledge)",
+        "BundledDdsCount: $($receipt.textures.unique_hashes)",
+        "ImageWorkerSha256: $(Get-FileSha256OrMissing -Path (Join-Path $Root 'scripts\AigisKR\bin\AigisKR.TextureUpdate.exe'))",
+        "LastTextureUpdate: $($textureUpdate.status)",
+        "LastTextureMatches: $($textureUpdate.matched)",
+        "LastTextureReview: $($textureUpdate.review)",
+        "LastTextureWaiting: $($textureUpdate.missing)",
+        "BundledMissingVariants: $($receipt.textures.missing_dds.Count)",
+        "RebaseRecipesSha256: $(Get-FileSha256OrMissing -Path (Join-Path $Root 'TT\rebase_bank\recipes.json'))",
         "WindowsVersion: $osCaption",
         "OSArchitecture: $arch",
         "GameRootRedacted: $(Redact-Text -Text $Root)",

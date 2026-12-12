@@ -1,0 +1,293 @@
+{
+  "_meta": {
+    "version": "v0.3-reviewed-ui",
+    "generated_at_utc": "2026-12-12T03:32:30Z",
+    "template_count": 41,
+    "regex_count": 3,
+    "r3_1_candidate": {
+      "base_version": "R2",
+      "added_templates": [
+        "tpl_gold_armor_reward_modal",
+        "tpl_skip_ticket_count"
+      ]
+    },
+    "rc2_promotion": "Promoted +2 templates from templates_r3_1_candidate.json"
+  },
+  "templates": [
+    {
+      "id": "tpl_ato_paren",
+      "source_ref": "R17/R18/R19 StatusWindow & SystemText",
+      "source_pattern": "(あと{int:days})",
+      "target_template": "(남음{days})"
+    },
+    {
+      "id": "tpl_ato_days_banner",
+      "source_ref": "R0_sample Notice/Banner",
+      "source_pattern": "あと{int:days}日で終了!!",
+      "target_template": "종료까지 {days}일!!"
+    },
+    {
+      "id": "tpl_download_progress_nl",
+      "source_ref": "R0_sample Title/Loading",
+      "source_pattern": "データダウンロード中...( {int:cur}/{int:tot} )\n",
+      "target_template": "데이터 다운로드 중...( {cur}/{tot} )\n"
+    },
+    {
+      "id": "tpl_download_progress",
+      "source_ref": "R0_sample Title/Loading (no newline)",
+      "source_pattern": "データダウンロード中...( {int:cur}/{int:tot} )",
+      "target_template": "데이터 다운로드 중...( {cur}/{tot} )"
+    },
+    {
+      "id": "tpl_achievement_rate",
+      "source_ref": "R0_sample Story Quest Completion",
+      "source_pattern": "達成率:{int:pct}%",
+      "target_template": "달성률: {pct}%"
+    },
+    {
+      "id": "tpl_team_no",
+      "source_ref": "R23 TeamMenu",
+      "source_pattern": "チーム{int:no}",
+      "target_template": "팀 {no}"
+    },
+    {
+      "id": "tpl_barracks_no",
+      "source_ref": "R16 UnitTopMenu",
+      "source_pattern": "第{int:no}兵舎",
+      "target_template": "제{no}병사"
+    },
+    {
+      "id": "tpl_next_exp_parens",
+      "source_ref": "R9 StatusWindow あと(99999)",
+      "source_pattern": "あと({int:exp})",
+      "target_template": "남음({exp})"
+    },
+    {
+      "id": "tpl_barracks_carrier_no",
+      "source_ref": "R16 UnitTopMenu carrier-encoded",
+      "source_pattern": "橡{int:no}糺筏",
+      "target_template": "제{no}병사"
+    },
+    {
+      "id": "tpl_spirit_storage_carrier",
+      "source_ref": "R16 UnitTopMenu carrier-encoded",
+      "source_pattern": "★{int:star} 渥慇 漿宍 糠鮐禾",
+      "target_template": "★{star} 이하 유닛 보관소"
+    },
+    {
+      "id": "tpl_remaining_hours",
+      "source_ref": "R1 live Notice/Shop countdown",
+      "source_pattern": "終了まで{int:hours}時間",
+      "target_template": "종료까지 {hours}시간"
+    },
+    {
+      "id": "tpl_dmm_data_slot",
+      "source_ref": "R1 live DMM receipt label",
+      "source_pattern": "データ{int:slot}で受取る",
+      "target_template": "데이터 {slot}로 받기"
+    },
+    {
+      "id": "tpl_title_rank_colon",
+      "source_ref": "R1 live rank label",
+      "source_pattern": "ランク： {int:rank}",
+      "target_template": "랭크: {rank}"
+    },
+    {
+      "id": "tpl_team_white_no",
+      "source_ref": "R2 live TeamMenu/SortieConfirm colored team label",
+      "source_pattern": "%c[ffffff]チーム{int:no}",
+      "target_template": "%c[ffffff]팀 {no}"
+    },
+    {
+      "id": "tpl_story_achievement_pct",
+      "source_ref": "R2 live StorySelect achievement rate",
+      "source_pattern": "達成度：{int:pct}％",
+      "target_template": "달성도: {pct}%"
+    },
+    {
+      "id": "tpl_charisma_cost",
+      "source_ref": "R2 live QuestSelect charisma badge",
+      "source_pattern": "カリスマ{int:cost}",
+      "target_template": "카리스마 {cost}"
+    },
+    {
+      "id": "tpl_unearned_star",
+      "source_ref": "R2 live QuestSelect unearned star count",
+      "source_pattern": "未☆{int:star}",
+      "target_template": "미달성 ★{star}"
+    },
+    {
+      "id": "tpl_event_year_battle",
+      "source_ref": "R2 live EventHistory year tab",
+      "source_pattern": "{int:yr}年目の戦い",
+      "target_template": "{yr}년차 전투"
+    },
+    {
+      "id": "tpl_exchange_qty",
+      "source_ref": "R2 live Exchange quantity badge",
+      "source_pattern": "{int:qty}個",
+      "target_template": "{qty}개"
+    },
+    {
+      "id": "tpl_exchange_rem",
+      "source_ref": "R2 live Exchange remaining count",
+      "source_pattern": "交換回数：あと{int:n}回まで",
+      "target_template": "교환 횟수: 남은 {n}회"
+    },
+    {
+      "id": "tpl_skip_ticket_x",
+      "source_ref": "R2 live Exchange skip ticket count",
+      "source_pattern": "委任チケットx{int:n}",
+      "target_template": "위임 티켓 x{n}"
+    },
+    {
+      "id": "tpl_tower_rank_req",
+      "source_ref": "R2 live Mission Tower rank popup",
+      "source_pattern": "英傑の塔に\n挑戦するには、プレイヤーランクが\n{int:rank}以上必要です。",
+      "target_template": "영걸의 탑에\n도전하려면 플레이어 랭크가\n{rank} 이상이어야 합니다."
+    },
+    {
+      "id": "tpl_battle_star_gold",
+      "source_ref": "R2 live Battle Result star gold bonus popup",
+      "source_pattern": "★{int:star}つ獲得！\n入手G{num:mult}倍！",
+      "target_template": "★{star} 획득!\n획득 G {mult}배!"
+    },
+    {
+      "id": "tpl_crystal_bonus",
+      "source_ref": "R2 live Battle Result time crystal bonus note",
+      "source_pattern": "刻水晶×{num:m1}  (ドロップ数の{num:m2}倍の刻水晶を獲得)",
+      "target_template": "각수정 ×{m1} (드롭 수의 {m2}배 각수정 획득)"
+    },
+    {
+      "id": "tpl_unit_count_tai",
+      "source_ref": "R2 live SpiritStorage count",
+      "source_pattern": "{int:cnt}体",
+      "target_template": "{cnt}체"
+    },
+    {
+      "id": "tpl_storage_cap_slash",
+      "source_ref": "R2 live SpiritStorage capacity denominator",
+      "source_pattern": "/{int:cap}体",
+      "target_template": "/{cap}체"
+    },
+    {
+      "id": "tpl_storage_count_slash",
+      "source_ref": "R2 live SpiritStorage count+capacity label",
+      "source_pattern": "預けている数　   /{int:cap}体",
+      "target_template": "보관 중인 수    /{cap}체"
+    },
+    {
+      "id": "tpl_barracks_storage_rem",
+      "source_ref": "R2 live SpiritStorage barracks deposit capacity",
+      "source_pattern": "第{int:no}兵舎\n預けられる数：{int:rem}体",
+      "target_template": "제{no}병사\n보관 가능 수: {rem}체"
+    },
+    {
+      "id": "tpl_barracks_move_ratio",
+      "source_ref": "R2 live Barracks2 deposit counter",
+      "source_pattern": " 選択されたユニットを\n    第{int:no}兵舎へ移動\n      {int:cur}/{int:max}",
+      "target_template": "선택한 유닛을\n제{no}병사로 이동\n{cur}/{max}"
+    },
+    {
+      "id": "tpl_team_copy_confirm",
+      "source_ref": "R3 preflight TeamCopy source confirm modal (SystemText.atb 1184)",
+      "source_pattern": "『{text:name}』\nをコピー元に設定しますか？",
+      "target_template": "『{name}』을(를)\n복사 원본으로 설정하시겠습니까?"
+    },
+    {
+      "id": "tpl_team_copy_done",
+      "source_ref": "R3 preflight TeamCopy source confirmed modal (SystemText.atb 1185)",
+      "source_pattern": "『{text:name}』\nをコピー元に設定しました。",
+      "target_template": "『{name}』을(를)\n복사 원본으로 설정했습니다."
+    },
+    {
+      "id": "tpl_gold_armor_reward_modal",
+      "source_ref": "R3.1 Area A RewardConfirmModal (0x57d40b)",
+      "source_pattern": "基本獲得Ｇ：{int:gold}\n\n獲得ランクEXP：{int:exp}\n\n次のランクまで：{int:next}",
+      "target_template": "기본 획득 G：{gold}\n\n획득 랭크 EXP：{exp}\n\n다음 랭크까지：{next}"
+    },
+    {
+      "id": "tpl_skip_ticket_count",
+      "source_ref": "R3.1 Area A Delegation ticket count (0x74ebc)",
+      "source_pattern": "{int:count}枚",
+      "target_template": "{count}장"
+    },
+    {
+      "id": "tpl_reset_month",
+      "source_ref": "2026-12-12 live UI",
+      "source_pattern": "毎月{int:day}日目の{int:hour}:{int:minute}にリセットされます。",
+      "target_template": "매월 {day}일 {hour}:{minute}에 초기화됩니다."
+    },
+    {
+      "id": "tpl_reset_day",
+      "source_ref": "2026-12-12 live UI",
+      "source_pattern": "毎日{int:hour}:{int:minute}にリセットされます。",
+      "target_template": "매일 {hour}:{minute}에 초기화됩니다."
+    },
+    {
+      "id": "tpl_fame_units",
+      "source_ref": "2026-12-12 live UI",
+      "source_pattern": "{int:n}体のユニットを殿堂入りさせる",
+      "target_template": "유닛 {n}명 전당에 등록하기"
+    },
+    {
+      "id": "tpl_skin_count",
+      "source_ref": "2026-12-12 live UI",
+      "source_pattern": "累計{int:n}個のスキンを入手する",
+      "target_template": "스킨 누적 {n}개 획득"
+    },
+    {
+      "id": "tpl_task_clear",
+      "source_ref": "2026-12-12 live UI",
+      "source_pattern": "ミッション又はクエストを{int:n}回クリア",
+      "target_template": "미션 또는 퀘스트 {n}회 클리어"
+    },
+    {
+      "id": "tpl_stamp_total",
+      "source_ref": "2026-12-12 stamp card",
+      "source_pattern": "神聖結晶合計{int:n}個などを獲得可能",
+      "target_template": "신성결정 총 {n}개 등 획득 가능"
+    },
+    {
+      "id": "tpl_stamp_legend",
+      "source_ref": "2026-12-12 stamp card",
+      "source_pattern": "１日目にはブラック出現確率20％のレジェンドチケット\n２日以降に神聖結晶合計{int:n}個を含むアイテムを獲得可能！",
+      "target_template": "1일차에는 블랙 출현율 20% 레전드 티켓\n2일차부터 신성결정 총 {n}개 등 획득 가능!"
+    },
+    {
+      "id": "tpl_stamp_special",
+      "source_ref": "2026-12-12 stamp card",
+      "source_pattern": "神聖結晶あと【{int:n}個】使用すると\n{int:m}月はスペシャルスタンプカードに！",
+      "target_template": "신성결정을 【{n}개】 더 사용하면\n{m}월에는 스페셜 스탬프 카드!"
+    }
+  ],
+  "regex_rules": [
+    {
+      "id": "rx_exchange_unlock_title",
+      "source_ref": "R25_title_unlock_translation",
+      "anchor_contains": "交換所にて入手すると解放",
+      "pattern": "^(.+?)を\\n交換所にて入手すると解放$",
+      "replacement": "\\1을\n교환소에서 획득 시 해금",
+      "sample_input": "蒼穹の翼を\n交換所にて入手すると解放",
+      "sample_expected": "蒼穹の翼을\n교환소에서 획득 시 해금"
+    },
+    {
+      "id": "rx_rank_unlock_title",
+      "source_ref": "R2 live TitleChange rank unlock requirement",
+      "anchor_contains": "になると解放",
+      "pattern": "^プレイヤーランクが\\n(\\d+)になると解放$",
+      "replacement": "플레이어 랭크\n\\1 달성 시 해금",
+      "sample_input": "プレイヤーランクが\n54になると解放",
+      "sample_expected": "플레이어 랭크\n54 달성 시 해금"
+    },
+    {
+      "id": "rx_grand_subjugation_unlock",
+      "source_ref": "R2 live TitleChange/Practice unlock requirement",
+      "anchor_contains": "大総力戦ミッション",
+      "pattern": "^大総力戦ミッション\\n「(.+?)」を\\nクリアで解放$",
+      "replacement": "대총력전 미션\n「\\1」\n클리어 시 해금",
+      "sample_input": "大総力戦ミッション\n「神獣フンババ降臨　極級」を\nクリアで解放",
+      "sample_expected": "대총력전 미션\n「神獣フンババ降臨　極級」\n클리어 시 해금"
+    }
+  ]
+}

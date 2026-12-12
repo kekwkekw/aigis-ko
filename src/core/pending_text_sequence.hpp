@@ -18,13 +18,14 @@ public:
         std::array<uint32_t, 10> initialColors{};
         uint32_t thread = 0;
         uint64_t revision = 0, serial = 0;
+        float origScaleX = 1.0f;
         bool valid = true;
     };
     explicit PendingTextSequence(size_t limit = 0, size_t maxParts = 0, size_t maxBytes = 0)
         : limit_(limit), maxParts_(maxParts), maxBytes_(maxBytes) {}
 
     bool Append(uintptr_t id, bool emptyDraw, uint32_t thread, Part part,
-                const std::array<uint32_t, 10>& colors) {
+                const std::array<uint32_t, 10>& colors, float origScaleX = 1.0f) {
         std::lock_guard lock(mutex_);
         auto it = entries_.find(id);
         if (it == entries_.end()) {
@@ -32,6 +33,7 @@ public:
             it = entries_.emplace(id, Binding{}).first;
             it->second.thread = thread;
             it->second.initialColors = colors;
+            it->second.origScaleX = origScaleX;
         }
         auto& b = it->second;
         if (!b.valid) return false;
@@ -57,6 +59,13 @@ public:
         b.revision = revision;
         for (const auto& p : b.parts) if (p.pending) { out = b; return true; }
         return false;
+    }
+    void Defer(uintptr_t id, uint64_t serial) {
+        std::lock_guard lock(mutex_);
+        const auto it = entries_.find(id);
+        if (it != entries_.end() && it->second.serial == serial) {
+            it->second.revision = 0;
+        }
     }
     template<class Lookup> static bool Resolve(Binding& b, Lookup lookup) {
         bool changed = false;

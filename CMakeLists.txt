@@ -1,5 +1,12 @@
 cmake_minimum_required(VERSION 3.28)
 project(AigisKR_R0 LANGUAGES C CXX)
+set(version_file "${CMAKE_CURRENT_SOURCE_DIR}/VERSION")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${version_file}")
+file(STRINGS "${version_file}" AIGISKR_VERSION LIMIT_COUNT 1)
+set(worker_version_file "${CMAKE_CURRENT_SOURCE_DIR}/TEXTURE_VERSION")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${worker_version_file}")
+file(STRINGS "${worker_version_file}" TEXTURE_VERSION LIMIT_COUNT 1)
+
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -27,6 +34,7 @@ target_include_directories(hooking_patterns PUBLIC
 target_compile_features(hooking_patterns PUBLIC cxx_std_20)
 
 add_library(AigisKR SHARED
+    src/core/auto_rebase_textures.cpp
     src/core/config.cpp
     src/core/coverage.cpp
     src/core/logger.cpp
@@ -62,7 +70,7 @@ target_compile_definitions(AigisKR PRIVATE
     UNICODE
     _UNICODE
     ZYDIS_STATIC_BUILD
-    AIGISKR_VERSION_STR="0.1.0-rc.9"
+    AIGISKR_VERSION_STR="${AIGISKR_VERSION}"
 )
 target_compile_options(AigisKR PRIVATE /utf-8)
 target_link_libraries(AigisKR PRIVATE
@@ -75,9 +83,9 @@ target_link_libraries(AigisKR PRIVATE
     uuid
 )
 
-add_executable(translation_core_tests
-    tests/translation_core_tests.cpp
+set(RUNTIME_TEST_SOURCES
     src/core/mem_safe.cpp
+    src/core/auto_rebase_textures.cpp
     src/core/auto_translate.cpp
     src/core/config.cpp
     src/core/coverage.cpp
@@ -91,23 +99,34 @@ add_executable(translation_core_tests
     src/core/translation_core.cpp
     src/diagnostics/healthcheck.cpp
 )
-target_include_directories(translation_core_tests PRIVATE
-    src
-    tools
-)
-target_link_libraries(translation_core_tests PRIVATE
-    bcrypt
-)
-target_compile_definitions(translation_core_tests PRIVATE
-    WIN32_LEAN_AND_MEAN
-    NOMINMAX
-    UNICODE
-    _UNICODE
-    AIGISKR_VERSION_STR="0.1.0-rc.9"
-)
-target_compile_options(translation_core_tests PRIVATE /utf-8)
+add_executable(translation_core_tests tests/translation_core_tests.cpp ${RUNTIME_TEST_SOURCES})
+add_executable(runtime_probe tests/runtime_probe.cpp ${RUNTIME_TEST_SOURCES})
+foreach(t translation_core_tests runtime_probe)
+    target_include_directories(${t} PRIVATE
+        src
+        tools
+    )
+    target_link_libraries(${t} PRIVATE
+        bcrypt
+    )
+    target_compile_definitions(${t} PRIVATE
+        WIN32_LEAN_AND_MEAN
+        NOMINMAX
+        UNICODE
+        _UNICODE
+        AIGISKR_VERSION_STR="${AIGISKR_VERSION}"
+    )
+    target_compile_options(${t} PRIVATE /utf-8)
+endforeach()
 
 add_subdirectory(tools/hdtrans_host)
+
+add_executable(AigisKR_TextureUpdate src/texture_update/main.cpp src/core/mini_json.cpp)
+target_include_directories(AigisKR_TextureUpdate PRIVATE src)
+target_compile_definitions(AigisKR_TextureUpdate PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE AIGISKR_VERSION_STR="${TEXTURE_VERSION}")
+target_compile_options(AigisKR_TextureUpdate PRIVATE /utf-8)
+target_link_libraries(AigisKR_TextureUpdate PRIVATE bcrypt windowscodecs ole32)
+set_target_properties(AigisKR_TextureUpdate PROPERTIES OUTPUT_NAME "AigisKR.TextureUpdate")
 
 # Independent production-client fault probes. These are never packaged.
 add_executable(hdtrans_fault_stub tests/host_fault_stub.cpp)

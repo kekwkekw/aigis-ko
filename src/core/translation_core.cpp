@@ -123,35 +123,38 @@ bool TranslationCore::LoadFromJsonBytesUnlocked(std::string_view jsonUtf8, bool 
         return false;
     }
 
-    ExactMap loadedExact = mergeOverlay ? std::move(exact_) : ExactMap{};
+    ExactMap loadedExact = mergeOverlay ? exact_ : ExactMap{};
     if (primaryObj) {
         if (!mergeOverlay) {
             loadedExact.reserve(primaryObj->objVal.size());
         }
         for (const auto& [k, v] : primaryObj->objVal) {
-            if (v.type == JsonValue::Type::String) {
-                loadedExact.insert_or_assign(NormalizeLineEndings(k), NormalizeLineEndings(v.strVal));
+            if (v.type != JsonValue::Type::String) {
+                if (errorOut) *errorOut = "invalid exact translation";
+                return false;
             }
+            loadedExact.insert_or_assign(NormalizeLineEndings(k), NormalizeLineEndings(v.strVal));
         }
     }
 
-    ContextMap loadedCtx = mergeOverlay ? std::move(exactContext_) : ContextMap{};
+    ContextMap loadedCtx = mergeOverlay ? exactContext_ : ContextMap{};
     if (const JsonValue* ctxObj = root.Find("exact_context")) {
         if (ctxObj->type != JsonValue::Type::Object) {
             if (errorOut) *errorOut = "'exact_context' must be a JSON object";
-            if (mergeOverlay) {
-                exact_ = std::move(loadedExact);
-                exactContext_ = std::move(loadedCtx);
-            }
             return false;
         }
         for (const auto& [ctxName, inner] : ctxObj->objVal) {
-            if (inner.type != JsonValue::Type::Object) continue;
+            if (inner.type != JsonValue::Type::Object) {
+                if (errorOut) *errorOut = "invalid context dictionary";
+                return false;
+            }
             ExactMap& bucket = loadedCtx[ctxName];
             for (const auto& [k, v] : inner.objVal) {
-                if (v.type == JsonValue::Type::String) {
-                    bucket.insert_or_assign(NormalizeLineEndings(k), NormalizeLineEndings(v.strVal));
+                if (v.type != JsonValue::Type::String) {
+                    if (errorOut) *errorOut = "invalid contextual translation";
+                    return false;
                 }
+                bucket.insert_or_assign(NormalizeLineEndings(k), NormalizeLineEndings(v.strVal));
             }
         }
     }
@@ -160,8 +163,6 @@ bool TranslationCore::LoadFromJsonBytesUnlocked(std::string_view jsonUtf8, bool 
         std::string tplErr;
         if (!templateMatcher_.LoadFromJsonValue(root, tplErr, true)) {
             if (errorOut) *errorOut = tplErr;
-            exact_ = std::move(loadedExact);
-            exactContext_ = std::move(loadedCtx);
             return false;
         }
     }

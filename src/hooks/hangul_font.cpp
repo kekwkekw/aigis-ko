@@ -210,11 +210,11 @@ private:
     std::unordered_map<uint16_t, GdiFontEntry> fonts_;
 };
 
-SafetyHookInline g_hookGetOrCacheGlyph{};
+auto& g_hookGetOrCacheGlyph = *new SafetyHookInline;
 std::atomic<bool> g_hangulEnabled{true};
 std::mutex g_cacheMu;
 std::vector<CachePageState> g_pageStates;
-GdiHangulRasterizer g_rasterizer;
+auto& g_rasterizer = *new GdiHangulRasterizer;
 HangulFontStats g_stats;
 
 bool IsHangulCodepoint(uint32_t cp) {
@@ -462,11 +462,9 @@ int32_t __fastcall DetourGetOrCacheGlyph(void* self, void* /*edx*/, uint32_t cod
         const bool wasUsed = ex.used[slotIdx];
 
         if (!isHangul) {
-            bool logUnsupported = false;
             if (missingFromRange && codepoint > 0x20u && codepoint != 0x00A0u && codepoint != 0x3000u) {
                 if (g_loggedUnsupportedGlyphs.insert(codepoint).second) {
                     ++g_stats.unsupportedGlyphs;
-                    logUnsupported = true;
                 }
             }
             if (prevHangulCp != 0) {
@@ -476,10 +474,6 @@ int32_t __fastcall DetourGetOrCacheGlyph(void* self, void* /*edx*/, uint32_t cod
             }
             st.slotCp[slotIdx] = 0;
             ex.used[slotIdx] = true;
-            if (logUnsupported) {
-                lock.unlock();
-                core::Logger::Instance().Logf("[FONT] AUTO_GLYPH_UNSUPPORTED U+%04X", codepoint);
-            }
             return rawSlot;
         }
 
@@ -528,18 +522,6 @@ int32_t __fastcall DetourGetOrCacheGlyph(void* self, void* /*edx*/, uint32_t cod
             ++inst.hangulRasterized;
             if (inst.minAdvX == 0 || advX < inst.minAdvX) inst.minAdvX = advX;
             if (advX > inst.maxAdvX) inst.maxAdvX = advX;
-            if (g_stats.hangulRasterized <= 5) {
-                core::Logger::Instance().Logf(
-                    "[FONT] rasterized Hangul U+%04X self=0x%08X page=%u slot=%d rect=(%d,%d %dx%d)",
-                    codepoint,
-                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)),
-                    page,
-                    static_cast<int>(slot),
-                    static_cast<int>(rect.x),
-                    static_cast<int>(rect.y),
-                    static_cast<int>(rect.w),
-                    static_cast<int>(rect.h));
-            }
             if (!g_inStressRun &&
                 g_fontStressEnabled.load(std::memory_order_relaxed) &&
                 !g_fontStressDone.exchange(true, std::memory_order_acq_rel)) {

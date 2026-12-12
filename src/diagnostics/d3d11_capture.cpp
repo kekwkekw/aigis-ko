@@ -39,9 +39,9 @@ std::atomic<uint32_t> g_snapCount{0};
 std::atomic<ULONGLONG> g_lastCaptureTick{0};
 std::atomic<uint64_t> g_presentCalls{0};
 
-SafetyHookInline g_presentHook;
-std::thread g_bootstrapThread;
-std::thread g_writerThread;
+auto& g_presentHook = *new SafetyHookInline;
+auto& g_bootstrapThread = *new std::thread;
+auto& g_writerThread = *new std::thread;
 
 std::mutex g_queueMutex;
 std::condition_variable g_queueCv;

@@ -66,7 +66,9 @@ public:
     /// before invoking J2KEngine).
     bool LookupExactOverride(std::string_view normalizedSource, std::string& outTranslated) const;
 
-    /// Apply PreRules + ProperNoun sentinel masking on a tag-masked UTF-8 string.
+    /// Whole-source lookup for exact overrides and unguarded proper names only.
+    bool LookupStandalone(std::string_view source, std::string& out) const;
+    bool HasDomainRules() const noexcept;
     PreProcessResult PreProcess(std::string_view tagMaskedSource, std::string_view screenTag = {}) const;
 
     /// Restore ProperNoun sentinels (with Hangul batchim particle agreement) and
@@ -115,6 +117,7 @@ private:
     bool loaded_ = false;
     std::string version_;
     std::unordered_map<std::string, std::string> exactOverrides_;
+    std::unordered_map<std::string, std::string> standalone_;
     std::vector<ProperNounRule> properNouns_;
     std::vector<RewriteRule> preRules_;
     std::vector<RewriteRule> postRules_;

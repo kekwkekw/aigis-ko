@@ -87,14 +87,14 @@ bool ContainsCaseInsensitive(std::string_view haystack, std::string_view needle)
     return false;
 }
 
-bool IsStoryTextOrigin(uint32_t callerRva, std::string_view screenTag) noexcept {
-    if (callerRva == 0xAD6C0u || callerRva == 0x6e399du || callerRva == 0x63d61du) {
-        return true;
-    }
-    return ContainsCaseInsensitive(screenTag, "story") ||
-           ContainsCaseInsensitive(screenTag, "adv") ||
-           ContainsCaseInsensitive(screenTag, "dialogue") ||
-           ContainsCaseInsensitive(screenTag, "novel");
+bool IsStoryTextOrigin(uint32_t, std::string_view screen) noexcept {
+    // The writer is resolved in the hooks. Avoid classifying History and
+    // Adventure UI by accidental substring or a return address from an old build.
+    const auto role = screen.substr(0, screen.find_first_of("./:"));
+    for (auto name : {std::string_view("story"), std::string_view("adv"),
+                      std::string_view("dialogue"), std::string_view("novel")})
+        if (role.size() == name.size() && ContainsCaseInsensitive(role, name)) return true;
+    return false;
 }
 
 bool LooksLikeInternalOrUrlToken(std::string_view s) noexcept {
@@ -238,6 +238,10 @@ bool AutoTranslateManager::Initialize(const AutoTranslateConfig& cfg,
     knowledge_.Clear();
     pendingKeys_.clear();
     failedKeys_.clear();
+    retryAfter_.clear();
+    promotedActive_.clear();
+    firstQueuedUs_ = firstCompletedUs_ = 0;
+    measurementsEvicted_ = retriesExhausted_ = retriesScheduled_ = 0;
     queue_.clear();
 
     overridesLoaded_ = 0;
@@ -323,9 +327,12 @@ bool AutoTranslateManager::Initialize(const AutoTranslateConfig& cfg,
             Logger::Instance().Logf("[KNOWLEDGE] Knowledge Layer not loaded (%s) -- raw hdTrans mode", klErr.c_str());
         }
     }
+    cfg_.useSessionContext |= knowledge_.HasDomainRules();
     if (cfg_.cacheEnabled) {
-        LoadJsonlCacheUnlocked(cfg_.seedCacheFile, true);
-        LoadJsonlCacheUnlocked(cfg_.cacheFile, false);
+        const auto expectedEngine = cfg_.retranslateStale && backendAvailable_ && !customBackendInjected_
+                                      ? ProbeHdTransCacheVersion(resolvedEngineRoot_) : std::string();
+        LoadJsonlCacheUnlocked(cfg_.seedCacheFile, true, expectedEngine);
+        LoadJsonlCacheUnlocked(cfg_.cacheFile, false, expectedEngine);
     }
 
     if (!backendAvailable_) {
@@ -355,7 +362,7 @@ bool AutoTranslateManager::Initialize(const AutoTranslateConfig& cfg,
 }
 
 void AutoTranslateManager::Shutdown(bool allowModuleUnload) {
-    StopInternal(allowModuleUnload, allowModuleUnload);
+    StopInternal(allowModuleUnload, true);
 }
 
 void AutoTranslateManager::StopInternal(bool allowModuleUnload, bool destroyBackend) {
@@ -366,22 +373,13 @@ void AutoTranslateManager::StopInternal(bool allowModuleUnload, bool destroyBack
         stopRequested_ = true;
         queue_.clear();
         pendingKeys_.clear();
+        unbound_.clear();
     }
     cv_.notify_all();
 
-    if (wasRunning) {
-        if (allowModuleUnload) {
-            worker_.join();
-        } else {
-            // Wait briefly for kernel exit cleanup without blocking indefinitely under loader lock.
-            HANDLE th = reinterpret_cast<HANDLE>(worker_.native_handle());
-            if (th && WaitForSingleObject(th, 50) == WAIT_OBJECT_0) {
-                worker_.join();
-            } else {
-                worker_.detach();
-            }
-        }
-    }
+    // Only called from explicit shutdown or reinitialization, never DllMain.
+    // Timeout controls the host, not ownership of the translating thread.
+    if (wasRunning) worker_.join();
 
     if (backend_) {
         backend_->Shutdown(allowModuleUnload);
@@ -392,10 +390,7 @@ void AutoTranslateManager::StopInternal(bool allowModuleUnload, bool destroyBack
                 cachedHostTelemetry_ = snap;
             }
         }
-        if (!allowModuleUnload) {
-            // Leak intentionally on process exit detach after disabling pointers cleanly.
-            backend_.release();
-        } else if (destroyBackend) {
+        if (destroyBackend) {
             backend_.reset();
         }
     }
@@ -460,7 +455,7 @@ void AutoTranslateManager::LoadOverridesUnlocked(const std::wstring& path) {
     }
 }
 
-void AutoTranslateManager::LoadJsonlCacheUnlocked(const std::wstring& path, bool isSeed) {
+void AutoTranslateManager::LoadJsonlCacheUnlocked(const std::wstring& path, bool isSeed, std::string_view expectedEngine) {
     if (path.empty()) {
         return;
     }
@@ -527,22 +522,28 @@ void AutoTranslateManager::LoadJsonlCacheUnlocked(const std::wstring& path, bool
         }
 
         const std::string expectedKlVer = knowledge_.IsLoaded() ? knowledge_.Version() : std::string();
-        if (cfg_.retranslateStale && !expectedKlVer.empty() && rowKlVer != expectedKlVer) {
+        const auto* ver = obj.Find("ver");
+        // An unknown engine is still usable offline. User overrides bypass this cache entirely.
+        const bool staleEngine = !expectedEngine.empty() &&
+                                 (!ver || ver->AsString() != expectedEngine);
+        if (cfg_.retranslateStale && (staleEngine || (!expectedKlVer.empty() && rowKlVer != expectedKlVer))) {
             ++staleCacheSkipped_;
             continue;
         }
 
-        const auto existingIt = cache_.find(src);
+        const auto* screen = obj.Find("screen");
+        const auto key = CacheKey(src, screen ? screen->AsString() : "");
+        const auto existingIt = cache_.find(key);
         if (existingIt != cache_.end() && !expectedKlVer.empty()) {
-            const auto verIt = cacheKlVer_.find(src);
+            const auto verIt = cacheKlVer_.find(key);
             if (verIt != cacheKlVer_.end() && verIt->second == expectedKlVer && rowKlVer != expectedKlVer) {
                 ++staleCacheSkipped_;
                 continue;
             }
         }
 
-        cache_[src] = dst;
-        cacheKlVer_[src] = rowKlVer;
+        cache_[key] = dst;
+        cacheKlVer_[key] = rowKlVer;
         if (isSeed) {
             ++seedCacheLoaded_;
         } else {
@@ -635,57 +636,97 @@ bool AutoTranslateManager::LookupOverride(std::string_view normalizedSource,
     return false;
 }
 
-AutoLookupOutcome AutoTranslateManager::LookupCacheOrQueue(std::string_view normalizedSource,
-                                                             uint32_t callerRva,
-                                                             std::string_view screenTag,
-                                                             std::string& outTranslated) {
-    if (!cfg_.enabled) {
-        return AutoLookupOutcome::Disabled;
-    }
+std::string AutoTranslateManager::CacheKey(std::string_view source, std::string_view screen) const {
+    // Empty and Startup are historical names for unclassified UI. Keep them readable.
+    if (screen.empty() || screen == "Startup") screen = "UI";
+    if (!cfg_.useSessionContext && screen != "Story.Speaker")
+        screen = IsStoryTextOrigin(0, screen) ? "Story" : "UI";
+    return std::to_string(screen.size()) + ":" + std::string(screen) + std::string(source);
+}
 
-    std::lock_guard<std::mutex> lock(mutex_);
-    const std::string key(normalizedSource);
-    const auto it = cache_.find(key);
-    if (it != cache_.end()) {
-        outTranslated = it->second;
-        ++cacheHits_;
-        return AutoLookupOutcome::CacheHit;
-    }
+bool AutoTranslateManager::KnownTerm(std::string_view src, std::string& out) const {
+    std::string term;
+    if (!knowledge_.LookupStandalone(src, term) || term.empty() ||
+        !ValidateTagPreservation(src, term).valid) return false;
+    out = std::move(term);
+    return true;
+}
 
-    ++cacheMisses_;
-
-    if (failedKeys_.find(key) != failedKeys_.end()) {
-        return AutoLookupOutcome::PreviouslyFailed;
-    }
-    if (pendingKeys_.find(key) != pendingKeys_.end()) {
-        ++jobsDeduplicated_;
-        return AutoLookupOutcome::AlreadyPending;
-    }
-
-    const auto cand = EvaluateAutoTranslateCandidate(normalizedSource, callerRva, screenTag, cfg_, coverageTracker_);
-    if (!cand.accepted) {
+AutoLookupOutcome AutoTranslateManager::LookupCacheOrQueue(std::string_view source, uint32_t caller,
+        std::string_view screen, std::string& out, bool measurement, std::string* pendingKey) {
+    if (pendingKey) pendingKey->clear();
+    if (!cfg_.enabled) return AutoLookupOutcome::Disabled;
+    if (screen.empty() || screen == "Startup") screen = "UI";
+    const bool story = IsStoryTextOrigin(0, screen);
+    if (story ? !cfg_.translateStory : !cfg_.translateUI) {
+        std::lock_guard lock(mutex_);
         ++filteredOut_;
         return AutoLookupOutcome::Filtered;
     }
+    if (KnownTerm(source, out)) {
+        std::lock_guard lock(mutex_);
+        ++klExactHits_;
+        return AutoLookupOutcome::CacheHit;
+    }
 
-    if (stopRequested_ || !workerRunning_ || !backendAvailable_) {
+    const auto key = CacheKey(source, screen);
+    std::lock_guard lock(mutex_);
+    if (auto it = cache_.find(key); it != cache_.end()) {
+        out = it->second;
+        ++cacheHits_;
+        return AutoLookupOutcome::CacheHit;
+    }
+    if (failedKeys_.count(key)) return AutoLookupOutcome::PreviouslyFailed;
+    if (auto it = retryAfter_.find(key); it != retryAfter_.end()) {
+        if (it->second > std::chrono::steady_clock::now()) return AutoLookupOutcome::PreviouslyFailed;
+        retryAfter_.erase(it);
+    }
+    if (pendingKeys_.count(key)) {
+        if (pendingKey) *pendingKey = key;
+        if (!measurement && !unbound_.empty() && unbound_.erase(key)) {
+            auto it = std::find_if(queue_.begin(), queue_.end(), [&](const auto& j){ return j.key == key; });
+            if (it != queue_.end()) it->measurement = false;
+            else promotedActive_ = key;
+        }
+        ++jobsDeduplicated_;
+        return AutoLookupOutcome::AlreadyPending;
+    }
+    if (!EvaluateAutoTranslateCandidate(source, caller, screen, cfg_, coverageTracker_).accepted) {
+        ++filteredOut_;
+        return AutoLookupOutcome::Filtered;
+    }
+    ++cacheMisses_;
+    if (stopRequested_ || !workerRunning_ || !backendAvailable_)
         return AutoLookupOutcome::BackendUnavailable;
-    }
-    if (queue_.size() >= cfg_.queueMax) {
-        ++jobsDroppedQueueFull_;
-        return AutoLookupOutcome::QueueFull;
-    }
 
+    if (queue_.size() >= cfg_.queueMax) {
+        auto it = std::find_if(queue_.rbegin(), queue_.rend(), [](const auto& j){ return j.measurement; });
+        if (measurement || it == queue_.rend()) {
+            ++jobsDroppedQueueFull_;
+            return AutoLookupOutcome::QueueFull;
+        }
+        unbound_.erase(it->key);
+        pendingKeys_.erase(it->key);
+        queue_.erase(std::next(it).base());
+        ++measurementsEvicted_;
+    }
+    if (pendingKey) *pendingKey = key;
+    if (measurement) unbound_.insert(key);
     pendingKeys_.insert(key);
-    queue_.push_back({key, callerRva, std::string(screenTag)});
+    queue_.push_back({std::string(source), caller, std::string(screen), key, measurement});
+    if (!jobsQueued_) firstQueuedUs_ = RuntimeClockUs();
     ++jobsQueued_;
     cv_.notify_one();
     return AutoLookupOutcome::Queued;
 }
 
-bool AutoTranslateManager::LookupCompleted(std::string_view source, std::string& out) const {
-    std::lock_guard<std::mutex> lock(mutex_);
-    const auto it = cache_.find(std::string(source));
+bool AutoTranslateManager::LookupCompleted(std::string_view source, std::string& out, std::string_view screen) const {
+    return KnownTerm(source, out) || LookupCompletedKey(CacheKey(source, screen), out);
+}
+
+bool AutoTranslateManager::LookupCompletedKey(const std::string& key, std::string& out) const {
+    std::lock_guard lock(mutex_);
+    const auto it = cache_.find(key);
     if (it == cache_.end()) return false;
     out = it->second;
     return true;
@@ -693,37 +734,74 @@ bool AutoTranslateManager::LookupCompleted(std::string_view source, std::string&
 
 void AutoTranslateManager::WorkerLoop() {
     workerThreadId_ = std::this_thread::get_id();
-    uint32_t consecutiveFailures = 0;
-    auto retryAt = std::chrono::steady_clock::time_point::min();
+    using Clock = std::chrono::steady_clock;
     bool attemptedInit = false;
-    auto retryTransport = [&](PendingJob job, std::string_view reason) {
+    unsigned initFailures = 0, visibleBurst = 0;
+    Clock::time_point reconnect{};
+    auto retryTransport = [&](PendingJob job, bool init) {
         backend_->Shutdown(true);
-        const auto delay = std::chrono::milliseconds(
-            std::min<uint32_t>(30000, 1000u << std::min<uint32_t>(consecutiveFailures, 5)));
-        ++consecutiveFailures;
-        retryAt = std::chrono::steady_clock::now() + delay;
+        const auto now = Clock::now();
+        ++job.failures;
+        if (init) {
+            reconnect = now + std::chrono::seconds(1u << std::min(initFailures, 4u));
+            ++initFailures;
+        }
         std::lock_guard lock(mutex_);
         backendInitDone_ = backendInitOk_ = false;
-        ++jobsFailed_; // attempts, not permanently abandoned sources
-        if (!stopRequested_) queue_.push_back(std::move(job));
-        Logger::Instance().Logf("[AUTO] Host recovery scheduled delay_ms=%lld reason=%.*s queued=%zu",
-            static_cast<long long>(delay.count()), static_cast<int>(reason.size()), reason.data(), queue_.size());
+        ++jobsFailed_;
+        if (stopRequested_) return;
+        if (job.failures >= 3) {
+            unbound_.erase(job.key);
+            pendingKeys_.erase(job.key);
+            retryAfter_[job.key] = now + std::chrono::seconds(30);
+            ++retriesExhausted_;
+            return;
+        }
+        if (promotedActive_ == job.key) job.measurement = false;
+        job.ready = init ? reconnect : now + std::chrono::seconds(1u << (job.failures - 1));
+        ++retriesScheduled_;
+        // In-flight work owns a reserved retry slot in addition to queueMax.
+        queue_.push_back(std::move(job));
     };
 
     while (true) {
         PendingJob job;
         {
-            std::unique_lock<std::mutex> lock(mutex_);
+            std::unique_lock lock(mutex_);
             activeJob_ = false;
+            promotedActive_.clear();
             idleCv_.notify_all();
-            cv_.wait(lock, [this]() { return stopRequested_ || !queue_.empty(); });
-            if (stopRequested_) {
+            for (;;) {
+                cv_.wait(lock, [this]() { return stopRequested_ || !queue_.empty(); });
+                if (stopRequested_) return;
+                auto now = Clock::now();
+                if (now < reconnect) {
+                    cv_.wait_until(lock, reconnect);
+                    continue;
+                }
+                auto visible = queue_.end(), measure = queue_.end();
+                auto wake = Clock::time_point::max();
+                for (auto it = queue_.begin(); it != queue_.end(); ++it) {
+                    if (it->ready > now) {
+                        wake = std::min(wake, it->ready);
+                        continue;
+                    }
+                    auto& slot = it->measurement ? measure : visible;
+                    if (slot == queue_.end()) slot = it;
+                    if (visible != queue_.end() && (visibleBurst < 8 || unbound_.empty() || measure != queue_.end())) break;
+                }
+                auto pick = visible == queue_.end() || (visibleBurst >= 8 && measure != queue_.end())
+                    ? measure : visible;
+                if (pick == queue_.end()) {
+                    cv_.wait_until(lock, wake);
+                    continue;
+                }
+                visibleBurst = pick->measurement ? 0 : std::min(8u, visibleBurst + 1);
+                job = std::move(*pick);
+                queue_.erase(pick);
+                activeJob_ = true;
                 break;
             }
-            if (cv_.wait_until(lock, retryAt, [this] { return stopRequested_.load(); })) break;
-            job = std::move(queue_.front());
-            queue_.pop_front();
-            activeJob_ = true;
         }
 
         // Lazy initialize backend strictly on the worker thread on first actual miss job.
@@ -757,36 +835,12 @@ void AutoTranslateManager::WorkerLoop() {
                 }
             }
             if (!ok) {
-                retryTransport(std::move(job), initDetail);
+                retryTransport(std::move(job), true);
                 continue;
             }
         }
 
-        std::string exactKlOut;
-        if (knowledge_.LookupExactOverride(job.normalizedSource, exactKlOut)) {
-            const auto tvExact = ValidateTagPreservation(job.normalizedSource, exactKlOut);
-            if (tvExact.valid) {
-                std::string engineVerCopy;
-                std::string klVerCopy;
-                {
-                    std::lock_guard<std::mutex> lock(mutex_);
-                    engineVerCopy = engineVersion_;
-                    klVerCopy = knowledge_.Version();
-                }
-                {
-                    std::lock_guard<std::mutex> lock(mutex_);
-                    cache_[job.normalizedSource] = exactKlOut;
-                    cacheKlVer_[job.normalizedSource] = klVerCopy;
-                    pendingKeys_.erase(job.normalizedSource);
-                    ++jobsCompleted_;
-                    completionRevision_.fetch_add(1, std::memory_order_release);
-                    ++klExactHits_;
-                }
-                AppendJsonlRecord(job, exactKlOut, engineVerCopy, klVerCopy);
-                continue;
-            }
-        }
-
+        initFailures = 0;
         const MaskedText masked = MaskProtectedTags(job.normalizedSource);
         const PreProcessResult preRes = knowledge_.PreProcess(masked.masked, job.screenTag);
         std::string rawTranslated;
@@ -806,30 +860,48 @@ void AutoTranslateManager::WorkerLoop() {
         if (!transOk) {
             const BackendFailureKind failKind = backend_->LastFailureKind();
             if (failKind == BackendFailureKind::TransportCrash || failKind == BackendFailureKind::Timeout) {
-                retryTransport(std::move(job), transErr);
+                retryTransport(std::move(job), false);
             } else {
                 // Deterministic content/engine rejection: suppress this source,
                 // while keeping all other queued translations operational.
                 std::lock_guard lock(mutex_);
-                pendingKeys_.erase(job.normalizedSource);
-                failedKeys_.insert(job.normalizedSource);
+                unbound_.erase(job.key);
+                pendingKeys_.erase(job.key);
+                failedKeys_.insert(job.key);
                 ++jobsFailed_;
             }
             continue;
         }
 
-        consecutiveFailures = 0;
-        retryAt = std::chrono::steady_clock::time_point::min();
         std::string restoredWithTags;
         std::string restored;
         std::string restoreReason;
         PostProcessResult postRes;
         bool valid = RestoreProtectedTags(rawTranslated, masked.tokens, restoredWithTags, &restoreReason);
+        if (valid && !preRes.sentinels.empty()) {
+            // A single name may occur several times. Check the multiplicity of
+            // each placeholder before replacing any of them or publishing a result.
+            for (const auto& term : preRes.sentinels) {
+                const auto token = WideToUtf8(term.sentinelWide);
+                auto occurrences = [&](std::string_view text) {
+                    size_t count = 0, pos = 0;
+                    while ((pos = text.find(token, pos)) != std::string_view::npos) {
+                        ++count;
+                        pos += token.size();
+                    }
+                    return count;
+                };
+                if (token.empty() || occurrences(preRes.text) != occurrences(restoredWithTags)) {
+                    valid = false;
+                    break;
+                }
+            }
+        }
         if (valid) {
             postRes = knowledge_.PostProcess(restoredWithTags, preRes, job.screenTag);
             restored = std::move(postRes.text);
             const auto tv = ValidateTagPreservation(job.normalizedSource, restored);
-            if (!tv.valid) {
+            if (!tv.valid || restored.empty() || restored.find('\0') != std::string::npos) {
                 valid = false;
                 restoreReason = tv.reason;
             }
@@ -839,8 +911,9 @@ void AutoTranslateManager::WorkerLoop() {
             bool logRej = false;
             {
                 std::lock_guard<std::mutex> lock(mutex_);
-                pendingKeys_.erase(job.normalizedSource);
-                failedKeys_.insert(job.normalizedSource);
+                unbound_.erase(job.key);
+                pendingKeys_.erase(job.key);
+                failedKeys_.insert(job.key);
                 ++tagRejected_;
                 ++jobsFailed_;
                 if (tagLogCount_ < 20) {
@@ -850,10 +923,7 @@ void AutoTranslateManager::WorkerLoop() {
             }
             if (logRej) {
                 Logger::Instance().Logf(
-                    "[AUTO] AUTO_TRANSLATE_REJECTED_TAG_MISMATCH reason=%s src='%s' dst='%s'",
-                    restoreReason.c_str(),
-                    MakeSingleLinePreview(job.normalizedSource).c_str(),
-                    MakeSingleLinePreview(rawTranslated).c_str());
+                    "[AUTO] rejected protected token mismatch source_bytes=%zu", job.normalizedSource.size());
             }
             continue;
         }
@@ -868,9 +938,11 @@ void AutoTranslateManager::WorkerLoop() {
         bool logSample = false;
         {
             std::lock_guard<std::mutex> lock(mutex_);
-            cache_[job.normalizedSource] = restored;
-            cacheKlVer_[job.normalizedSource] = klVerCopy;
-            pendingKeys_.erase(job.normalizedSource);
+            unbound_.erase(job.key);
+            cache_[job.key] = restored;
+            cacheKlVer_[job.key] = klVerCopy;
+            pendingKeys_.erase(job.key);
+            if (!jobsCompleted_) firstCompletedUs_ = RuntimeClockUs();
             ++jobsCompleted_;
             completionRevision_.fetch_add(1, std::memory_order_release);
             klPreRewrites_ += preRes.preRulesApplied;
@@ -896,10 +968,6 @@ void AutoTranslateManager::WorkerLoop() {
                 MakeSingleLinePreview(restored, 64).c_str());
         }
     }
-
-    std::lock_guard<std::mutex> lock(mutex_);
-    activeJob_ = false;
-    idleCv_.notify_all();
 }
 
 bool AutoTranslateManager::WaitForIdleForTesting(uint32_t timeoutMs) {
@@ -931,6 +999,12 @@ AutoTranslateStats AutoTranslateManager::GetStats() const {
     s.jobsCompleted = jobsCompleted_;
     s.jobsFailed = jobsFailed_;
     s.jobsDeduplicated = jobsDeduplicated_;
+    s.measurementsEvicted = measurementsEvicted_;
+    s.retriesExhausted = retriesExhausted_;
+    s.retriesScheduled = retriesScheduled_;
+    s.pendingCount = pendingKeys_.size();
+    s.firstQueuedUs = firstQueuedUs_;
+    s.firstCompletedUs = firstCompletedUs_;
     s.jobsDroppedQueueFull = jobsDroppedQueueFull_;
     s.tagRejected = tagRejected_;
     s.renderThreadBackendCalls = renderThreadBackendCalls_;

@@ -69,7 +69,6 @@ struct ProbeConfig {
         std::wstring overridesFile;
         std::wstring knowledgeDir;
         bool retranslateStale = false;
-        uint32_t workerThreads = 1;
         uint32_t queueMax = 4096;
         bool translateUI = true;
         bool translateStory = true;

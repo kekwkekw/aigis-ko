@@ -1,3 +1,5 @@
+#include <iostream>
+#include "core/auto_rebase_textures.hpp"
 #include "core/auto_translate.hpp"
 #include "core/config.hpp"
 #include "core/coverage.hpp"
@@ -7,6 +9,7 @@
 #include "core/logger.hpp"
 #include "core/mini_json.hpp"
 #include "core/pending_text_refresh.hpp"
+#include "core/panel_layout.hpp"
 #include "core/pending_text_sequence.hpp"
 #include "core/mem_safe.hpp"
 #include "core/tag_parser.hpp"
@@ -66,6 +69,32 @@ void Check(bool cond, const char* name) {
 }  // namespace
 
 int main(int argc, char** argv) {
+    {
+        using namespace aigiskr::core;
+        const auto jp = "20秒攻撃力が上昇\n全ての敵を攻撃";
+        const auto ko = "20초 동안 %c[ff0000]공격력이 2.5배로 상승하며 모든 적을 공격%c[ffffff]";
+        const auto fitted = panel::Fit(jp,ko);
+        Check(panel::Measure(280,20,11,8).box == 275 && panel::Measure(280,0,11,8).box == 0 &&
+              panel::Measure(9000,18,10,8).box == 0 && panel::Measure(280,20,11,8).space == 8,
+              "Panel uses scaled box and font advances, rejecting unusable measurements");
+        const std::string longPanel = "원거리 공격을 하는 출격 인원수에 포함되지 않는다\n피해 90% 감소";
+        const auto shortPanel = panel::Fit(jp,longPanel,{},true);
+        Check(shortPanel.find("출격 인원 제외") != std::string::npos &&
+              shortPanel.find("90%") != std::string::npos &&
+              panel::Fit(jp,longPanel).find("제외") == std::string::npos,
+              "Only overflowing machine descriptions use compact phrases");
+        std::vector<panel::Unit> units;
+        int widest = 0;
+        Check(fitted.find('\n') != std::string::npos && fitted.find("2.5") != std::string::npos &&
+              ValidateTagPreservation(ko,fitted).valid && panel::Parse(fitted,units,widest) &&
+              widest <= 282 && panel::Fit(jp,fitted).empty(), "Panel wraps without changing tags or numbers");
+        Check(panel::Fit(jp,"공격력 상승\n적 전체 공격").empty() &&
+              panel::Fit("「攻撃しよう！\n今だ！」",ko).empty() &&
+              panel::Fit("制限時間 10分\n敵の攻撃\n\n報酬",ko).empty() &&
+              panel::Fit(jp,std::string(ko)+"%d").empty() &&
+              panel::Fit(jp,std::string(250,'A')).empty(),
+              "Panel preserves authored alignment, dialogue, placeholders and unfit text");
+    }
     {
         const aigiskr::hooks::RefreshStreamOrigin origin{0x111,0x222,0x333};
         Check(origin.Preserves(0x555, 0, true) && origin.Preserves(0x111, 0, false) &&
@@ -311,7 +340,21 @@ int main(int argc, char** argv) {
         Check(!ValidateTagPreservation("%c[ff0000]A", "%c[FF0000]A").valid, "Color hex case change rejected");
         Check(!ValidateTagPreservation("<TIME>秒", "<time>초").valid, "Engine tag case change rejected");
         Check(!ValidateTagPreservation("<TIME><TIME>", "<TIME>").valid, "Duplicate tag count mismatch rejected");
-        Check(ValidateTagPreservation("A[X]%d", "%d[X]A").valid, "Reordered multiset equality accepted");
+        Check(ValidateTagPreservation("A[X]%d", "%d[X]A").valid, "Named argument may move around a positional argument");
+        Check(!ValidateTagPreservation("%s %d", "%d %s").valid, "Reject reordered printf arguments");
+        Check(!ValidateTagPreservation("%c[ab]A%c[cd]", "%c[cd]A%c[ab]").valid, "Reject reversed style");
+        Check(!ValidateTagPreservation("%c[ab]A%c[cd]", "%c[ab]%c[cd]A").valid, "Reject collapsed style span");
+        Check(!ValidateTagPreservation("%c[ab][X]%c[cd][Y]", "%c[ab][Y]%c[cd][X]").valid, "Keep named args in style scope");
+        Check(ValidateTagPreservation("[X] [Y]", "[Y] [X]").valid, "Allow named argument reordering");
+        aigiskr::core::TranslationCore overlay;
+        std::string error;
+        Check(overlay.LoadFromJsonBytes(R"({"exact":{"A":"original"}})", &error), "Load overlay fixture");
+        for (auto bad : {R"({"exact":{"A":"broken"},"exact_context":0})",
+                         R"({"exact":{"A":"broken"},"exact_context":{"UI":{"X":1}}})",
+                         R"({"exact":{"A":"broken"},"templates":[{}]})"}) {
+            Check(!overlay.LoadOverlayFromJsonBytes(bad, &error) && overlay.Translate("A").text == "original",
+                  "Rejected overlay preserves prior dictionary");
+        }
     }
 
     // 3. Context + Parameterized Template + Bounded Regex hierarchy
@@ -854,6 +897,11 @@ int main(int argc, char** argv) {
         acfg.maxLength = 200;
         acfg.translateUI = true;
         acfg.translateStory = false;
+        for (uint32_t writer : {0x26a9bcu, 0x370120u}) {
+            const auto screen = aigiskr::core::IsStoryWriter(writer, writer) ? "Story" : "UI";
+            Check(!aigiskr::core::EvaluateAutoTranslateCandidate("台詞です", writer, screen, acfg).accepted &&
+                  !aigiskr::core::IsStoryWriter(0,0), "Relocated writer respects disabled story policy");
+        }
 
         Check(aigiskr::core::EvaluateAutoTranslateCandidate("戦神の加護", 0x1234u, "WarGodBlessing", acfg).accepted,
               "R3.2 Candidate filter accepts Japanese UI string");
@@ -1270,8 +1318,9 @@ int main(int argc, char** argv) {
                       klOut == "현행 버전 유지",
                   "R3.3 Matching kl_ver entry hits immediately");
             Check(klMgr.LookupCacheOrQueue("ソルジャーズブレイブ", 0x301u, "WarGod", klOut) ==
-                          aigiskr::core::AutoLookupOutcome::Queued,
-                  "R3.3 WarGod exact override queues cleanly on first miss");
+                          aigiskr::core::AutoLookupOutcome::CacheHit && klOut == "솔저즈 브레이브" &&
+                      klMgr.GetStats().jobsQueued == 0,
+                  "KL exact override is immediate and bypasses worker");
             Check(klMgr.LookupCacheOrQueue("旧未バージョンテスト", 0x302u, "UI", klOut) ==
                           aigiskr::core::AutoLookupOutcome::Queued,
                   "R3.3 Skipped stale entry re-queues for fresh translation");
@@ -1279,11 +1328,44 @@ int main(int argc, char** argv) {
             Check(klMgr.LookupCacheOrQueue("ソルジャーズブレイブ", 0x301u, "WarGod", klOut) ==
                           aigiskr::core::AutoLookupOutcome::CacheHit &&
                       klOut == "솔저즈 브레이브",
-                  "R3.3 Worker KL exact override persists to cache");
+                  "KL exact override still takes precedence");
             const auto stKlDone = klMgr.GetStats();
-            Check(stKlDone.klExactHits == 1 && stKlDone.jobsCompleted == 2,
+            Check(stKlDone.klExactHits == 2 && stKlDone.jobsCompleted == 1,
                   "R3.3 KL exact override telemetry records hit accurately");
             klMgr.Shutdown(true);
+            {
+                std::ofstream stale(klCacheFile, std::ios::binary | std::ios::app);
+                stale << R"({"src":"ソルジャーズブレイブ","dst":"old","kl_ver":"old"})" << "\n";
+            }
+            auto offline = klCfg;
+            offline.retranslateStale = false;
+            offline.hdTransHostPath = L"nonexistent-runtime-fixture.exe";
+            aigiskr::core::AutoTranslateManager offlineMgr;
+            offlineMgr.Initialize(offline);
+            Check(!offlineMgr.GetStats().backendAvailable &&
+                  offlineMgr.LookupCacheOrQueue("ソルジャーズブレイブ", 0, "UI", klOut) ==
+                  aigiskr::core::AutoLookupOutcome::CacheHit && klOut == "솔저즈 브레이브",
+                  "Offline glossary wins over stale cache");
+            offlineMgr.Shutdown();
+            {
+                std::ofstream file(klCacheFile, std::ios::binary | std::ios::app);
+                file << R"({"src":"同じ文章","dst":"일반","screen":"Startup"})" << "\n";
+                file << R"({"src":"同じ文章","dst":"대사","screen":"Story"})" << "\n";
+                file << R"({"src":"同じ文章","dst":"화자","screen":"Story.Speaker"})" << "\n";
+            }
+            offline.useSessionContext = true;
+            offlineMgr.Initialize(offline);
+            Check(offlineMgr.LookupCacheOrQueue("同じ文章",0,"UI",klOut)==aigiskr::core::AutoLookupOutcome::CacheHit &&
+                  klOut=="일반" && offlineMgr.LookupCompleted("同じ文章",klOut,"Story") && klOut=="대사" &&
+                  offlineMgr.LookupCompleted("同じ文章",klOut,"Story.Speaker") && klOut=="화자",
+                  "Restarted legacy UI, story and speaker results never overwrite one another");
+            offlineMgr.Shutdown();
+            offline.translateStory = false;
+            offlineMgr.Initialize(offline);
+            Check(offlineMgr.LookupCacheOrQueue("同じ文章",0,"Story",klOut)==aigiskr::core::AutoLookupOutcome::Filtered &&
+                  offlineMgr.LookupCacheOrQueue("翻訳対象",0,"History",klOut)==aigiskr::core::AutoLookupOutcome::BackendUnavailable,
+                  "Policy precedes cached story hits and avoids History substring collisions");
+            offlineMgr.Shutdown();
 
             // Verify appended cache line carries "kl_ver":"aigis-v0"
             std::ifstream checkCache(klCacheFile, std::ios::binary);
@@ -1551,6 +1633,8 @@ int main(int argc, char** argv) {
         {
             struct RecoveringBackend final : public aigiskr::core::IAutoTranslateBackend {
                 std::atomic<int> initCalls{0}, translateCalls{0};
+                std::atomic<bool> pause{false};
+                std::vector<std::string> seen;
                 int initFailures = 0;
                 bool alwaysCrash = false, initialized = false;
                 aigiskr::core::BackendFailureKind lastFail = aigiskr::core::BackendFailureKind::None;
@@ -1562,6 +1646,8 @@ int main(int argc, char** argv) {
                 }
                 bool TranslateUtf8(std::string_view in, std::string& out, std::string* err = nullptr) override {
                     const int n = ++translateCalls;
+                    while (pause.load()) std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                    seen.emplace_back(in);
                     if (alwaysCrash || n == 1 || n == 3) {
                         initialized = false;
                         lastFail = n == 3 ? aigiskr::core::BackendFailureKind::Timeout
@@ -1608,6 +1694,68 @@ int main(int argc, char** argv) {
                   "New jobs still translate after multiple Host recoveries");
             mgr.Shutdown(true);
 
+            fake = new RecoveringBackend();
+            fake->translateCalls = 3;
+            fake->pause = true;
+            ccfg.queueMax = 2;
+            ccfg.useSessionContext = true;
+            mgr.SetBackendForTesting(std::unique_ptr<aigiskr::core::IAutoTranslateBackend>(fake));
+            mgr.Initialize(ccfg);
+            using Outcome = aigiskr::core::AutoLookupOutcome;
+            mgr.LookupCacheOrQueue("待機中", 0, "UI", out);
+            for (int i=0; i<200 && fake->translateCalls == 3; ++i)
+                std::this_thread::sleep_for(std::chrono::milliseconds(5));
+            std::string ticket;
+            Check(mgr.LookupCacheOrQueue("計測１",0,"UI",out,true) == Outcome::Queued &&
+                  mgr.LookupCacheOrQueue("計測２",0,"UI",out,true) == Outcome::Queued &&
+                  mgr.LookupCacheOrQueue("計測２",0,"UI",out,false,&ticket) == Outcome::AlreadyPending &&
+                  mgr.LookupCacheOrQueue("計測２",0,"Story",out) == Outcome::Queued &&
+                  mgr.GetStats().measurementsEvicted == 1, "Visible write promotes measurement, evicts only unbound work");
+            fake->pause = false;
+            Check(mgr.WaitForIdleForTesting(2000) && mgr.LookupCompletedKey(ticket, out) &&
+                  mgr.LookupCompleted("計測２",out,"Story") && !mgr.LookupCompleted("計測２",out,"Shop") &&
+                  !mgr.LookupCompleted("計測１",out) && mgr.GetStats().jobsCompleted == 3,
+                  "Pending, live and completed lookups use the same context isolation");
+            auto misses = mgr.GetStats().cacheMisses;
+            Check(mgr.LookupCacheOrQueue("123",0,"UI",out) == Outcome::Filtered &&
+                  mgr.GetStats().cacheMisses == misses, "Filtered input does not count as cache miss");
+            mgr.Shutdown();
+            fake = new RecoveringBackend();
+            ccfg.queueMax = 4096;
+            fake->translateCalls = 3;
+            fake->pause = true;
+            mgr.SetBackendForTesting(std::unique_ptr<aigiskr::core::IAutoTranslateBackend>(fake));
+            mgr.Initialize(ccfg);
+            mgr.LookupCacheOrQueue("先行の依頼",0,"UI",out);
+            for (int i=0; i<500 && fake->translateCalls == 3; ++i)
+                std::this_thread::sleep_for(std::chrono::milliseconds(2));
+            const auto burstStart = std::chrono::steady_clock::now();
+            int queuedMeasures = 0;
+            for (int i=0; i<4096; ++i)
+                queuedMeasures += mgr.LookupCacheOrQueue("計測"+std::to_string(i), 0, "UI", out, true) == Outcome::Queued;
+            bool visibleAccepted = mgr.LookupCacheOrQueue("表示する文章",0,"UI",out) == Outcome::Queued;
+            const auto burstMs = std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-burstStart).count();
+            fake->pause = false;
+            std::cout << "burst_submit_ms=" << burstMs << "\n";
+            Check(queuedMeasures == 4096 && visibleAccepted && mgr.WaitForIdleForTesting(8000) &&
+                  fake->seen.size()==4097 && fake->seen[1]=="表示する文章" &&
+                  mgr.GetStats().pendingCount==0 && mgr.GetStats().measurementsEvicted==1 &&
+                  mgr.GetStats().jobsCompleted==4097, "Delayed backend and 4096 measurements preserve priority and drain");
+            mgr.Shutdown();
+            fake = new RecoveringBackend();
+            fake->alwaysCrash = true;
+            mgr.SetBackendForTesting(std::unique_ptr<aigiskr::core::IAutoTranslateBackend>(fake));
+            mgr.Initialize(ccfg);
+            mgr.LookupCacheOrQueue("通信異常",0,"UI",out);
+            Check(mgr.WaitForIdleForTesting(5500) && mgr.GetStats().retriesExhausted == 1 &&
+                  mgr.GetStats().pendingCount == 0 && fake->translateCalls == 3 &&
+                  mgr.LookupCacheOrQueue("通信異常",0,"UI",out) == Outcome::PreviouslyFailed,
+                  "Repeated crash isolated after three attempts with bounded cooldown");
+            fake->alwaysCrash = false;
+            mgr.LookupCacheOrQueue("正常な文章",0,"UI",out);
+            Check(mgr.WaitForIdleForTesting(1200) && mgr.LookupCompleted("正常な文章",out),
+                  "Healthy source stays operational after retry exhaustion");
+            mgr.Shutdown();
             fake = new RecoveringBackend();
             fake->initFailures = 2;
             fake->translateCalls = 3; // focus this case on initialization recovery
@@ -1697,20 +1845,21 @@ int main(int argc, char** argv) {
                           aigiskr::core::AutoLookupOutcome::Queued,
                       "R3.5 Real Host queues multiline 撤退扱いとなり");
                 Check(realMgr.LookupCacheOrQueue("神の加護あれ！", 0x204u, "WarGod", dummyOut) ==
-                          aigiskr::core::AutoLookupOutcome::Queued,
-                      "R3.5 Real Host queues 神の加護あれ！");
+                          aigiskr::core::AutoLookupOutcome::CacheHit,
+                      "Local glossary resolves 神の加護あれ！");
                 Check(realMgr.LookupCacheOrQueue("東のもののふたち", 0x205u, "WarGod", dummyOut) ==
-                          aigiskr::core::AutoLookupOutcome::Queued,
-                      "R3.5 Real Host queues 東のもののふたち");
+                          aigiskr::core::AutoLookupOutcome::CacheHit,
+                      "Local glossary resolves 東のもののふたち");
                 Check(realMgr.WaitForIdleForTesting(20000), "R3.5 Real Host drains cold P0 batch");
 
                 const auto stCold = realMgr.GetStats();
                 Check(stCold.hostSpawned && stCold.hostSpawnCount == 1 && stCold.hostProtocolVer == 1 &&
                           stCold.hostEngineRootType == "external" &&
-                          stCold.hostEngineVer.find("0.9.5") != std::string::npos &&
+                          !stCold.hostEngineVer.empty() &&
+                          stCold.hostEngineVer == aigiskr::core::ProbeHdTransCacheVersion(localHdTrans.wstring()) &&
                           stCold.renderThreadBackendCalls == 0 && stCold.renderThreadHostIpcCalls == 0 &&
-                          stCold.ipcCompleted >= 4 && stCold.jobsCompleted == 5 && stCold.jobsFailed == 0,
-                      "R3.5 Real Host telemetry confirms lazy spawn, proto=1, hdTrans 0.9.5, 0 render IPC");
+                          stCold.ipcCompleted >= 3 && stCold.jobsCompleted == 3 && stCold.klExactHits == 2 && stCold.jobsFailed == 0,
+                      "R3.5 Real Host telemetry confirms lazy spawn, proto=1, external hdTrans metadata, 0 render IPC");
 
                 std::string k1, k2, k3, k4, k5;
                 Check(realMgr.LookupCacheOrQueue("ちびアクアナイト", 0x201u, "Unit", k1) ==
@@ -1742,6 +1891,360 @@ int main(int argc, char** argv) {
 
         std::filesystem::remove_all(hostTestDir, ec);
     }
+
+    // 17. Knowledge Layer v0.3 + Clean Static DB Real Host End-to-End Verification
+    {
+        std::error_code ec;
+        const auto installedBase = argc >= 3 ? std::filesystem::path(argv[2]) : std::filesystem::path("../scripts/AigisKR");
+        const std::filesystem::path repoKlV03Dir = argc >= 3 ? installedBase / "data/knowledge" :
+            std::filesystem::exists("data\\knowledge_v0_3\\manifest.json")
+                ? std::filesystem::path("data\\knowledge_v0_3")
+                : std::filesystem::path("..\\..\\data\\knowledge_v0_3");
+        const std::filesystem::path repoCleanDb = argc >= 3 ? installedBase / "data/translations.json" :
+            std::filesystem::exists("data\\runtime\\translations_v0_2.json")
+                ? std::filesystem::path("data\\runtime\\translations_v0_2.json")
+                : std::filesystem::path("..\\..\\data\\runtime\\translations_v0_2.json");
+        if (argc >= 3)
+            Check(std::filesystem::is_regular_file(repoKlV03Dir / "manifest.json", ec),
+                  "Release fixture contains the active knowledge manifest");
+        if (std::filesystem::exists(repoKlV03Dir / "manifest.json", ec)) {
+            aigiskr::core::KnowledgeLayer kl03;
+            std::string kl03Err;
+            Check(kl03.LoadFromDirectory(repoKlV03Dir.wstring(), &kl03Err) &&
+                      kl03.Version() == "aigis-v0.3",
+                  "v0.3 KnowledgeLayer loads manifest.json with version aigis-v0.3");
+            const auto st03 = kl03.GetStats();
+            Check(st03.exactOverrides == 69 && st03.properNouns == 425 &&
+                      st03.preRules == 32 && st03.postRules == 80,
+                  "v0.3 KnowledgeLayer loads all 69 EO, 425 PN, 32 pre, 80 enabled post rules with zero regex errors");
+
+            const auto girlTerm = kl03.PreProcess("リリス娘");
+            const auto rewardTerm = kl03.PreProcess("報酬");
+            Check(kl03.PostProcess(girlTerm.text + "으로부터", girlTerm).text == "릴리스 소녀로부터" &&
+                      kl03.PostProcess(girlTerm.text + "이에요", girlTerm).text == "릴리스 소녀예요" &&
+                      kl03.PostProcess(rewardTerm.text + "로서", rewardTerm).text == "보상으로서" &&
+                      kl03.PostProcess(rewardTerm.text + "예요", rewardTerm).text == "보상이에요" &&
+                      kl03.PostProcess(girlTerm.text + "로봇", girlTerm).text == "릴리스 소녀 로봇",
+                  "v0.3 bound suffixes agree with batchim and preserve following words");
+
+            // Guard: 殿 must NOT corrupt 神殿 or ※殿堂; short katakana PN must NOT split compounds
+            const auto preShrine = kl03.PreProcess("神殿の森");
+            Check(preShrine.sentinels.empty() && preShrine.text == "神殿の森",
+                  "v0.3 Guard: 神殿の森 does not trigger ShiroPro 殿 rule");
+            const auto preHall = kl03.PreProcess("城娘の※殿堂では");
+            Check(preHall.text.find("※殿堂") != std::string::npos,
+                  "v0.3 Guard: ※殿堂では does not trigger PN-018 ※殿 even with 城娘 context");
+            const auto preBind = kl03.PreProcess("クロノバインド");
+            Check(preBind.sentinels.empty() && preBind.text == "クロノバインド",
+                  "v0.3 Guard: クロノバインド does not split on PN-260 バイン");
+            const auto prePrologue = kl03.PreProcess("プロローグ");
+            Check(prePrologue.sentinels.empty() && prePrologue.text == "プロローグ",
+                  "v0.3 Guard: プロローグ does not split on PN-305 ローグ");
+            const auto preAmmonite = kl03.PreProcess("アンモナイトクラーケン");
+            Check(preAmmonite.sentinels.empty() && preAmmonite.text == "アンモナイトクラーケン",
+                  "v0.3 Guard: アンモナイトクラーケン does not split on PN-311 ナイト");
+
+            // Exact override: くぐつ使いの技巧 -> 인형사의 기교, 受け取れないものがありました。 -> 수령할 수 없는 항목이 있었습니다.
+            std::string eoOut;
+            Check(kl03.LookupExactOverride("くぐつ使いの技巧", eoOut) && eoOut == "인형사의 기교",
+                  "v0.3 EO-002 くぐつ使いの技巧 -> 인형사의 기교");
+            Check(kl03.LookupExactOverride("受け取れないものがありました。", eoOut) && eoOut == "수령할 수 없는 항목이 있었습니다.",
+                  "v0.3 EO-041 受け取れないものがありました。 -> 수령할 수 없는 항목이 있었습니다.");
+
+            // Clean Static DB check
+            if (std::filesystem::is_regular_file(repoCleanDb, ec)) {
+                aigiskr::core::TranslationCore tc02;
+                std::string dbErr;
+                Check(tc02.LoadFromJsonFile(repoCleanDb.wstring(), &dbErr),
+                      "v0.3 Clean Static DB loads cleanly");
+                const auto rCarrier = tc02.Translate("漿宍 剃淳");
+                Check(rCarrier.outcome == aigiskr::core::TranslateOutcome::Hit && rCarrier.text == "유닛 확인",
+                      "v0.3 Clean Static DB preserves carrier-encoded UI key");
+                const auto rStoryEftra = tc02.Translate("エフトラは、霧の向こうに微かに浮かぶ、\n魔王城をまっすぐに見つめる。");
+                Check(rStoryEftra.outcome == aigiskr::core::TranslateOutcome::Hit &&
+                          rStoryEftra.text.find("에프토라는") != std::string::npos,
+                      "v0.3 Clean Static DB aligns preserved story 에후트라 -> 에프토라");
+                const auto rArcher = tc02.Translate("アーチャー");
+                const auto rEftra = tc02.Translate("エフトラ");
+                Check(rArcher.outcome == aigiskr::core::TranslateOutcome::Miss &&
+                          rEftra.outcome == aigiskr::core::TranslateOutcome::Miss,
+                      "v0.3 Clean Static DB purged legacy R10/R13 literal entries so hdTrans+KL takes over");
+            }
+
+            // Real Host + KL v0.3 End-to-End Check
+            const auto installedHost = installedBase / "bin" / "AigisKR.HdTransHost.exe";
+            const auto installedEngine = installedBase / "hdtrans";
+            if (argc >= 3) {
+                Check(std::filesystem::is_regular_file(installedHost, ec) &&
+                      aigiskr::core::ProbeHdTransEngineRoot(installedEngine.wstring()),
+                      "Release fixture has the bundled Host and engine");
+            }
+            if (std::filesystem::is_regular_file(installedHost, ec) &&
+                aigiskr::core::ProbeHdTransEngineRoot(installedEngine.wstring())) {
+                const auto v03TestDir = std::filesystem::temp_directory_path() / "aigiskr_v03_verify";
+                std::filesystem::remove_all(v03TestDir, ec);
+                std::filesystem::create_directories(v03TestDir, ec);
+                aigiskr::core::AutoTranslateConfig vcfg;
+                vcfg.enabled = true;
+                vcfg.hdTransMode = aigiskr::core::HdTransMode::Bundled;
+                vcfg.hdTransHostPath = installedHost.wstring();
+                vcfg.bundledHdTransPath = installedEngine.wstring();
+                vcfg.cacheEnabled = true;
+                vcfg.cacheFile = (v03TestDir / "v03_cache.jsonl").wstring();
+                vcfg.knowledgeDir = repoKlV03Dir.wstring();
+                vcfg.hostTimeoutMs = 15000u;
+
+                // Seed three stale entries and a current row. Loading this file must
+                // not start a child process, erase it, or reject its current entry.
+                vcfg.retranslateStale = true;
+                const auto engine = aigiskr::core::ProbeHdTransCacheVersion(installedEngine.wstring());
+                Check(engine == "hdTrans/0.9.9+aac1f842238f", "v0.3 release uses the pinned hdTrans dictionary");
+                {
+                    std::ofstream cache(std::filesystem::path(vcfg.cacheFile), std::ios::binary);
+                    cache << R"({"src":"リリス娘のクロミです！","dst":"릴리스딸","kl_ver":"aigis-v0.3","ver":"hdTrans/0.9.5+ec1346c72426"})" << '\n'
+                          << R"({"src":"ムスメたちと一緒に戦おう！","dst":"무스메들","kl_ver":"aigis-v0.2","ver":"hdTrans/0.9.9+aac1f842238f"})" << '\n'
+                          << R"({"src":"私の娘です。","dst":"소녀","kl_ver":"aigis-v0.3"})" << '\n'
+                          << R"({"src":"現行確認","dst":"현재 캐시","kl_ver":"aigis-v0.3","ver":"hdTrans/0.9.9+aac1f842238f"})" << '\n';
+                }
+                const auto broken = v03TestDir / "broken";
+                std::filesystem::create_directories(broken, ec);
+                std::filesystem::copy_file(repoKlV03Dir / "manifest.json", broken / "manifest.json", ec);
+                std::filesystem::copy_file(repoKlV03Dir / "proper_nouns_v0_3.json", broken / "proper_nouns_v0_3.json", ec);
+                aigiskr::core::KnowledgeLayer partial;
+                Check(!partial.LoadFromDirectory(broken.wstring()) && !partial.IsLoaded() && partial.Version().empty(),
+                      "v0.3 partial knowledge update cannot label new cache rows as current");
+                aigiskr::core::AutoTranslateManager vmgr;
+                Check(vmgr.Initialize(vcfg), "v0.3 Real Host Initialize succeeds");
+                const auto initial = vmgr.GetStats();
+                Check(initial.staleCacheSkipped == 3 && initial.runtimeCacheLoaded == 1 &&
+                      initial.ipcRequests == 0, "v0.3 lazy cache checks KL and engine versions");
+                const std::vector<std::pair<std::string, std::string>> exactChecks = {
+                    {"現行確認", "현재 캐시"},
+                    {"モンスター娘TD", "몬스터 소녀 TD"},
+                    {"モンスタームスメ", "몬스터 소녀"},
+                    {"ムスメ", "소녀"},
+                    {"娘", "소녀"},
+                    {"城娘", "성소녀"},
+                    {"超蠅王娘【モンスター娘TD】", "초파리왕 소녀【몬스터 소녀 TD】"},
+                    {"百腕娘【モンスター娘TD】", "백완 소녀【몬스터 소녀 TD】"},
+                    {"リリス娘クロミ", "릴리스 소녀 쿠로미"},
+                    {"アエロ", "아에로"},
+                    {"エフトラ", "에프토라"},
+                    {"ちぃエフトラ", "치이 에프토라"},
+                    {"ちびアルレット", "꼬마 알레트"},
+                    {"アビスセンチネル", "어비스 센티널"},
+                    {"アクアナイト", "아쿠아 나이트"},
+                    {"NPCプレゼントボックス", "NPC 선물 상자"},
+                    {"呪術使い", "주술술사"},
+                    {"呪術師", "주술사"},
+                    {"風水使い", "풍수사"},
+                    {"くぐつ使い", "인형사"},
+                    {"女神アイギス", "여신 아이기스"},
+                };
+                std::string dummy;
+                for (size_t i = 0; i < exactChecks.size(); ++i) {
+                    vmgr.LookupCacheOrQueue(exactChecks[i].first, 0x300u + static_cast<uint32_t>(i), "UI", dummy);
+                }
+                const std::string multiAbil =
+                    "バンデット：最大HP+7％\nローグ：スキル効果時間+20％\nパイレーツ：攻撃力+5％\nシーフ：コスト-1";
+                vmgr.LookupCacheOrQueue(multiAbil, 0x350u, "UI", dummy);
+                vmgr.LookupCacheOrQueue("エフトラは来た", 0x351u, "Story", dummy);
+                const std::string yujenAbil =
+                    "30％の確率で貫通攻撃\nスキル中、敵の遠距離攻撃の対象にならず\n範囲内の敵の移動速度を25％減少\n%c[ff0000]【所持効果】自身を含む\n弓兵属性の攻撃力+5％%c[ffffff]";
+                const std::string lapisAbil =
+                    "%c[ff0000]【所持効果】魔界属性ユニットの攻撃力+10%%c[ffffff]";
+                const std::string shiroUnit = "[絢爛]柳川城";
+                const std::string thorWeapon = "雷鎚<トールハンマー>";
+                const std::string cometName = "超次元槍騎士コメット";
+                const std::string animusName = "サジテリウス・アニムス";
+                const std::string yujenAttr = "ダークエルフ/弓兵/英傑";
+                const std::string yujenClass = "弾速が速く攻撃が弾かれない";
+                const std::string masuDesc = "トークンは遠近両マスに配置可能で遠距離攻撃を行い、単独でマスに配置できない";
+                vmgr.LookupCacheOrQueue(yujenAbil, 0x352u, "UI", dummy);
+                vmgr.LookupCacheOrQueue(lapisAbil, 0x353u, "UI", dummy);
+                vmgr.LookupCacheOrQueue(shiroUnit, 0x354u, "UI", dummy);
+                vmgr.LookupCacheOrQueue(thorWeapon, 0x355u, "UI", dummy);
+                vmgr.LookupCacheOrQueue(cometName, 0x356u, "UI", dummy);
+                vmgr.LookupCacheOrQueue(animusName, 0x357u, "UI", dummy);
+                vmgr.LookupCacheOrQueue(yujenAttr, 0x358u, "UI", dummy);
+                vmgr.LookupCacheOrQueue(yujenClass, 0x359u, "UI", dummy);
+                vmgr.LookupCacheOrQueue(masuDesc, 0x35Au, "UI", dummy);
+                const std::vector<std::pair<std::string, std::string>> phrases = {
+                    {"私の娘です。", "딸"},
+                    {"うちの娘は元気だ。", "딸"},
+                    {"娘が父に会いに行く。", "딸이"},
+                    {"母娘", "모녀"},
+                    {"娘さんですか？", "따님"},
+                    {"モンスター娘たちが現れた！", "몬스터 소녀들이"},
+                    {"ムスメたちと一緒に戦おう！", "소녀들과"},
+                    {"リリス娘のクロミです！", "릴리스 소녀 쿠로미"},
+                    {"%c[ffffff]リリス娘クロミ%c[ff0000]", "%c[ffffff]릴리스 소녀 쿠로미%c[ff0000]"},
+                    {"範囲内の味方ユニットが", "범위 내 아군 유닛이"},
+                    {"報酬：神聖結晶×1", "보상：신성결정×1"},
+                };
+                for (const auto& [src, _] : phrases)
+                    vmgr.LookupCacheOrQueue(src, 0x35Bu, "UI", dummy);
+                Check(vmgr.WaitForIdleForTesting(20000), "v0.3 Real Host drains all verification jobs");
+                for (const auto& [src, required] : phrases) {
+                    std::string got;
+                    const bool ok = vmgr.LookupCompleted(src, got) && got.find(required) != std::string::npos &&
+                                    got.find("AKN") == std::string::npos;
+                    Check(ok,
+                          ("v0.3 phrase: " + src + " => " + got + " (expected " + required + ")").c_str());
+                }
+
+                for (const auto& kv : exactChecks) {
+                    std::string got;
+                    const bool ok = vmgr.LookupCacheOrQueue(kv.first, 0x300u, "UI", got) ==
+                                        aigiskr::core::AutoLookupOutcome::CacheHit &&
+                                    got == kv.second;
+                    const std::string msg = std::string("v0.3 Real Host: ") + kv.first + " -> " + kv.second + " (got: " + got + ")";
+                    Check(ok, msg.c_str());
+                }
+                std::string gotMulti;
+                Check(vmgr.LookupCacheOrQueue(multiAbil, 0x350u, "UI", gotMulti) ==
+                              aigiskr::core::AutoLookupOutcome::CacheHit &&
+                          gotMulti.find("산적") != std::string::npos &&
+                          gotMulti.find("로그") != std::string::npos &&
+                          gotMulti.find("해적") != std::string::npos &&
+                          gotMulti.find("시프") != std::string::npos &&
+                          gotMulti.find("코스트-1") != std::string::npos,
+                      "v0.3 Real Host multi-class buff: 산적/로그/해적/시프/코스트-1");
+                std::string gotPart;
+                Check(vmgr.LookupCacheOrQueue("エフトラは来た", 0x351u, "Story", gotPart) ==
+                              aigiskr::core::AutoLookupOutcome::CacheHit &&
+                          gotPart.find("에프토라는") != std::string::npos,
+                      "v0.3 Real Host batchim agreement: エフトラは -> 에프토라는");
+
+                std::string gotYujen;
+                Check(vmgr.LookupCacheOrQueue(yujenAbil, 0x352u, "UI", gotYujen) ==
+                              aigiskr::core::AutoLookupOutcome::CacheHit &&
+                          gotYujen.find("%c[ff0000]") != std::string::npos &&
+                          gotYujen.find("%c[ffffff]") != std::string::npos &&
+                          gotYujen.find("관통") != std::string::npos,
+                      (std::string("v0.3 Real Host Yujen 5％%c[ffffff] translates without tag rejection (got: ") + gotYujen + ")").c_str());
+                std::string gotLapis;
+                Check(vmgr.LookupCacheOrQueue(lapisAbil, 0x353u, "UI", gotLapis) ==
+                              aigiskr::core::AutoLookupOutcome::CacheHit &&
+                          gotLapis.find("%c[ff0000]") != std::string::npos &&
+                          gotLapis.find("%c[ffffff]") != std::string::npos &&
+                          gotLapis.find("공격력") != std::string::npos,
+                      (std::string("v0.3 Real Host Lapis 10%%c[ffffff] translates without tag rejection (got: ") + gotLapis + ")").c_str());
+                std::string gotShiro;
+                Check(vmgr.LookupCacheOrQueue(shiroUnit, 0x354u, "UI", gotShiro) ==
+                              aigiskr::core::AutoLookupOutcome::CacheHit &&
+                          gotShiro.find("絢爛") == std::string::npos &&
+                          gotShiro.find("[") != std::string::npos,
+                      (std::string("v0.3 Real Host [絢爛]柳川城 translates bracketed Japanese instead of masking (got: ") + gotShiro + ")").c_str());
+                std::string gotThor;
+                Check(vmgr.LookupCacheOrQueue(thorWeapon, 0x355u, "UI", gotThor) ==
+                              aigiskr::core::AutoLookupOutcome::CacheHit &&
+                          gotThor.find("トール") == std::string::npos,
+                      (std::string("v0.3 Real Host 雷鎚<トールハンマー> translates angle-bracketed Japanese (got: ") + gotThor + ")").c_str());
+                std::string gotComet;
+                Check(vmgr.LookupCacheOrQueue(cometName, 0x356u, "UI", gotComet) ==
+                              aigiskr::core::AutoLookupOutcome::CacheHit &&
+                          gotComet.find("코메트") != std::string::npos,
+                      (std::string("v0.3 Real Host コメット -> 코메트 (got: ") + gotComet + ")").c_str());
+                std::string gotAnimus;
+                Check(vmgr.LookupCacheOrQueue(animusName, 0x357u, "UI", gotAnimus) ==
+                              aigiskr::core::AutoLookupOutcome::CacheHit &&
+                          gotAnimus.find("아니무스") != std::string::npos,
+                      (std::string("v0.3 Real Host アニムス -> 아니무스 (got: ") + gotAnimus + ")").c_str());
+                std::string gotAttr;
+                Check(vmgr.LookupCacheOrQueue(yujenAttr, 0x358u, "UI", gotAttr) ==
+                              aigiskr::core::AutoLookupOutcome::CacheHit &&
+                          gotAttr.find(" /영걸") == std::string::npos &&
+                          gotAttr.find("/영걸") != std::string::npos,
+                      (std::string("v0.3 Real Host attribute slash spacing clean (got: ") + gotAttr + ")").c_str());
+                std::string gotYujenClass;
+                Check(vmgr.LookupCacheOrQueue(yujenClass, 0x359u, "UI", gotYujenClass) ==
+                              aigiskr::core::AutoLookupOutcome::CacheHit &&
+                          gotYujenClass.find("공격이 튕겨나지 않는다") != std::string::npos,
+                      (std::string("v0.3 Real Host Yujen class bounce wording (got: ") + gotYujenClass + ")").c_str());
+                std::string gotMasu;
+                Check(vmgr.LookupCacheOrQueue(masuDesc, 0x35Au, "UI", gotMasu) ==
+                              aigiskr::core::AutoLookupOutcome::CacheHit &&
+                          gotMasu.find("원근 양용 칸") != std::string::npos &&
+                          gotMasu.find("칸에 배치") != std::string::npos,
+                      (std::string("v0.3 Real Host 遠近両マス + マスに配置 (got: ") + gotMasu + ")").c_str());
+
+                vmgr.Shutdown(true);
+                std::filesystem::remove_all(v03TestDir, ec);
+            }
+        }
+    }
+
+    // 18. Tag parser %%c[ + non-ASCII bracket guard & PendingTextRefresh Defer/origScaleX
+    {
+        // %%c[ disambiguation: percentage sign immediately followed by %c[rrggbb]
+        const auto tags5Pct = ExtractProtectedTags("%c[ff0000]攻撃力+5％%c[ffffff]");
+        const auto tags5Ascii = ExtractProtectedTags("%c[ff0000]공격력+5%%c[ffffff]");
+        Check(tags5Pct.size() == 2 && tags5Pct[0].token == "%c[ff0000]" && tags5Pct[1].token == "%c[ffffff]",
+              "Tag parser extracts both %c[...] tags around 5％%c[ffffff]");
+        Check(tags5Ascii.size() == 2 && tags5Ascii[0].token == "%c[ff0000]" && tags5Ascii[1].token == "%c[ffffff]" &&
+                  tags5Ascii[1].kind == TagKind::Style,
+              "Tag parser treats %%c[ffffff] as literal % + %c[ffffff] instead of %% + [ffffff]");
+        Check(ValidateTagPreservation("%c[ff0000]攻撃力+5％%c[ffffff]", "%c[ff0000]공격력+5%%c[ffffff]").valid,
+              "ValidateTagPreservation passes when fullwidth ％ becomes ASCII % before %c[ffffff]");
+
+        // Pure %% still parses as literal
+        const auto tagsDoublePct = ExtractProtectedTags("確率100%%");
+        Check(tagsDoublePct.size() == 1 && tagsDoublePct[0].token == "%%" && tagsDoublePct[0].kind == TagKind::Literal,
+              "Tag parser still parses standalone %% as Literal");
+
+        // Non-ASCII Japanese brackets are NOT masked as protected tags
+        Check(ExtractProtectedTags("[絢爛]柳川城").empty(),
+              "Tag parser does not treat non-ASCII [絢爛] as a protected tag");
+        Check(ExtractProtectedTags("雷鎚<トールハンマー>").empty(),
+              "Tag parser does not treat non-ASCII <トールハンマー> as a protected tag");
+        const auto asciiTags = ExtractProtectedTags("<TIME>秒 [ATK]上昇");
+        Check(asciiTags.size() == 2 && asciiTags[0].token == "<TIME>" && asciiTags[1].token == "[ATK]",
+              "Tag parser preserves ASCII <TIME> and [ATK] tags");
+
+        // PendingTextRefresh origScaleX + Defer
+        aigiskr::core::PendingTextRefresh ptr;
+        const std::array<uint32_t, 10> zeroColors{};
+        Check(ptr.Track(0x1000u, "src", "key", 42u, zeroColors, 0.75f),
+              "PendingTextRefresh::Track accepts origScaleX");
+        aigiskr::core::PendingTextRefresh::Binding b1;
+        Check(ptr.Candidate(0x1000u, 42u, 5u, b1) && b1.origScaleX > 0.74f && b1.origScaleX < 0.76f,
+              "PendingTextRefresh::Candidate returns tracked origScaleX");
+        aigiskr::core::PendingTextRefresh::Binding b2;
+        Check(!ptr.Candidate(0x1000u, 42u, 5u, b2),
+              "PendingTextRefresh::Candidate skips same revision before Defer");
+        ptr.Defer(0x1000u, b1.serial);
+        Check(ptr.Candidate(0x1000u, 42u, 5u, b2) && b2.serial == b1.serial,
+              "PendingTextRefresh::Defer allows retry on next render frame with same revision");
+        // Engine bracket style codes %r[...], %h[...], %l[...] + %% guard, while %s[%d] stays Parameter+Parameter
+        const auto extCtrl = ExtractProtectedTags("5%%r[ruby] %h[12] %l[2] %s[%d]");
+        Check(extCtrl.size() == 5 &&
+                  extCtrl[0].token == "%r[ruby]" && extCtrl[0].kind == TagKind::Style &&
+                  extCtrl[1].token == "%h[12]" && extCtrl[1].kind == TagKind::Style &&
+                  extCtrl[2].token == "%l[2]" && extCtrl[2].kind == TagKind::Style &&
+                  extCtrl[3].token == "%s" && extCtrl[3].kind == TagKind::Parameter &&
+                  extCtrl[4].token == "[%d]" && extCtrl[4].kind == TagKind::Parameter,
+              "Tag parser handles %r/%h/%l engine control codes + %%r guard while preserving printf %s[%d]");
+
+        // PendingTextSequence origScaleX + Defer
+        aigiskr::core::PendingTextSequence seq;
+        Check(seq.Append(0x2000u, true, 42u, {"line1", "line1", "line1", true}, zeroColors, 0.85f),
+              "PendingTextSequence::Append stores origScaleX");
+        aigiskr::core::PendingTextSequence::Binding sb1, sb2;
+        Check(seq.Candidate(0x2000u, 42u, 7u, sb1) && sb1.origScaleX > 0.84f && sb1.origScaleX < 0.86f,
+              "PendingTextSequence::Candidate returns tracked origScaleX");
+        Check(!seq.Candidate(0x2000u, 42u, 7u, sb2),
+              "PendingTextSequence::Candidate skips same revision before Defer");
+        seq.Defer(0x2000u, sb1.serial);
+        Check(seq.Candidate(0x2000u, 42u, 7u, sb2) && sb2.serial == sb1.serial,
+              "PendingTextSequence::Defer allows retry on next render frame with same revision");
+    }
+
+    // The native updater owns discovery, hashing and all freshness decisions.
+    Check(aigiskr::core::StartTextureWorker(L"") == "missing_root",
+          "Empty game directory never starts a worker");
+    Check(aigiskr::core::StartTextureWorker(L"missing_game_fixture") == "missing_worker",
+          "Missing worker is reported without launching an interpreter");
 
     return g_failures == 0 ? 0 : 1;
 }

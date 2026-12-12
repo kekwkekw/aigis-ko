@@ -68,7 +68,7 @@ bool RestoreProtectedTags(std::string_view translatedMasked,
 // Classify a single extracted token into TagKind.
 TagKind ClassifyTag(std::string_view token);
 
-// Compare multiset equality (including exact case, order-independent) of protected tags.
+// Compare controls and printf arguments in order. Named parameters may move inside their scope.
 TagValidationResult ValidateTagPreservation(std::string_view source, std::string_view candidate);
 
 // Human-readable name of TagKind for diagnostics/tests.

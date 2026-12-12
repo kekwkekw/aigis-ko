@@ -1,0 +1,2096 @@
+{
+  "recipes_sha256": "744b93f5da093818a892ea650080d61e4685271693ac1e13e1434d273f495d91",
+  "sources": {
+    "00573effddeafe9793a663e36475c4e938b188af24e4c51861808bdc3b07fe9c": {
+      "remaining_20261202_A0109_pot": "3FD41977717E615A.dds",
+      "remaining_20261202_A0109_raw": "3D8CAA3F95504D5B.dds",
+      "remaining_20261202_A0110_pot": "957BEEEAC25ACB77.dds",
+      "remaining_20261202_A0110_raw": "024E1CAD0CF8F05A.dds"
+    },
+    "00f6ad5f62a9fb9bfcbcdd1b21df7750318af0996a86195b09e1092668dc2027": {
+      "EventHistoryBanner_y08_nobadge__a00416d4b0b5": "F1CBFA43354CC621.dds",
+      "remaining_20261202_A1059_pot": "E73155DB150CF853.dds",
+      "remaining_20261202_A1059_raw": "18A3A4263BF45209.dds",
+      "remaining_20261202_A1060_pot": "55116535C7DFFB3C.dds",
+      "remaining_20261202_A1060_raw": "DDC8FE85710CA918.dds"
+    },
+    "01acdb79c01d31d8fcc8cece567fc64205e562f68d3338085ae95481e0ae606d": {
+      "remaining_20261202_A1718_pot": "C82DD4679515779A.dds",
+      "remaining_20261202_A1718_raw": "D3A10003F11DDB82.dds",
+      "remaining_20261202_A1719_pot": "8B9E3FBDD89065AF.dds",
+      "remaining_20261202_A1719_raw": "41D1256E860D9DD2.dds"
+    },
+    "01af1c797f9be6bc9de1582e3125365ac45759a29dc993c45cffe6611374890c": {
+      "MenuUnitListTrust__07ee285ccde0": "ECAB8CC788E9B171.dds"
+    },
+    "0211a52719d9502e24d89f214b0275b957b0a0ee3ac58d362ea61a54790ae083": {
+      "remaining_20261202_A0824_pot": "47307492E0D8E8BC.dds",
+      "remaining_20261202_A0824_raw": "FB90701816D5B3EE.dds",
+      "remaining_20261202_A0825_pot": "D4E93567A426E24F.dds",
+      "remaining_20261202_A0825_raw": "69F8E8983B50697B.dds"
+    },
+    "02593c23b7f44c5e6c4ad91404d01c7f3fd139265ba38fe401ae7da926e3a070": {
+      "remaining_20261202_A0932_pot": "C1B19F78AB4C1528.dds",
+      "remaining_20261202_A0932_raw": "81AAD66D37A933BB.dds",
+      "remaining_20261202_A0933_pot": "62E6E48A14E55F0D.dds",
+      "remaining_20261202_A0933_raw": "89D05D5B38863913.dds"
+    },
+    "0279178c978f5e9bcd8c5a2ca88679435cc909b685c443f7c1888c48ff251949": {
+      "MenuShop_001__a606447a320c": "67DB26D237B587DC.dds",
+      "MenuShop__a606447a320c": "C41B019EEC112252.dds",
+      "remaining_20261202_A1100_pot": "FF7974AE3715B55F.dds"
+    },
+    "027c4716048627ae67ef49302897001ee29d1f7cb0a75f81ce5fb9a103828908": {
+      "remaining_20261202_A1585_pot": "FE20FA73F4BEE882.dds",
+      "remaining_20261202_A1585_raw": "4C6FAF5997DD864D.dds",
+      "remaining_20261202_A1586_pot": "15094B7AA26A0715.dds",
+      "remaining_20261202_A1586_raw": "B6A7E0DED4E16383.dds"
+    },
+    "03214784ef38a6ac82f803442b238ecb5c450f5f07846d0d9871cf014a896f6c": {
+      "remaining_20261202_A1779_pot": "8E9091AB713A9CDE.dds",
+      "remaining_20261202_A1779_raw": "8977212F991EACB0.dds",
+      "remaining_20261202_A1780_pot": "B6E9FDA6DCD4C174.dds",
+      "remaining_20261202_A1780_raw": "466DD4075B218B8D.dds"
+    },
+    "0388946baa5dc0dd754e378b714b7a157a528987a6afc56d73c3759ce414f239": {
+      "remaining_20261202_A0129_pot": "384C47E0F251D0EF.dds",
+      "remaining_20261202_A0129_raw": "6868D3FA0CBD26C1.dds",
+      "remaining_20261202_A0130_pot": "DBFB9D89CDC635A9.dds",
+      "remaining_20261202_A0130_raw": "D78574BFE1832A8F.dds"
+    },
+    "03e0ad97888812a45ed44863263c71bd3a07184b93eb8df884c73525a5dda48c": {
+      "remaining_20261202_A1343_pot": "F844FE6DA9A81993.dds",
+      "remaining_20261202_A1343_raw": "00AE36CB02CE5041.dds",
+      "remaining_20261202_A1344_pot": "D7DC66790469BC8E.dds",
+      "remaining_20261202_A1344_raw": "FFCC2DD37B6C5012.dds"
+    },
+    "04eaac3050f553dfb970618385477371bb1b732a42f1ce1a2e600c720c2537df": {
+      "remaining_20261202_A0148_pot": "C5F925EA27408816.dds",
+      "remaining_20261202_A0148_raw": "612658C4B34EF5FD.dds",
+      "remaining_20261202_A0149_pot": "DE5B938DF58A4C6C.dds",
+      "remaining_20261202_A0149_raw": "A75F66B6EA75A6C2.dds"
+    },
+    "05b69c067afcced20cb98ad6b4f80f332ea349da9ebbae824aab5ff743ecd013": {
+      "remaining_20261202_A0204_pot": "888893D35AC304FB.dds",
+      "remaining_20261202_A0204_raw": "B581E9B78514A92E.dds",
+      "remaining_20261202_A0205_pot": "51ACFFBA2A2080C5.dds",
+      "remaining_20261202_A0205_raw": "679ED013F12AE7AB.dds"
+    },
+    "065f77efa96c8901ffabe974b5a328d2f09195d934882d810f97c1bfc9524302": {
+      "PaymentBonusBanner000003__5a718b5c2b02": "7E82DCEAA446210D.dds",
+      "PaymentBonusIcon000003__5a718b5c2b02": "CB3122BCA9688CF6.dds"
+    },
+    "0666645bb54da30a4f1503c724d9006a12dfc043512c3214fea2b2d90fca1a7a": {
+      "remaining_20261202_A0177_pot": "15F3043D2B921336.dds",
+      "remaining_20261202_A0177_raw": "FAA4552530E4B899.dds",
+      "remaining_20261202_A0178_pot": "E48E0E30E44FF0F5.dds",
+      "remaining_20261202_A0178_raw": "7F41EADA3534FC17.dds"
+    },
+    "0682ec6960c313cd4e3ae0fe31af4f9d3147ce91a543774cf03225fb61e605d3": {
+      "remaining_20261202_A0190_pot": "57C5C6D65F7BC5DD.dds",
+      "remaining_20261202_A0190_raw": "6737770F979F664E.dds",
+      "remaining_20261202_A0191_pot": "98CC7A4F220B5C13.dds",
+      "remaining_20261202_A0191_raw": "D5A2210076DB9351.dds"
+    },
+    "068f057919e7a8ccc3de8f5a2ece3c03a2c9e212071c06e91d980ebe5decda76": {
+      "remaining_20261202_A0713_pot": "8D33A1747105EDE5.dds",
+      "remaining_20261202_A0713_raw": "717561D548597876.dds",
+      "remaining_20261202_A0714_pot": "97BD06655AFC007E.dds",
+      "remaining_20261202_A0714_raw": "FDC9D657CBF895D6.dds"
+    },
+    "07597d7efe1df850fb2f8aebde51f035161b8539463d612c63ef73781d220d4b": {
+      "remaining_20261202_A0018_pot": "A7468526CEBB4303.dds",
+      "remaining_20261202_A0018_raw": "07E654208F770FF8.dds",
+      "remaining_20261202_A0019_pot": "D74F9E0E038D9788.dds",
+      "remaining_20261202_A0019_raw": "456AAC889B12F018.dds"
+    },
+    "0773c76b0170aca78ef87a760b565fb9ec1ddd5bdb217b54277362f551047e24": {
+      "tex_weather2__003c1e4f842e__native": "86CEBDD17836FC22.dds",
+      "tex_weather2__003c1e4f842e__pot": "D0B6AE356333EB52.dds"
+    },
+    "0a4c4bb7fdc0102c9ee4b5596324ca2aeee95487feb69645d15e28c46f9c71e0": {
+      "remaining_20261202_A0613_pot": "F322CA715E5E21EB.dds",
+      "remaining_20261202_A0613_raw": "4FEFFB61343890D7.dds",
+      "remaining_20261202_A0614_pot": "90CCFA11B620C52F.dds",
+      "remaining_20261202_A0614_raw": "4D1872A0CB5D63CB.dds"
+    },
+    "0b9abb77532f57d7e064af80ae7cd1c4dec98a40f46e5b2392c158b43c470232": {
+      "remaining_20261202_A0457_pot": "56B9F99F5D37F96B.dds",
+      "remaining_20261202_A0457_raw": "21D7ADBB50461E75.dds",
+      "remaining_20261202_A0458_pot": "F64AF4642C6E63FE.dds",
+      "remaining_20261202_A0458_raw": "CB76BE020A3F1B1C.dds"
+    },
+    "0c90df864b4ff8d125c43937a90c176ca160fecd68081645fc73730ba0c8142d": {
+      "remaining_20261202_A0503_pot": "5D35CAB1AC37D030.dds",
+      "remaining_20261202_A0503_raw": "19F0FE64EFAF5C3B.dds",
+      "remaining_20261202_A0504_pot": "72CBFF9E3FA37F2F.dds",
+      "remaining_20261202_A0504_raw": "18EEC91CDFA87257.dds"
+    },
+    "0d8721cc70032177a506496fc41a76ad187043293a34ef07613765e35c628646": {
+      "remaining_20261202_A1746_pot": "6DE333FB93BB67C7.dds",
+      "remaining_20261202_A1746_raw": "D3B652EEC445FB34.dds",
+      "remaining_20261202_A1747_pot": "AB75CCE84BEDAEB3.dds",
+      "remaining_20261202_A1747_raw": "D36B077C60AC9664.dds"
+    },
+    "0de0c916344076e1aa4a63c148e4720b647517f60c2cba3335bc503ec48e097e": {
+      "remaining_20261202_A0516_pot": "F3587A663278DF2E.dds",
+      "remaining_20261202_A0516_raw": "4EB0D2CBE36FEE38.dds",
+      "remaining_20261202_A0517_pot": "0A9C5889C7243A40.dds",
+      "remaining_20261202_A0517_raw": "85AA5082A4DBB05B.dds"
+    },
+    "0e9f75905ae0208f8ced6e4d8e68a4cc63353aa774d7dcf4a85b6c8ba5142380": {
+      "remaining_20261202_A1011_pot": "C60100F2ED1E4F49.dds",
+      "remaining_20261202_A1011_raw": "373E8DE57EAD6505.dds",
+      "remaining_20261202_A1012_pot": "4C5517ECE78AFD78.dds",
+      "remaining_20261202_A1012_raw": "AA97F25BF94E406C.dds"
+    },
+    "0f386e5c78588dc3314e7626561dd9fc529c25b03eb8eb330fd5463b328d09de": {
+      "remaining_20261202_A0045_pot": "64B455692A71F00F.dds",
+      "remaining_20261202_A0045_raw": "281DC18158D92608.dds",
+      "remaining_20261202_A0046_pot": "79FE12023B42D428.dds",
+      "remaining_20261202_A0046_raw": "AA466F1CDDC93BEB.dds"
+    },
+    "0f3b61ff146089dbdbd2c12d6980e91ae720426de06d4df0fe9ff8148e1a934a": {
+      "remaining_20261202_A1098_pot": "12FCB67F89F4BDBA.dds",
+      "remaining_20261202_A1098_raw": "FDF881CE77D1AFD2.dds"
+    },
+    "0fd65aa93b0d130f7fa0b0185755d10325d78fe3117dc9a7cfa2938e0f9be103": {
+      "remaining_20261202_A0671_pot": "1C690A3B0AEF8745.dds",
+      "remaining_20261202_A0671_raw": "1E0E6122DA3E8E15.dds",
+      "remaining_20261202_A0672_pot": "8EDB3A4772140B4C.dds",
+      "remaining_20261202_A0672_raw": "E99CB8BA5964470F.dds"
+    },
+    "101bd298350bff4806d001f2fdfdf45b0ebffa171aefa407b88dee1f5107aefe": {
+      "remaining_20261202_A0006_pot": "A96C0B70BE33C34C.dds",
+      "remaining_20261202_A0006_raw": "A7B92712845C06AC.dds",
+      "remaining_20261202_A0007_pot": "BB26E13DFD655C87.dds",
+      "remaining_20261202_A0007_raw": "B9193703C028BF6D.dds"
+    },
+    "102e0961b84d386b20b781633666051db6f6a5cb34ca7f755641d6d4030c1ba3": {
+      "remaining_20261202_A1318_pot": "5F07876BA4D415E3.dds",
+      "remaining_20261202_A1318_raw": "63352233C149ECB8.dds",
+      "remaining_20261202_A1319_pot": "E12882513E2010C8.dds",
+      "remaining_20261202_A1319_raw": "849B8979011C3D63.dds"
+    },
+    "10e6ffa33aeda41c7ae6e2bb24049e83ad3a3c535d2c0dbebd2877e88f2a4940": {
+      "remaining_20261202_A0645_pot": "64677F702C5A732B.dds",
+      "remaining_20261202_A0645_raw": "91E3454DA1E47A15.dds",
+      "remaining_20261202_A0646_pot": "6A0AA77B9D413162.dds",
+      "remaining_20261202_A0646_raw": "9E760F7CA39067A3.dds"
+    },
+    "111b7f0a72cbf1401e99ae321188daffd2f42d08e9589347673e771a52308da9": {
+      "remaining_20261202_A1323_pot": "8BC0A0A113022A00.dds",
+      "remaining_20261202_A1323_raw": "35BE29A9BFA6D285.dds",
+      "remaining_20261202_A1324_pot": "FAE0D84FE31E6859.dds",
+      "remaining_20261202_A1324_raw": "3DC3B8CA38D4D6F5.dds"
+    },
+    "11277ea746cccd9831f72fbeda61fb3273c8f414a0e011b9b5e218917608fec5": {
+      "remaining_20261202_A0357_pot": "0B6F8B65ECA7E6EB.dds",
+      "remaining_20261202_A0357_raw": "2B88B5D67B1D5C1F.dds",
+      "remaining_20261202_A0358_pot": "85C2E22785D52996.dds",
+      "remaining_20261202_A0358_raw": "BFEB5DD8EE25E24D.dds"
+    },
+    "119231daf8b1d7cb1bf693721e225f122eafb48486eead4322b6f090d32d677b": {
+      "remaining_20261202_A0990_pot": "C2D7636F655D5038.dds",
+      "remaining_20261202_A0990_raw": "EBB5B252BFCB2C7E.dds",
+      "remaining_20261202_A0991_pot": "4AE476C97055E883.dds",
+      "remaining_20261202_A0991_raw": "4E5CE086D31CBFAF.dds"
+    },
+    "135271aaf5c90649460db3f332e070477b8b0e4aaabbc7c70adf8958a67a9aa4": {
+      "remaining_20261202_A1080_pot": "E5086C1A8D70878B.dds",
+      "remaining_20261202_A1080_raw": "F718B522DE503102.dds",
+      "remaining_20261202_A1081_pot": "C947261DB7C6716E.dds",
+      "remaining_20261202_A1081_raw": "66A195EE91EC4B8C.dds"
+    },
+    "159b6340f76d4a850f93b653cb48965c1003df484917cb33ce609bd722c67797": {
+      "remaining_20261202_A0451_pot": "BC88A63D3C46A204.dds",
+      "remaining_20261202_A0451_raw": "AB8B6A70B273B56E.dds",
+      "remaining_20261202_A0452_pot": "0B6553F7FCCDB741.dds",
+      "remaining_20261202_A0452_raw": "7052213FBEC9DC5E.dds"
+    },
+    "16dd3f81d3a4ba67408b7de6a4fd17f2a8db2ce42e69613f1fafcd567a5628c8": {
+      "remaining_20261202_A0903_pot": "C3F38A51D3F940DD.dds",
+      "remaining_20261202_A0903_raw": "CF5ACCF800A9ABF2.dds",
+      "remaining_20261202_A0904_pot": "EC24BEAF41BBC4FE.dds",
+      "remaining_20261202_A0904_raw": "7B16F8B6ADA39A68.dds"
+    },
+    "16fafa3b9b739ef394348099d58585887573fcfbedeacda92a46463f70870d31": {
+      "MenuCommon__67dd049dcaed": "4BD70EDDE266ED35.dds"
+    },
+    "177723ea6727035a56b1f62d8b85335b82588f4f0be547997fdec179b2326b78": {
+      "remaining_20261202_A0137_pot": "A1A190F74E51DBCD.dds",
+      "remaining_20261202_A0137_raw": "F59FF50C09268C11.dds",
+      "remaining_20261202_A0138_pot": "3136A9C903BF07BD.dds",
+      "remaining_20261202_A0138_raw": "2ED7A722B8F1FDC9.dds"
+    },
+    "183728fb8906194bafb45ec269152c341bdb2aaddf3402c0aaa203831f622b6d": {
+      "remaining_20261202_A0828_pot": "E0C9F3BA2F93A438.dds",
+      "remaining_20261202_A0828_raw": "DC1AB4F922EB115D.dds",
+      "remaining_20261202_A0829_pot": "744E54D7D77DF90C.dds",
+      "remaining_20261202_A0829_raw": "3F35818AF8DEBF44.dds"
+    },
+    "18437266661b25ece5b287c794fd33392bb515a8c1e66d17ca1e138f1084061f": {
+      "remaining_20261202_A1129_pot": "C9DC81943C9F9A1F.dds",
+      "remaining_20261202_A1129_raw": "D088AC0B388A12B5.dds"
+    },
+    "190bf45340d62def26bbe0bf2e7aca44ed6a754f68af379dc86dbac2eccab8cc": {
+      "MenuCrystalShop__ab0b7d80701c": "A0318DC3A34D84AD.dds"
+    },
+    "1a4e2f0b5145ef7066dda791c76b40284259a549d985b9be951db27e9e36e428": {
+      "PaymentBonusBanner000000__f394761663b4": "9FE3DED289712BE6.dds",
+      "PaymentBonusIcon000000__f394761663b4": "CB3122BCA9688CF6.dds"
+    },
+    "1b2c72bde4100f65766c6dbafe71aaecc52addaaa5b69651b0aaa82fad158382": {
+      "remaining_20261202_A0180_pot": "5CF1D7C6F3425DD8.dds",
+      "remaining_20261202_A0180_raw": "4F10301AAC96BB08.dds",
+      "remaining_20261202_A0181_pot": "1B71E12701FBD9D3.dds",
+      "remaining_20261202_A0181_raw": "990262399463A7B3.dds"
+    },
+    "1b4d8388af19f9f1037119165d8390a9ce112823d1649d45f335aad47e8edd90": {
+      "remaining_20261202_A1727_pot": "DEFF435205DEED24.dds",
+      "remaining_20261202_A1727_raw": "BF1C674A3DD19B1A.dds",
+      "remaining_20261202_A1728_pot": "2F94FF8FD0091B08.dds",
+      "remaining_20261202_A1728_raw": "E25911F8D96D8AE7.dds"
+    },
+    "1b68ec77f905c70077135af8cd29739233c859fcc3b19244ade2cc8fcb6476d9": {
+      "remaining_20261202_A1094_pot": "4E49601805F5F3D4.dds",
+      "remaining_20261202_A1094_raw": "36C897897139D343.dds",
+      "remaining_20261202_A1095_pot": "59E03B91B66ABDDF.dds",
+      "remaining_20261202_A1095_raw": "74D8668624FD84DD.dds"
+    },
+    "1d4617a8dbed366761ef710a1e2c83217f4fdaf25c8c8d21c76b8638290a0d47": {
+      "remaining_20261202_A1385_pot": "17809ADCD2193DA3.dds",
+      "remaining_20261202_A1385_raw": "3BFD8D4775A37E6D.dds",
+      "remaining_20261202_A1386_pot": "4138B8DC1B5DE9A1.dds",
+      "remaining_20261202_A1386_raw": "FEA355C452A50043.dds"
+    },
+    "1dd71b8422f13fed16f9787707a54848c4419c7a0f3a25a8b310c96781f797be": {
+      "remaining_20261202_A0769_pot": "8A03DA309ADF47AF.dds",
+      "remaining_20261202_A0769_raw": "687B50D645CB1B5F.dds",
+      "remaining_20261202_A0770_pot": "7F0CBE672D662F7B.dds",
+      "remaining_20261202_A0770_raw": "33934D3A40B41303.dds"
+    },
+    "1e25c7a83a6eab234c5d3f1135847ca68e27eb2001f40cf713bc31ea6f181885": {
+      "remaining_20261202_A0317_pot": "A28A65C2F01C7BB8.dds",
+      "remaining_20261202_A0317_raw": "2A1ADD824E86AA50.dds",
+      "remaining_20261202_A0318_pot": "BFE1D0F02A5524F1.dds",
+      "remaining_20261202_A0318_raw": "EFDEEA5907A280A1.dds"
+    },
+    "1e27b56fa55b253e0e5d395a0654ecd72381345c7a41b3538bd02df61de8e2c3": {
+      "remaining_20261202_A0402_pot": "7EC858C2EC8DDED0.dds",
+      "remaining_20261202_A0402_raw": "DE209E0659B9F916.dds",
+      "remaining_20261202_A0403_pot": "D7119E0BDD1A5942.dds",
+      "remaining_20261202_A0403_raw": "8E719388B34D08C4.dds"
+    },
+    "21a72e204761e2858f8f5c8662bc91beeb4688d8b3461471d1e7a0ea83cb1b42": {
+      "remaining_20261202_A1526_pot": "993DACB03A4E2CF4.dds",
+      "remaining_20261202_A1526_raw": "5C883A51A4231074.dds",
+      "remaining_20261202_A1527_pot": "4CB1E6C0FC68A82A.dds",
+      "remaining_20261202_A1527_raw": "138D78D8B38B3B56.dds"
+    },
+    "2206adecadee953b8430b49082d562b11a885780a44d236d2d97847479449fd6": {
+      "remaining_20261202_A0581_pot": "E0C9F3BA2F93A438.dds",
+      "remaining_20261202_A0581_raw": "DC1AB4F922EB115D.dds",
+      "remaining_20261202_A0582_pot": "744E54D7D77DF90C.dds",
+      "remaining_20261202_A0582_raw": "3F35818AF8DEBF44.dds"
+    },
+    "2232350f43fc6e1aa6c3a6bf09842cfe75576f8661d3d0d931964cee742dc135": {
+      "remaining_20261202_A0531_pot": "7F51B9D506D23EFD.dds",
+      "remaining_20261202_A0531_raw": "59B7FD04A1BF317E.dds"
+    },
+    "223432d52dabd07cdc730d6b1970989bff3aa57f14eca93178f881ea215ce10b": {
+      "remaining_20261202_A0722_pot": "634FCF8FAE40E67B.dds",
+      "remaining_20261202_A0722_raw": "A27ADF44C5381EC1.dds",
+      "remaining_20261202_A0723_pot": "74123CEC76E07A38.dds",
+      "remaining_20261202_A0723_raw": "9934C166FEE722A3.dds"
+    },
+    "22c1e052efa9e9f702e788d3c86a902388cd550171ff881c4ebe192840632d87": {
+      "MenuTemple_001__22d569f233f7": "88085F1749E0EAF9.dds",
+      "MenuTemple__22d569f233f7": "D55AEE78F0A19850.dds",
+      "remaining_20261202_A0256_pot": "CB4E6E586456FBFD.dds"
+    },
+    "230091c200357a8a3361feaf0fa9614ead061bc2f58fda8ce2b5472b96ba8423": {
+      "remaining_20261202_A0278_pot": "55179C0DDAA4634A.dds",
+      "remaining_20261202_A0278_raw": "FD5164B4F40D94DF.dds",
+      "remaining_20261202_A0279_pot": "CA4A8C235B0EDF19.dds",
+      "remaining_20261202_A0279_raw": "00AFB104967FA434.dds"
+    },
+    "232a0a6aef2387da7e20fa58ba4fda27787c48e7e9a960d24ab3bb84173eb420": {
+      "remaining_20261202_A0720_pot": "79173DBBE595FCBE.dds",
+      "remaining_20261202_A0720_raw": "993CD79F61720179.dds",
+      "remaining_20261202_A0721_pot": "D277DDAED1210A05.dds",
+      "remaining_20261202_A0721_raw": "54A7BD8571B9F172.dds"
+    },
+    "23386aeca4312b3942d31e36c734a176d6c629a07bd9836b826a005748d465e0": {
+      "remaining_20261202_A0640_pot": "6447752C16025906.dds",
+      "remaining_20261202_A0640_raw": "9419471601402A8A.dds",
+      "remaining_20261202_A0641_pot": "EBB345F8B69439B8.dds",
+      "remaining_20261202_A0641_raw": "40B1297B3CB80F16.dds"
+    },
+    "239ef6766c81ea8806d67841dad78aa05adb5213cc60cb39208630f3a395bd56": {
+      "remaining_20261202_A1874_pot": "2512E24BB1B29BBA.dds",
+      "remaining_20261202_A1874_raw": "11F9E4ABB368C3FE.dds",
+      "remaining_20261202_A1875_pot": "5A20197D684B4902.dds",
+      "remaining_20261202_A1875_raw": "2C2034805DE0C871.dds"
+    },
+    "23af7a06299e461cc0705daf3345e3d41c97033c8017568cf85822f2affcceb0": {
+      "remaining_20261202_A1417_pot": "4B993B83CFF324CD.dds",
+      "remaining_20261202_A1417_raw": "1D5EE720784DD01B.dds",
+      "remaining_20261202_A1418_pot": "C6808FC2AEC43B97.dds",
+      "remaining_20261202_A1418_raw": "02569AAAB37F68EC.dds"
+    },
+    "2575a524902f07ffb0a209705af24d16b2b690089efc5ccf6bc515447482c8c7": {
+      "remaining_20261202_A1657_pot": "F2C65DE1170F1CB0.dds",
+      "remaining_20261202_A1657_raw": "35ADE3A3C3885F8F.dds"
+    },
+    "25fbaf0bcb7a6a083247741030b50c203a312923b3c69138f0e4e5f59d231172": {
+      "remaining_20261202_A0937_pot": "45D2B6BB56026906.dds",
+      "remaining_20261202_A0937_raw": "10B20455DDCD37CC.dds",
+      "remaining_20261202_A0938_pot": "70D5CABB2F20AF16.dds",
+      "remaining_20261202_A0938_raw": "D9E751C1E1D3D0B9.dds"
+    },
+    "261a1239cbb069132d16c41ce1c9196278e2c974e4c484216f5fd14598afa9cc": {
+      "remaining_20261202_A0420_pot": "3B979CD9FA30FC59.dds",
+      "remaining_20261202_A0420_raw": "999AA853D9DCD2F0.dds",
+      "remaining_20261202_A0421_pot": "A0A1CE406E9CB624.dds",
+      "remaining_20261202_A0421_raw": "491B2AC28E1F5804.dds"
+    },
+    "26aff1e40cbd3fce58be4f6749d9133cba352bef4b17a7a5ef1a1a06d461dd9d": {
+      "remaining_20261202_A0315_pot": "446910977906679C.dds",
+      "remaining_20261202_A0315_raw": "75722304369B63B0.dds",
+      "remaining_20261202_A0316_pot": "0369D7BA1DE9F2E2.dds",
+      "remaining_20261202_A0316_raw": "1838AED377914FA3.dds"
+    },
+    "26c984d5e16abac1c0bbb0f8016b8eb3b0c080ba6838abd8794b1f8e143b3112": {
+      "MenuUnitListLegacy__5a6ad54fe4b1": "539F59F38D437EA5.dds"
+    },
+    "28a6f7c3b6248c058bfa3f15a9022041234819a35a0ddd811b3842e695063e68": {
+      "CommonConfirmDialog__e7045fecc508": "8901F36C8D01479D.dds"
+    },
+    "2957a46c51e370341664b7df8e7f7dee78eb60bc95ef429c19ad5dba0db42a1f": {
+      "remaining_20261202_A0353_pot": "EE9427709FEB48D5.dds",
+      "remaining_20261202_A0353_raw": "25E4C0F69757AF7D.dds",
+      "remaining_20261202_A0354_pot": "21E563F1123EC8D6.dds",
+      "remaining_20261202_A0354_raw": "3636633B92A911AB.dds"
+    },
+    "295887ac58badf94ce6abb63dcdbd3a53ba90a767a38e4825104c8350ed24554": {
+      "remaining_20261202_A0122_pot": "9405CE24D45623DB.dds",
+      "remaining_20261202_A0122_raw": "A1A257F5A6827792.dds",
+      "remaining_20261202_A0123_pot": "A2FDB8235DC5F112.dds",
+      "remaining_20261202_A0123_raw": "1C607397D4B0EC17.dds"
+    },
+    "2962447f0ba50c3755bd674541ac95f221fd9f2a09efcfa1b4ff53b9d9207503": {
+      "remaining_20261202_A1640_pot": "A8A423A4C1D4D0E1.dds",
+      "remaining_20261202_A1640_raw": "479FF4D1C72F87D2.dds",
+      "remaining_20261202_A1641_pot": "B71B85F70BCAD781.dds",
+      "remaining_20261202_A1641_raw": "FCD5E09D56D0CD3D.dds"
+    },
+    "29cc5014a530958fcc0852acfa1d984bf6f619508a7c6c8619739a9c73cb9a3c": {
+      "remaining_20261202_A0553_pot": "06C9C3030A7F0D8B.dds",
+      "remaining_20261202_A0553_raw": "34E8FA1FC6D184E9.dds",
+      "remaining_20261202_A0554_pot": "F77F4BA563FCFF6F.dds",
+      "remaining_20261202_A0554_raw": "139B70FEBF172923.dds"
+    },
+    "2a5671e7d3d7a4a9260efa16993fd8e60e2f29d1190a901045ca140c069289d3": {
+      "remaining_20261202_A1814_pot": "CD7F96F8590995C1.dds",
+      "remaining_20261202_A1814_raw": "7C12C4A10432483D.dds",
+      "remaining_20261202_A1815_pot": "235B557976323768.dds",
+      "remaining_20261202_A1815_raw": "2197B504D0EE1BC4.dds"
+    },
+    "2ac89d33cc5cf65c697fb260b446fda9752da6f7668bb677702d4878e7ee781c": {
+      "remaining_20261202_A0273_pot": "0E9AE0BC3D2B18D5.dds",
+      "remaining_20261202_A0273_raw": "51F3F4BD47233781.dds",
+      "remaining_20261202_A0274_pot": "02EE29D97903DF6B.dds",
+      "remaining_20261202_A0274_raw": "63424507469C5271.dds"
+    },
+    "2b4f5efcb5ada6b47e5507127edff9d62b7b0556dc97f4ecdb21bd4c420ea99e": {
+      "MenuHome__2dad3d5becd8": "C4A8A1F9D9588D47.dds"
+    },
+    "2b8bbfcb2cf354f79fd4543275d021ac29c36a263e320837dc30248c779f8ded": {
+      "remaining_20261202_A0764_pot": "DFB9192C4B8BB48E.dds",
+      "remaining_20261202_A0764_raw": "3FCEDAD88AB19293.dds",
+      "remaining_20261202_A0765_pot": "48E932B5A386C621.dds",
+      "remaining_20261202_A0765_raw": "60C21DF5D230F1C8.dds"
+    },
+    "2bf1111b2354040d63412965c32b8321f4852a582bd11b209cde4ef6fd53dda3": {
+      "MenuGeneralWindow__f6b8d257eaa5": "E3A2EB941B1D99BB.dds"
+    },
+    "2c3751b1a535251843b22cd42da46fd49b46f441c04ca7977b038e7c42ba02b2": {
+      "remaining_20261202_A1102_pot": "35E484E40EF8597D.dds",
+      "remaining_20261202_A1102_raw": "C1EF03D73376CCC1.dds",
+      "remaining_20261202_A1103_pot": "CA69B9E3C6042794.dds",
+      "remaining_20261202_A1103_raw": "F0672E644C2A003F.dds"
+    },
+    "2e1edc4910737e963da84f0a7b1c9655a1e98ff8f07475c7c78dd5e7660112ab": {
+      "remaining_20261202_A0267_pot": "0ECEFF4C41792711.dds",
+      "remaining_20261202_A0267_raw": "094F83C3B081872C.dds",
+      "remaining_20261202_A0268_pot": "1F1DE1E10696C8D5.dds",
+      "remaining_20261202_A0268_raw": "9D5EB94CE6445496.dds"
+    },
+    "2e4082369897a420ff3dd721c99e421c5a76ca596d6dd69d2c3b1be65f14daf1": {
+      "remaining_20261202_A0694_pot": "9D3F4E36E9AA2EFA.dds",
+      "remaining_20261202_A0694_raw": "6D22415DAE052264.dds",
+      "remaining_20261202_A0695_pot": "F379E16FEFA197F1.dds",
+      "remaining_20261202_A0695_raw": "CC7EAC674C127919.dds"
+    },
+    "2ee527ecfe8f7a812bf9d26852a6baf0f764af9fd6050e0cfe2313b786fead56": {
+      "remaining_20261202_A0634_pot": "C95CBB221CCE5CC1.dds",
+      "remaining_20261202_A0634_raw": "C2175C1E1E8C7E78.dds"
+    },
+    "2f238e2c3cc4cb4168a115ad18b30e510a1e97bdc42f5366f96823ef58c0d985": {
+      "remaining_20261202_A1293_pot": "FC92E261C7EE5003.dds",
+      "remaining_20261202_A1293_raw": "AC08E5A4C4A56743.dds"
+    },
+    "2f51e23c0a10f8c8fb4f307d4b6e0489bce1167d709c74840ad023bc61c11c6b": {
+      "Battle__abc4bf06ef05": "53B40A56E0A41234.dds",
+      "remaining_20261202_A1294_pot": "CC2AD6AE959C067D.dds"
+    },
+    "2f7d2d5d6599c58e203766e8fb74a34ea6aba0f563163fe2663b2744084fa0f8": {
+      "remaining_20261202_A0586_pot": "64E0C7EDE7F5EB46.dds",
+      "remaining_20261202_A0586_raw": "3DE219841C7944C0.dds",
+      "remaining_20261202_A0587_pot": "88F7553ED102DFF0.dds",
+      "remaining_20261202_A0587_raw": "DE86ECFC86A2E06C.dds"
+    },
+    "2fa77cc71b1f051065f4b14ca0135d35115a4a619e010a392ff7574665afd66a": {
+      "MenuOverlayEmblem__b0fde63ebb5e": "961085F850A5635B.dds"
+    },
+    "30264181a70dcc593622cae9a86833ff32585075a181bc329a06c8342b4e13b2": {
+      "remaining_20261202_A1073_pot": "9768E75C5E222696.dds",
+      "remaining_20261202_A1073_raw": "89236461FF4891EB.dds"
+    },
+    "30d13ceffd5ef24cb2fb6cd9b1b051b9eac079abd913a27aa320f6299b70228a": {
+      "MenuHome2__a43c78d2b705": "B7E82D5ADA614EF4.dds",
+      "remaining_20261202_A1085_pot": "211AA7D6F54967E9.dds"
+    },
+    "3122e6f5a18c97d2a4945ced001dcb74deac1a51f3857f2ab1079efea8ea9c71": {
+      "remaining_20261202_A1715_pot": "A421A3DAC0AB512F.dds",
+      "remaining_20261202_A1715_raw": "1FE1494D64728497.dds",
+      "remaining_20261202_A1716_pot": "AB92CF90FB0FC0D9.dds",
+      "remaining_20261202_A1716_raw": "0DC0BD8ED2E3FE2C.dds"
+    },
+    "316dcc3c941be184b00440853bb8b7531694c577d90c3d94b5dbce7d322feeab": {
+      "remaining_20261202_A1523_pot": "3DC47066AECE296A.dds",
+      "remaining_20261202_A1523_raw": "AC7D78501A5CE95D.dds",
+      "remaining_20261202_A1524_pot": "E01C58E47FFD8A43.dds",
+      "remaining_20261202_A1524_raw": "ADEAE657E4304873.dds"
+    },
+    "331fa3a0dba5a36e8fc3f049aafdc329d5dd05e233da6309a8caa813711c6a9e": {
+      "remaining_20261202_A1317_pot": "3F1300E79B435413.dds",
+      "remaining_20261202_A1317_raw": "B308AC01CB99C394.dds"
+    },
+    "33d0e2c7ea29b25dfa90b09ac1bb4c2db35c16621f8c40d6138b0c17194a4dae": {
+      "PaymentBonusBanner000004__5687aa19ab79": "2EDED618D0A4ED5E.dds",
+      "PaymentBonusIcon000004__5687aa19ab79": "CB3122BCA9688CF6.dds"
+    },
+    "345d7fe75abf4e1a2fc7c7884a4d7cc025ae63e3b7f44fd5da7a305d2b46c69f": {
+      "remaining_20261202_A0746_pot": "424A7CE38A145CDD.dds",
+      "remaining_20261202_A0746_raw": "AD2FD004EBFB2A21.dds"
+    },
+    "34935bf89a7dd51c7042a65d00297153c2a11de5338130abe398074fb532fb21": {
+      "remaining_20261202_A1411_pot": "3959C58B6D289C76.dds",
+      "remaining_20261202_A1411_raw": "175657082787C7CE.dds",
+      "remaining_20261202_A1412_pot": "6AB41A95C24F891F.dds",
+      "remaining_20261202_A1412_raw": "82D533C69668469F.dds"
+    },
+    "350302e009a6fd804f043ec79d372d8f6fd987f6fc22aedbe8d1e7fa6437d975": {
+      "remaining_20261202_A0297_pot": "DE835076258EFA10.dds",
+      "remaining_20261202_A0297_raw": "019224B5A8175163.dds",
+      "remaining_20261202_A0298_pot": "707D6A7D386CF057.dds",
+      "remaining_20261202_A0298_raw": "13A4DC7AA81B57A0.dds"
+    },
+    "357bf9199086dadf9dad0f68c32a87ac9b385c259a4c1398616dbbbc3397ad84": {
+      "remaining_20261202_A1737_pot": "F7549AD2CD682F81.dds",
+      "remaining_20261202_A1737_raw": "7C0C2EC55C9B83C5.dds",
+      "remaining_20261202_A1738_pot": "310FA58F1FE58B84.dds",
+      "remaining_20261202_A1738_raw": "CE98E66CA8B7B391.dds"
+    },
+    "35893af9d53efe936ef18339fa022c8a88c9b9b9a4058de5d894d762805c0ce2": {
+      "remaining_20261202_A0981_pot": "7D8C4B22C53D9C17.dds",
+      "remaining_20261202_A0981_raw": "8C9FE18E066AD61E.dds",
+      "remaining_20261202_A0982_pot": "236172917FC2D0A3.dds",
+      "remaining_20261202_A0982_raw": "214BA065FC35A064.dds"
+    },
+    "35d9cf4a0e53a5d044299a20de24fc0c10cd8ec45e183a68cb475985c38c0723": {
+      "remaining_20261202_A0591_pot": "F71B458404801977.dds",
+      "remaining_20261202_A0591_raw": "17F6ADFA65350620.dds",
+      "remaining_20261202_A0592_pot": "51EA7069C0996959.dds",
+      "remaining_20261202_A0592_raw": "3F62AE499B6FF6EB.dds"
+    },
+    "373484124727d394aab34d84d532fe173339ecb902cebce671a52e602892a08b": {
+      "remaining_20261202_A1027_pot": "DE264B963838DA53.dds",
+      "remaining_20261202_A1027_raw": "4CA0646A17E87BB5.dds",
+      "remaining_20261202_A1028_pot": "64E2E3D679D283FB.dds",
+      "remaining_20261202_A1028_raw": "B42FE92F2067C264.dds"
+    },
+    "37eb6d9ec77fcba5e7d7917823662269ccf56fd53097092cc339195d1b967bf0": {
+      "remaining_20261202_A0236_pot": "3496F29BCA0C9C82.dds",
+      "remaining_20261202_A0236_raw": "7E0DEE7B954EEB69.dds",
+      "remaining_20261202_A0237_pot": "7C1BFD1844659CCA.dds",
+      "remaining_20261202_A0237_raw": "AC5F304D878C664B.dds"
+    },
+    "38543f26bc2e076881904fca7b3f756265104514e7dbd97bfa54883decb1eaa8": {
+      "remaining_20261202_A1514_pot": "EA908E467B817AE4.dds",
+      "remaining_20261202_A1514_raw": "42D51BD5EFAB8D00.dds"
+    },
+    "39f131e62157894bdc566f56c0888c1f92ae63828cc12df6c5cb0207e142615d": {
+      "MenuGift__e4a2ab148057": "0F1116E4EB19D020.dds"
+    },
+    "3adf7cd0fddf62f0c55f39da0e1463afd1445d3946a9c86018301e34d0cb57b9": {
+      "remaining_20261202_A0891_pot": "76E3EBEE32D5F6CF.dds",
+      "remaining_20261202_A0891_raw": "1D0B01AB3122F80B.dds",
+      "remaining_20261202_A0892_pot": "1477DCF611B749BF.dds",
+      "remaining_20261202_A0892_raw": "796447A439936EB8.dds"
+    },
+    "3ae0ada231857e00a349fb0999865cdb7a093f373e647be3408d4e582cd4d8ea": {
+      "MenuShopAppealIcon__0724f86b4bef": "C922198D06622792.dds"
+    },
+    "3b03f9ce4dda832df04d6d3437cccdace6a1a58ce1929aaa077d6f2bd53ed5bd": {
+      "remaining_20261202_A1052_pot": "6CB8A08D57194BCC.dds",
+      "remaining_20261202_A1052_raw": "225345AFBA97D407.dds",
+      "remaining_20261202_A1053_pot": "508830643B07CE9A.dds",
+      "remaining_20261202_A1053_raw": "846BB516F9D85CF1.dds"
+    },
+    "3c882e71314240248fc066da75f5dce00db65dd428dd3f91a01ef633d0595396": {
+      "remaining_20261202_A1474_pot": "2F71CC6DD65869B7.dds",
+      "remaining_20261202_A1474_raw": "6FD7302C2A2D07DF.dds"
+    },
+    "3d010298c6fb19da945b3d42028d85bb1f34c2ad8ee76d551681627605d9c5d5": {
+      "remaining_20261202_A0410_pot": "7F3D22147B1891DC.dds",
+      "remaining_20261202_A0410_raw": "AEDF6B69B5262260.dds",
+      "remaining_20261202_A0411_pot": "AC50DFD4E544FF99.dds",
+      "remaining_20261202_A0411_raw": "44A44A453E114B9E.dds"
+    },
+    "3dbe211b36fb0aafdebd1aa69f742761b80163a61299894617a86eb471e0fba5": {
+      "remaining_20261202_A1771_pot": "B8D3D07E48D51242.dds",
+      "remaining_20261202_A1771_raw": "BB89069BBFB1793C.dds",
+      "remaining_20261202_A1772_pot": "8FF8DDF29D6EFE8C.dds",
+      "remaining_20261202_A1772_raw": "D34076572118E02C.dds"
+    },
+    "3f0f1dacb8a5e65a48a8e34a95cf7bd85f79880c0709bd91bd86c285672d23a7": {
+      "MenuTradeShop__44c96332f0b1": "B0B0E909348E176B.dds"
+    },
+    "3f7ee3994eb6ff0cd9b6564e383eb31224827b6e93d6852bf0359f11bba2ded6": {
+      "remaining_20261202_A0260_pot": "EF354CD22D92CB94.dds",
+      "remaining_20261202_A0260_raw": "D3BBECC1FF063F7A.dds",
+      "remaining_20261202_A0261_pot": "BF7D99F345FE99CE.dds",
+      "remaining_20261202_A0261_raw": "22C368D6A438F911.dds"
+    },
+    "3f9e3b67e15450b6a37711fb1c70304b7fc199767b3d070d7698e58fd1ed1c8a": {
+      "remaining_20261202_A0300_pot": "ECF62739C6339458.dds",
+      "remaining_20261202_A0300_raw": "1571089C13154F84.dds",
+      "remaining_20261202_A0301_pot": "8D48136680EBE319.dds",
+      "remaining_20261202_A0301_raw": "B4EA5F0F462E0010.dds"
+    },
+    "410575e62ebfc86799f19ebc609c778aabedc7eb5dbb6630d695d6f9082165c9": {
+      "remaining_20261202_A1494_pot": "6E42D7FC35ADEFAD.dds",
+      "remaining_20261202_A1494_raw": "E6DA8ED1A2B7E511.dds",
+      "remaining_20261202_A1495_pot": "8586B9440F5430FB.dds",
+      "remaining_20261202_A1495_raw": "21718A0D3D038F00.dds"
+    },
+    "41773cb33d3dc3aa8f785e390836f0d0a5bfa11555b8996d6e8e416514297930": {
+      "remaining_20261202_A0283_pot": "3E636CC677E2A6B5.dds",
+      "remaining_20261202_A0283_raw": "A5EFB95FF9096A99.dds",
+      "remaining_20261202_A0284_pot": "67AE6DC3928C8B5E.dds",
+      "remaining_20261202_A0284_raw": "637932D3A2515BAB.dds"
+    },
+    "41d5c6e9290be9b31b427a0e6ee4f619c9bfdbf9e7f73a23cc92feb0bbc4d206": {
+      "remaining_20261202_A0786_pot": "852C263AF3A69138.dds",
+      "remaining_20261202_A0786_raw": "0711BE1C903AC8DF.dds",
+      "remaining_20261202_A0787_pot": "5FF46E6CE6B77F87.dds",
+      "remaining_20261202_A0787_raw": "06938C3C50C7FDC7.dds"
+    },
+    "42f586ae0b11f432bd20d2490869fdbc47d53c92646a35ad0f133b474422c177": {
+      "standalone__763dc64313a1": "9582639E74C8DE74.dds"
+    },
+    "432737172fa8952a1455e7b5c9985dc3c66ee08b88d72f51eb295f14216db8cd": {
+      "remaining_20261202_A1496_pot": "DA7C5025A2712204.dds",
+      "remaining_20261202_A1496_raw": "7A4CE0499171BD95.dds",
+      "remaining_20261202_A1497_pot": "95C5AC9F7605477A.dds",
+      "remaining_20261202_A1497_raw": "09B434F373C7CB26.dds"
+    },
+    "43ed83332eb59d869ab9df1be6164c6fc5cfd75c782bf14aa17082f6dd268396": {
+      "remaining_20261202_A1419_pot": "6EFE585DB885A337.dds",
+      "remaining_20261202_A1419_raw": "15BD4B1556AA2302.dds",
+      "remaining_20261202_A1420_pot": "6EFE585DB885A337.dds",
+      "remaining_20261202_A1420_raw": "15BD4B1556AA2302.dds"
+    },
+    "446a9cfc19ebbc65e35e909057c423b95a1a2be8cc19f09b837d4f9d28b4dee4": {
+      "remaining_20261202_A1685_pot": "9691E5FF4B95F22E.dds",
+      "remaining_20261202_A1685_raw": "39263F276A6E3304.dds",
+      "remaining_20261202_A1686_pot": "159A28FA01BD6193.dds",
+      "remaining_20261202_A1686_raw": "AEE73013163C68B8.dds"
+    },
+    "44a6d1458e30a397ca258b2e70b79bf2d728db5b55021d3d1da1ff5ad9e93902": {
+      "remaining_20261202_A1078_pot": "82E0F60CA6002EA8.dds",
+      "remaining_20261202_A1078_raw": "FA71F9B43F1A6437.dds",
+      "remaining_20261202_A1079_pot": "1B49DD4FD3580E71.dds",
+      "remaining_20261202_A1079_raw": "FD10C58DC35FF5BA.dds"
+    },
+    "45b7efc5e2b35ee5e169e95eee3934a172d6cdd62ce611cbeff71dedd375f8a8": {
+      "remaining_20261202_A0061_pot": "171393817DB3424B.dds",
+      "remaining_20261202_A0061_raw": "4F7177A96DD43FD0.dds",
+      "remaining_20261202_A0062_pot": "C403C67BA633EB23.dds",
+      "remaining_20261202_A0062_raw": "2C8140CC8981F63D.dds"
+    },
+    "46a27398c67a2a6356d7874185035eb13910acc0f4609074ba5234908380b9a8": {
+      "remaining_20261202_A0757_pot": "96520556B34683F8.dds",
+      "remaining_20261202_A0757_raw": "DED1BC1659CE273E.dds",
+      "remaining_20261202_A0758_pot": "410440F6AA163A5E.dds",
+      "remaining_20261202_A0758_raw": "838FFF0010B1CCD5.dds"
+    },
+    "496c6aa499b25280d0c2c3ab8ea34d3b1f9108ab62a43662fe853722c7c4fb50": {
+      "remaining_20261202_A0381_pot": "2A912A189CB9EB01.dds",
+      "remaining_20261202_A0381_raw": "66BDEF4E80CDCCF4.dds",
+      "remaining_20261202_A0382_pot": "6389D12F9E6F1982.dds",
+      "remaining_20261202_A0382_raw": "A22CC43669216BBF.dds"
+    },
+    "4972b8b47d64d7fdbf04b50f4a15af79b77d98cfcc023cd456a1ee1bd5ae5bd2": {
+      "remaining_20261202_A1083_pot": "E921255693C73584.dds",
+      "remaining_20261202_A1083_raw": "2B52CA9A84B3F1DC.dds",
+      "remaining_20261202_A1084_pot": "E25478EA894011D1.dds",
+      "remaining_20261202_A1084_raw": "83D7C61618B2D5F0.dds"
+    },
+    "49c6b0675da13f3c1a63b21d1bab4eba63345a5d2ab9b1cad252191f5925f42a": {
+      "remaining_20261202_A1124_pot": "B81F87AC914093FA.dds",
+      "remaining_20261202_A1124_raw": "94DE9BA04F22541B.dds",
+      "remaining_20261202_A1125_pot": "12C3F6B090CDD9B6.dds",
+      "remaining_20261202_A1125_raw": "14EB2AA444A45AF8.dds"
+    },
+    "49ceefc16a8565b79ba150808e6dcc327da2adf97bff4c53b00fd030957884f0": {
+      "remaining_20261202_A1122_pot": "535E8AAC67DF8258.dds",
+      "remaining_20261202_A1122_raw": "19619950E258C0D2.dds",
+      "remaining_20261202_A1123_pot": "69F7B34D24A346D7.dds",
+      "remaining_20261202_A1123_raw": "4A991DDB8DCD8E1A.dds"
+    },
+    "4a1687e4a2d9a2c9e44dc3cd38fb5bad52745ec08315917a55549b96093f7af5": {
+      "remaining_20261202_A0161_pot": "514AAD6D95B45501.dds",
+      "remaining_20261202_A0161_raw": "68D158C22513851F.dds",
+      "remaining_20261202_A0162_pot": "D3769DFC1FB388E3.dds",
+      "remaining_20261202_A0162_raw": "D71D9FD18DBAF468.dds"
+    },
+    "4b0a8c77ef1f18dc5832ac1a824111f425b3080790a0711307b55d37f3ef7f8a": {
+      "remaining_20261202_A0312_pot": "248EE87B0575B45C.dds",
+      "remaining_20261202_A0312_raw": "A8C8EEF4C0F21E43.dds",
+      "remaining_20261202_A0313_pot": "D39EB49F4449168D.dds",
+      "remaining_20261202_A0313_raw": "9991F5F49B2E0441.dds"
+    },
+    "4b4118be9266b260ff34a4badac19b191be07a7d287111c075b3dab2c741c1b9": {
+      "remaining_20261202_A1592_pot": "2CC86946AD8BE77D.dds",
+      "remaining_20261202_A1592_raw": "F08BFB3FB6C771F8.dds"
+    },
+    "4c32fcb771283114c1561b7cf5ea45bbab873754a2e093cef7f78d6cfb33c9dc": {
+      "remaining_20261202_A0247_pot": "2907C65127AFBB75.dds",
+      "remaining_20261202_A0247_raw": "2FD5A86C783CF5AD.dds",
+      "remaining_20261202_A0248_pot": "65053A753E697F43.dds",
+      "remaining_20261202_A0248_raw": "6E3D0F9C31580D22.dds"
+    },
+    "4d65847c279a3851f23704e07a2cadafb733f4a13fa8565dde5565749610ae5d": {
+      "MenuTeam__52397b1c164b": "B1A6914D15DBA927.dds",
+      "remaining_20261202_A0566_pot": "8E76B38A85D0D9A7.dds"
+    },
+    "4de56bb35108231fd63d57a163c148cee8be85139fedc5f8984cc702d555b7e8": {
+      "remaining_20261202_A1753_pot": "958E9FE448BE2A9B.dds",
+      "remaining_20261202_A1753_raw": "9CC901EF63B5492C.dds",
+      "remaining_20261202_A1754_pot": "19F7C693BD0C9983.dds",
+      "remaining_20261202_A1754_raw": "DF09D90DC8F56D89.dds"
+    },
+    "4dfbc0903b47c780ce31cef76cd302370cccffc1aab77a81dd948da5d03cacee": {
+      "remaining_20261202_A0523_pot": "2B9DBFF414DE7383.dds",
+      "remaining_20261202_A0523_raw": "F1B26BD204D34090.dds",
+      "remaining_20261202_A0524_pot": "33E7F2C4FECDC3F4.dds",
+      "remaining_20261202_A0524_raw": "CB580419DDD88B4F.dds"
+    },
+    "4fc708a7bea1e432255a9981c37380c4615701c8e75c7d933796390c8531f940": {
+      "remaining_20261202_A1706_pot": "6E4C45343D20DAF7.dds",
+      "remaining_20261202_A1706_raw": "CB232B4EC8415BF5.dds"
+    },
+    "4fdecae4aac7c64d4b66ae0c3e074ca018ac2f84bb8259aefa1baa6e6782180a": {
+      "remaining_20261202_A1617_pot": "8BAB7B6AEE0146C4.dds",
+      "remaining_20261202_A1617_raw": "7D1DE9E341BD6D96.dds",
+      "remaining_20261202_A1618_pot": "EBD8A169ED1F5D0C.dds",
+      "remaining_20261202_A1618_raw": "A56107928D7ABD51.dds"
+    },
+    "4feac7ce4634b8189397a1d09849f42649d8304ddcc3ce73573a908b05ae3d51": {
+      "remaining_20261202_A0952_pot": "DE7912CEF600B514.dds",
+      "remaining_20261202_A0952_raw": "184EA642FF0072A8.dds",
+      "remaining_20261202_A0953_pot": "5F7B04723FF60438.dds",
+      "remaining_20261202_A0953_raw": "66A2A2F0222D41C6.dds"
+    },
+    "50a1ec4e3288369bc22eb34dcec05b75c6075e93dee5e8a4872eec81fc78d041": {
+      "remaining_20261202_A0496_pot": "604AA14EE0BE3E31.dds",
+      "remaining_20261202_A0496_raw": "B3BDE2438F892163.dds",
+      "remaining_20261202_A0497_pot": "A1B4E5F13718E3E8.dds",
+      "remaining_20261202_A0497_raw": "5002155604E3D67C.dds"
+    },
+    "50d316ee47b798831486df4e35adf3d398fbbbcb78c5984efccca16714aa11e1": {
+      "remaining_20261202_A1730_pot": "24022DA9E9761B87.dds",
+      "remaining_20261202_A1730_raw": "E67F60269F14F507.dds",
+      "remaining_20261202_A1731_pot": "CEC3BCA6D0A95A05.dds",
+      "remaining_20261202_A1731_raw": "79C21D3EB25097AD.dds"
+    },
+    "513f1cb710989e6738911b537e9fc05d462e4b5729bf68f925af22fa52a0e451": {
+      "remaining_20261202_A0124_pot": "CAD6564BBCD5975E.dds",
+      "remaining_20261202_A0124_raw": "C5A7B8ACDEF675EF.dds",
+      "remaining_20261202_A0125_pot": "3D07E91ECAD82A89.dds",
+      "remaining_20261202_A0125_raw": "18F0BB060BFBBC72.dds"
+    },
+    "5144fbbbce42751079962bd7a581a5246f5bd92b363663b1e83b3ef6fc0df699": {
+      "remaining_20261202_A0249_pot": "BF0D0830D652D72D.dds",
+      "remaining_20261202_A0249_raw": "C615C17C12EAF8D3.dds",
+      "remaining_20261202_A0250_pot": "0B9EE588A9CF7DA2.dds",
+      "remaining_20261202_A0250_raw": "A0018E1FC0B3692D.dds"
+    },
+    "51cd5cfff48ef89b42a23e14cf27bd83324c3b8e78d7fc03b21847ea7ad623fa": {
+      "EventHistoryBanner_y08__275a88ea3204": "F1CBFA43354CC621.dds",
+      "remaining_20261202_A0290_pot": "8DE6A72F3FB146B2.dds",
+      "remaining_20261202_A0290_raw": "2105C84A09A636BA.dds",
+      "remaining_20261202_A0291_pot": "270B6881C7286C0F.dds",
+      "remaining_20261202_A0291_raw": "A1F820B0E4328CAF.dds"
+    },
+    "538224583da29e42d5550b6c09819b7ed0cbaece49fdad3f41d88332d5f31d5b": {
+      "remaining_20261202_A0435_pot": "FA7044AC3E81DB74.dds",
+      "remaining_20261202_A0435_raw": "2F6E414C4AD908E6.dds",
+      "remaining_20261202_A0436_pot": "0AEEEB20832F2868.dds",
+      "remaining_20261202_A0436_raw": "2929B08A12A8339E.dds"
+    },
+    "53a3546a8b2b2aab475114b36146636534f741d8a6fbb105d2c4ac072bb93115": {
+      "remaining_20261202_A0121_pot": "DD03DFB21F359653.dds",
+      "remaining_20261202_A0121_raw": "E344686C0624AD83.dds"
+    },
+    "53ba66dae1f8947898b9058142b5715c2e4636a91bad08bb67d66af6d8dd39e7": {
+      "remaining_20261202_A0860_pot": "589C9EC9B312B257.dds",
+      "remaining_20261202_A0860_raw": "CB7B39E16937D578.dds"
+    },
+    "5450e840c74a08cadfd29c06c369b5b406e955193fb740e4e73ea1e708f7cc77": {
+      "remaining_20261202_A1800_pot": "320446C151A4EF36.dds",
+      "remaining_20261202_A1800_raw": "4992044A380B84CC.dds",
+      "remaining_20261202_A1801_pot": "EEF92334936DF55F.dds",
+      "remaining_20261202_A1801_raw": "4444CEAFA74CEC0E.dds"
+    },
+    "545a194e8cef8e6b5fd2a8ec90f535284a81c0ddf7750cac87b0db14b8330e1b": {
+      "MenuRecommendShop__6b1fbbc6b8e5": "BBC802CFF88C4E47.dds"
+    },
+    "548a96e755b2a53ca365ac54618e07ae7f7609835bbb6314ce3859424b9b21e5": {
+      "remaining_20261202_A1120_pot": "3E753CEC6C086B4D.dds",
+      "remaining_20261202_A1120_raw": "A41547C112E4CBFF.dds",
+      "remaining_20261202_A1121_pot": "85318689DDD532ED.dds",
+      "remaining_20261202_A1121_raw": "F764F848FBB19034.dds"
+    },
+    "555e54a97064be0a327f1475d661c27b5d915dead6c38175a57e442369b86df5": {
+      "remaining_20261202_A1837_pot": "57B306008B8F397D.dds",
+      "remaining_20261202_A1837_raw": "32EEC2440A754FB7.dds"
+    },
+    "5595bda7d2114e7005c35b6e97a9f35943aa9c62a369ddb4595269a31e0144b5": {
+      "remaining_20261202_A0009_pot": "712659EC0FDCCB90.dds",
+      "remaining_20261202_A0009_raw": "961C73C2F47D901E.dds"
+    },
+    "55d0f603c7e4ae2705ab39b2db5564765ed06d4baeca698829b59657bad13bb9": {
+      "remaining_20261202_A1533_pot": "E5A4855031B66F04.dds",
+      "remaining_20261202_A1533_raw": "2DB947A0C5F6CBB2.dds",
+      "remaining_20261202_A1534_pot": "5BAF349D061E5F67.dds",
+      "remaining_20261202_A1534_raw": "028507647B89D4CA.dds"
+    },
+    "56874eea085722ab8c84ca9cfda95a2447636d3637cbe31fed83dd51175adb0e": {
+      "remaining_20261202_A0659_pot": "CEEED96823035B06.dds",
+      "remaining_20261202_A0659_raw": "4E3F3EA05C609113.dds"
+    },
+    "57e866707a4da492f24797ca2d1838c580b12f3f9cca0cc59cd4cad631ee1135": {
+      "remaining_20261202_A0417_pot": "D7FC2066073788AB.dds",
+      "remaining_20261202_A0417_raw": "BDD0C61B05CF48A3.dds",
+      "remaining_20261202_A0418_pot": "8444D13CA5DA2CC9.dds",
+      "remaining_20261202_A0418_raw": "917023B128AF07C0.dds"
+    },
+    "58bfbfeca9a0ef48d2e5849fd29bbcb40aaa1a0e7009f171c05dfe6445a93383": {
+      "remaining_20261202_A0363_pot": "6FD1965DF851BD05.dds",
+      "remaining_20261202_A0363_raw": "1DF22D4433C18B08.dds",
+      "remaining_20261202_A0364_pot": "8A6CBD410A0122F5.dds",
+      "remaining_20261202_A0364_raw": "2CEAB75F90FE76AA.dds"
+    },
+    "58caba99bee102de73b52abe53d83a07b2b007450de92e5003142371f7149a9c": {
+      "remaining_20261202_A1565_pot": "9740695D52DEEF35.dds",
+      "remaining_20261202_A1565_raw": "212CBFE83CB1B92F.dds",
+      "remaining_20261202_A1566_pot": "6D97588CF4E4D27A.dds",
+      "remaining_20261202_A1566_raw": "C86CB57A0EE3D65A.dds"
+    },
+    "5950f3e1c975ddf60e86ec0eb904c27bea17416537f87e60de3042c5c83d42c6": {
+      "remaining_20261202_A0038_pot": "929C4E615457C237.dds",
+      "remaining_20261202_A0038_raw": "78F3754D15CEFC81.dds",
+      "remaining_20261202_A0039_pot": "287E8F1E90DEEB1F.dds",
+      "remaining_20261202_A0039_raw": "E6F1E66BCA0A7D96.dds"
+    },
+    "59642eac0badcc4bbd77646965177c8ff70192f73de243d0db1541ec451e65c3": {
+      "remaining_20261202_A0492_pot": "13130886C32F91F3.dds",
+      "remaining_20261202_A0492_raw": "F28C7796C5E9EAE1.dds",
+      "remaining_20261202_A0493_pot": "C151D0B3A39B7D5E.dds",
+      "remaining_20261202_A0493_raw": "1346A0D1BBE1E9C6.dds"
+    },
+    "596a2602ae0ef8ca56b4254711bd131411c8b7b5519f3c83a4e83bca9b903e19": {
+      "MenuStatusWindow__b4ccf8e8bcfa": "A33FC67FC003C370.dds"
+    },
+    "5b5166b716c8429e18c168ce2bbbe720c3dd9b81bbfdf634eebd92c7178640aa": {
+      "DataLink__099e7679950b": "7948B649B716B14E.dds"
+    },
+    "5be21742d003332c50b3742cfced624adfe7c5972129ce3dee4ed469ecec14f3": {
+      "remaining_20261202_A1739_pot": "E07F2DA1659CBF1E.dds",
+      "remaining_20261202_A1739_raw": "A25CFFEE722A5CFC.dds",
+      "remaining_20261202_A1740_pot": "6635166AAE9DDE78.dds",
+      "remaining_20261202_A1740_raw": "6AF7A076B8368CA6.dds"
+    },
+    "5c542c3fbcc42935593bb59d2819caf71fae28bd091356358f39dbdd55f0fd6f": {
+      "remaining_20261202_A1089_pot": "11FD5BFBF2FF6505.dds",
+      "remaining_20261202_A1089_raw": "894273EDCF524F87.dds",
+      "remaining_20261202_A1090_pot": "2C799A26B5A437DB.dds",
+      "remaining_20261202_A1090_raw": "A884826DE6BF019E.dds"
+    },
+    "5c67f2886049a3f5f154ea637a3491a182f92f01e6121ae8d22a30d759a79062": {
+      "remaining_20261202_A0465_pot": "8B758EF04A819F90.dds",
+      "remaining_20261202_A0465_raw": "D1D1BCEFBAC85EBC.dds",
+      "remaining_20261202_A0466_pot": "B144373966B2F53A.dds",
+      "remaining_20261202_A0466_raw": "86DDB8C78A7581A4.dds"
+    },
+    "5d56a43d734ec9b40e6d493668f3cf61cc49471fe2f22be5614f0d287c999ead": {
+      "remaining_20261202_A1697_pot": "C953E79818941960.dds",
+      "remaining_20261202_A1697_raw": "EF81ECDBE49099C4.dds",
+      "remaining_20261202_A1698_pot": "C26F4AC0BA8E65B4.dds",
+      "remaining_20261202_A1698_raw": "68181F01B076A2ED.dds"
+    },
+    "5e295668c0a3c3dd60f8458f1f870874a7f42904b385ceb01f914346d7d91fe3": {
+      "remaining_20261202_A1857_pot": "9F45FF6242762ED7.dds",
+      "remaining_20261202_A1857_raw": "E7BD3D2E94468BBE.dds"
+    },
+    "5f0fed7a1821aa49de7f67f12cc0af07dcf30b048375d8d5869d0c99c39d43c5": {
+      "PaymentBonusBanner000002__10a79a624e55": "809079C73D3FF07F.dds",
+      "PaymentBonusIcon000002__10a79a624e55": "8540DED3FE62CB3C.dds"
+    },
+    "5f295095cc536f09f8992ec9334bc594f0bea6e351dd6dda89832a87a0653eb9": {
+      "EventHistoryBanner_y12__52dd429c5f6c": "4CBEB6443FEDA4AB.dds",
+      "remaining_20261202_A0570_pot": "F6640B9685C1D7E7.dds",
+      "remaining_20261202_A0570_raw": "92222F0D0EE1C192.dds",
+      "remaining_20261202_A0571_pot": "0098A6048AB46F51.dds",
+      "remaining_20261202_A0571_raw": "D6DE0800192D3D54.dds"
+    },
+    "5f8a29c485b0c80e384e44b78913c0f5fd8382f9a13e04987082a8339c1a5dbf": {
+      "remaining_20261202_A0711_pot": "5B49D8959D34BFA4.dds",
+      "remaining_20261202_A0711_raw": "9F768C80293DAECF.dds",
+      "remaining_20261202_A0712_pot": "EA92AA27DDD468E6.dds",
+      "remaining_20261202_A0712_raw": "5A50A10C028407A2.dds"
+    },
+    "5fe858c88f3e2d4aac4a672f9d2052d493b9eb3e430a3cd770e2147b75074127": {
+      "remaining_20261202_A1599_pot": "7C019915FD738F85.dds",
+      "remaining_20261202_A1599_raw": "8A7129FF194032D6.dds"
+    },
+    "6083c808007930289f1621d6feb4bf15cb4aaea9d80332f7434fcbc950bf219a": {
+      "MenuShopSkin__bba692812ed3": "24EAB96F660BFE4D.dds"
+    },
+    "6148a7b92dbf7d1ec51217c39a24978ce5c347ae781a1767f0e04d810d7b0b14": {
+      "remaining_20261202_A0550_pot": "5220A41B8148825F.dds",
+      "remaining_20261202_A0550_raw": "29B9CC654ECB4FC9.dds"
+    },
+    "617a72ee1893d4cc13b5956efd4aef4813e2b40754ea0c2882a78f05ab130927": {
+      "EventHistoryBanner_y02_nobadge__bf77a213dc46": "4088275A390622D8.dds",
+      "remaining_20261202_A1449_pot": "E816D21287968256.dds",
+      "remaining_20261202_A1449_raw": "25B42DD89A359636.dds",
+      "remaining_20261202_A1450_pot": "97CC07F58522DC3D.dds",
+      "remaining_20261202_A1450_raw": "1DF84125573D427F.dds"
+    },
+    "6255db50be498642a8b87eab4f1e7234dc834f4480be76c64429e5591ecb7865": {
+      "remaining_20261202_A1491_pot": "E1D4B6C0E2CD817F.dds",
+      "remaining_20261202_A1491_raw": "092EBB866B534E25.dds",
+      "remaining_20261202_A1492_pot": "AAE14FABEF411CAC.dds",
+      "remaining_20261202_A1492_raw": "87E935295CE8E60C.dds"
+    },
+    "6341673bdaf581655d8a9c75996e7673b983a3e296686199d435407f4a67f8b0": {
+      "remaining_20261202_A0875_pot": "B7395A2FDF157ED2.dds",
+      "remaining_20261202_A0875_raw": "76BC01108EBAB0CE.dds"
+    },
+    "63cd786d9b064e56ca23326e23386c74cf9d8d93f6f57d12a7e905d009d8acbd": {
+      "remaining_20261202_A0239_pot": "3314A605882B1D70.dds",
+      "remaining_20261202_A0239_raw": "FB9F066F43CEDDC9.dds"
+    },
+    "672f80241e492230f20890cd5dfc8660871c351e2c00843f4004f67657847a8b": {
+      "remaining_20261202_A0527_pot": "6D1E319DDC78FE59.dds",
+      "remaining_20261202_A0527_raw": "B05607540A0AB8CD.dds",
+      "remaining_20261202_A0528_pot": "1120F03D052D05CC.dds",
+      "remaining_20261202_A0528_raw": "B71B2C338B6B5E61.dds"
+    },
+    "682c8ecc05ad77d351c3cb55b7064c836fd3d1d616a0019a24c6786289d38df7": {
+      "remaining_20261202_A0561_pot": "1B84303DE8BB1B29.dds",
+      "remaining_20261202_A0561_raw": "DAAA14694C700FA6.dds",
+      "remaining_20261202_A0562_pot": "9083330A546F5EA6.dds",
+      "remaining_20261202_A0562_raw": "6E9C708BDE481FC8.dds"
+    },
+    "68b5f1fe167a747d9dd06ef3a0c4179c02468fb17dfe5a34719c2056387383aa": {
+      "remaining_20261202_A1014_pot": "9905D1EF2DCBE3BD.dds",
+      "remaining_20261202_A1014_raw": "F2DCFDB42012BD8C.dds",
+      "remaining_20261202_A1015_pot": "56CC0B519EE06C87.dds",
+      "remaining_20261202_A1015_raw": "6C6FB07AAA2667E5.dds"
+    },
+    "69231fd0f882a1c1d774fefffc3371745fa77a1f5c27d71647ca2e9e6dde6e73": {
+      "remaining_20261202_A1610_pot": "CB3916122EFCC17D.dds",
+      "remaining_20261202_A1610_raw": "83500BECAD2CC5EB.dds",
+      "remaining_20261202_A1611_pot": "CB5775F721BBE754.dds",
+      "remaining_20261202_A1611_raw": "7E2E648BC58DD5FB.dds"
+    },
+    "6a4c8bb895bc164f7105b5c91f35bbde2ad8f1cfedc81d4f1147d3637b04e2ee": {
+      "remaining_20261202_A0270_pot": "6E5B5BCF00B40705.dds",
+      "remaining_20261202_A0270_raw": "4801A3A81A6FF5B4.dds",
+      "remaining_20261202_A0271_pot": "3F354C26D065C185.dds",
+      "remaining_20261202_A0271_raw": "800167DF09969B43.dds"
+    },
+    "6b185fad845b1de05ed87dc9869bf8e77623fe61f3603a8ea11cfb23ffad5729": {
+      "remaining_20261202_A1580_pot": "694B97E96329645B.dds",
+      "remaining_20261202_A1580_raw": "8553F9717029A5A9.dds",
+      "remaining_20261202_A1581_pot": "6C4DAB1EE522FB29.dds",
+      "remaining_20261202_A1581_raw": "81977BA0AE1BD07E.dds"
+    },
+    "6b6bb670926e42ef0182065b51b8d88fe3c13da2a52dababad688e07898eba8f": {
+      "remaining_20261202_A1637_pot": "78BFFA1B1255B9EA.dds",
+      "remaining_20261202_A1637_raw": "6C7E2859488CEB4E.dds",
+      "remaining_20261202_A1638_pot": "82E264C4D6D1F752.dds",
+      "remaining_20261202_A1638_raw": "2934D0840E7EBAAB.dds"
+    },
+    "6bd97b4a94ece39bd08824c36660d01f844b55137e7ada9f0c6a1be23dba888e": {
+      "MenuEvolution__688865a0a229": "D42DFD07DE6659F2.dds"
+    },
+    "6d241fa1b5e5dedab5b0a2ee492815ab73a882be3c705d52c36adb010c4ca222": {
+      "Login__87cd45a5398f": "BD0F03ADD2C3E38E.dds",
+      "remaining_20261202_A0900_pot": "42CCE3C667F40FA0.dds"
+    },
+    "6ea887db92465cacee406eaa7f137f84003ece667b54610d5a18e9503bb369be": {
+      "remaining_20261202_A0243_pot": "23B0CC71D45D7A2B.dds",
+      "remaining_20261202_A0243_raw": "B4852F56346FF66F.dds",
+      "remaining_20261202_A0244_pot": "564F054259980D25.dds",
+      "remaining_20261202_A0244_raw": "0C9FD2A945B8515F.dds"
+    },
+    "6f50f85db1bb92e54833ca0ee88550505328cbc02a03f3034375cdb502de38eb": {
+      "remaining_20261202_A0624_pot": "21A6A0E26D4FEDC7.dds",
+      "remaining_20261202_A0624_raw": "ABFABB8FB7A40799.dds",
+      "remaining_20261202_A0625_pot": "14DC07CDF19100BE.dds",
+      "remaining_20261202_A0625_raw": "F03DFE66B6C3F427.dds"
+    },
+    "700c878a3f369b0ad650350fc689a5ed3da17988fe2e615898779f954c3a94af": {
+      "remaining_20261202_A0716_pot": "09F0C796042B3879.dds",
+      "remaining_20261202_A0716_raw": "1ED297389BF5A4D0.dds",
+      "remaining_20261202_A0717_pot": "089E53F2A91725AA.dds",
+      "remaining_20261202_A0717_raw": "5D055975AD6C6038.dds"
+    },
+    "70803f62b00de3e6bbe5561c82bb44cd3ac712d6477d88c09bb1c5dd471e3c38": {
+      "remaining_20261202_A0725_pot": "0F565FEC3921576B.dds",
+      "remaining_20261202_A0725_raw": "5D5D35E32210E2E5.dds",
+      "remaining_20261202_A0726_pot": "5BE069281DDC3990.dds",
+      "remaining_20261202_A0726_raw": "DBC5E24C073E11C9.dds"
+    },
+    "709b69c137fdb0d5642b98d51cbfcc16e6cd63bb0c8f923c8365ced22ba71f44": {
+      "MenuBattleGodBlessList__907cc8a0fdb0": "CD6DB0F28C85934B.dds"
+    },
+    "718df67623258bb7cbd70b9134a5d3714ecdbdf708bb46e19b9d3e90d4866f67": {
+      "MenuTower__5a847be92814": "995F40E6C8BA57D4.dds"
+    },
+    "72dfed01981554b9ede124d50cc61f27662f355cf2930430b00a39d05805bd07": {
+      "remaining_20261202_A0077_pot": "740B7FD637AEE63C.dds",
+      "remaining_20261202_A0077_raw": "C2F74DBFA6C821CD.dds",
+      "remaining_20261202_A0078_pot": "A22C3A92F56EA820.dds",
+      "remaining_20261202_A0078_raw": "C7A4A6325A8DD0E7.dds"
+    },
+    "746ca7c047924fbbe7bc6d689b183edf6d6b0dcb33a6c69312d3fcede81300e3": {
+      "remaining_20261202_A0971_pot": "46ECB52EC81D1B50.dds",
+      "remaining_20261202_A0971_raw": "AF2EBC678216A5B7.dds",
+      "remaining_20261202_A0972_pot": "F91928625AB37BF2.dds",
+      "remaining_20261202_A0972_raw": "4E8144E27444C0A0.dds"
+    },
+    "7545404df53c7e129028ed15390cb579021ca4fbecaade95cc0581910d74e741": {
+      "remaining_20261202_A1823_pot": "7AEC8E30EE967B0F.dds",
+      "remaining_20261202_A1823_raw": "7ED0F08174840CBA.dds"
+    },
+    "7667478a6f85abf5530e8d025386378d92993fee66ea1b4f6b8eb798caf677bb": {
+      "remaining_20261202_A1379_pot": "4B8851D4B3DF467D.dds",
+      "remaining_20261202_A1379_raw": "C74B54BA2EC15260.dds",
+      "remaining_20261202_A1380_pot": "E099795B6FFA0E4C.dds",
+      "remaining_20261202_A1380_raw": "039E185DFD755C4A.dds"
+    },
+    "76a48c1b3274a8599aab878e7a4baa64027a405fb834d47053e4ee6747b04e10": {
+      "remaining_20261202_A1425_pot": "E15A0C9A3D3BCB3F.dds",
+      "remaining_20261202_A1425_raw": "13540B8575E2E481.dds",
+      "remaining_20261202_A1426_pot": "BDFA2DBF1324DC7C.dds",
+      "remaining_20261202_A1426_raw": "A08BDD995D6D612E.dds"
+    },
+    "7799fd4bbdbe5959b144a6e5735a238808c4c6249b2909ff453d22bf39b5ea4d": {
+      "remaining_20261202_A1040_pot": "3E636CC677E2A6B5.dds",
+      "remaining_20261202_A1040_raw": "A5EFB95FF9096A99.dds",
+      "remaining_20261202_A1041_pot": "67AE6DC3928C8B5E.dds",
+      "remaining_20261202_A1041_raw": "637932D3A2515BAB.dds"
+    },
+    "78cb37cfb9a6abd5b9e0b62285c2d25741bc0ce848576ecdc87dd2e9588f511a": {
+      "remaining_20261202_A1378_pot": "70B7C613875B1C89.dds",
+      "remaining_20261202_A1378_raw": "5EB606EDE1DF588A.dds"
+    },
+    "79170402d5ddcff5481095e543d093f1b690169f76894cd67eaef6576b8532c3": {
+      "remaining_20261202_A1061_pot": "0A69AF1291E4A8B5.dds",
+      "remaining_20261202_A1061_raw": "1D0519F1673B0E56.dds",
+      "remaining_20261202_A1062_pot": "AD527E2E548BD4DC.dds",
+      "remaining_20261202_A1062_raw": "5514DFF8FF8384C2.dds"
+    },
+    "792aa8e9dd3b8f4cbc581962eab2f338358820d1a5b8574842f361515d59ec0b": {
+      "remaining_20261202_A1438_pot": "E3980B3B6E8300D6.dds",
+      "remaining_20261202_A1438_raw": "2DE951622C4A03BC.dds",
+      "remaining_20261202_A1439_pot": "25049283CB17D8FD.dds",
+      "remaining_20261202_A1439_raw": "AF654E3A38CC18D6.dds"
+    },
+    "79426f8157b2d2c1d5188af65262ffba9caabee4fb424e3c293ee09e6c642f2e": {
+      "remaining_20261202_A0482_pot": "4B14F72CCE5CDD15.dds",
+      "remaining_20261202_A0482_raw": "688C573FC469EF15.dds"
+    },
+    "7944ca0e6561b5e4872e5c7df114efdf1b5fa72a66bdff49be6dee443ccc280f": {
+      "remaining_20261202_A1002_pot": "82B2D0F14738567D.dds",
+      "remaining_20261202_A1002_raw": "1B5D178904706679.dds",
+      "remaining_20261202_A1003_pot": "3C55228593EE316A.dds",
+      "remaining_20261202_A1003_raw": "9236AE162659F15E.dds"
+    },
+    "796fb2bf92fdfbd74108f99760c5d8489d0031c5cfcd9971f8bfa717ae15053c": {
+      "remaining_20261202_A0105_pot": "4C033CF7F2666AF3.dds",
+      "remaining_20261202_A0105_raw": "7740837B4D4D440B.dds",
+      "remaining_20261202_A0106_pot": "39ACBC72D83D4E5E.dds",
+      "remaining_20261202_A0106_raw": "37991E91FE2DD013.dds"
+    },
+    "7a072612256f5b59147b1aa0e2edd40b4ab1705cc15906949d12643deedba36b": {
+      "remaining_20261202_A1681_pot": "BC5269193643806E.dds",
+      "remaining_20261202_A1681_raw": "6FAA4E3A89CDE723.dds",
+      "remaining_20261202_A1682_pot": "D6CE32541E5D38BA.dds",
+      "remaining_20261202_A1682_raw": "C24E21F50C5310C5.dds"
+    },
+    "7a57eab528d25289d8dc326475ca4df3df52de5a8548f0e32a0ffbcd65660610": {
+      "remaining_20261202_A0636_pot": "49D5910DC61CBEA5.dds",
+      "remaining_20261202_A0636_raw": "624C7BDE2615170C.dds",
+      "remaining_20261202_A0637_pot": "9257ACAC35BF1FA8.dds",
+      "remaining_20261202_A0637_raw": "883C78583B7AE9BF.dds"
+    },
+    "7ac5b0b45739d631e15939eb733334ee6c90ae9e904062e44f28160917efcdf2": {
+      "MenuMissionPortal__424b507f4422": "C919C584EC13D7AF.dds",
+      "remaining_20261202_A0469_pot": "3A752682EF04A6E1.dds"
+    },
+    "7af7e2dedcddd1d9494af565a8a789eda31a5a9132bc41143d1e9bb38b7506b6": {
+      "remaining_20261202_A0996_pot": "E9853B1E16810B1A.dds",
+      "remaining_20261202_A0996_raw": "5FF089BEAC5A034E.dds"
+    },
+    "7b8619e045308df0710d34b608096afaa30917ccbab87eac39df77c285867078": {
+      "remaining_20261202_A1810_pot": "BD7680778045BF31.dds",
+      "remaining_20261202_A1810_raw": "F2323367B85FD937.dds",
+      "remaining_20261202_A1811_pot": "E7C6E7C5D109352F.dds",
+      "remaining_20261202_A1811_raw": "C4A298B8DDC04930.dds"
+    },
+    "7c38df86f19ecd3b9889a6151239bbf46e5f9f21ec5ba385c3382f17ce3c15f0": {
+      "remaining_20261202_A0660_pot": "4E40FA554AA358B9.dds",
+      "remaining_20261202_A0660_raw": "83D2D22A95036FAE.dds",
+      "remaining_20261202_A0661_pot": "6FF9F7EBB597A08B.dds",
+      "remaining_20261202_A0661_raw": "7D3D68CD3D49E296.dds"
+    },
+    "7dc157963990fee7fdb0f7afcbc06070e967980b169ae7c0ac27eba3dd23137b": {
+      "remaining_20261202_A1786_pot": "4E260723F8382DDF.dds",
+      "remaining_20261202_A1786_raw": "8F89892F93A26190.dds",
+      "remaining_20261202_A1787_pot": "305C727D2672FF2F.dds",
+      "remaining_20261202_A1787_raw": "06A0959265DDB235.dds"
+    },
+    "7de3c61538600dda4315981d2c7b61a579939befc65c0119db7e9882dcc4aa70": {
+      "remaining_20261202_A0577_pot": "8499B11DF47F209F.dds",
+      "remaining_20261202_A0577_raw": "FEE9D6184610649A.dds",
+      "remaining_20261202_A0578_pot": "59DB533999DBD88E.dds",
+      "remaining_20261202_A0578_raw": "960013F50340394E.dds"
+    },
+    "7e9e9926fa2ef57ac4b365ba72cfd23dff1464b59cf2c6c0d5bd023bf7539252": {
+      "remaining_20261202_A1783_pot": "0691D2BF178C2C65.dds",
+      "remaining_20261202_A1783_raw": "B068A44207960330.dds",
+      "remaining_20261202_A1784_pot": "7E84B3B299E27C0A.dds",
+      "remaining_20261202_A1784_raw": "ED2298B44426A3AB.dds"
+    },
+    "7ebf808ae333454d232451777608c7e3ea07823fd1d0362b2e8917ff6e5a2674": {
+      "remaining_20261202_A1572_pot": "B0371EB478D54465.dds",
+      "remaining_20261202_A1572_raw": "E0DA57C7616C69E9.dds",
+      "remaining_20261202_A1573_pot": "A1B155D9C7F54221.dds",
+      "remaining_20261202_A1573_raw": "8A7192CB0A874C47.dds"
+    },
+    "7f59da2bf4db27b43a411ba8a976f1e2bac4924c0a044d0cc3a19544c7fe049e": {
+      "remaining_20261202_A1405_pot": "FEBFB975FF2C1179.dds",
+      "remaining_20261202_A1405_raw": "81C986ED62F839BC.dds"
+    },
+    "7fae2515174ac92de936b07ec8b12e924e6a728b5006f284dc83dad9cd447de2": {
+      "EventHistoryBanner_y06__81cb8ec92f3f": "7399840F61A7593D.dds",
+      "remaining_20261202_A0857_pot": "F52E859780435EDE.dds",
+      "remaining_20261202_A0857_raw": "3E57A8EFDF150A72.dds",
+      "remaining_20261202_A0858_pot": "6E48898AC63ACDD9.dds",
+      "remaining_20261202_A0858_raw": "2CA5340AA65C1855.dds"
+    },
+    "7fe5c00321af7fb25f11e9649f19759e647eaf090669bcaed96080aa038e223d": {
+      "remaining_20261202_A0846_pot": "080A25317FEDBC17.dds",
+      "remaining_20261202_A0846_raw": "AEF4E99609FFEC55.dds",
+      "remaining_20261202_A0847_pot": "7EFE4B9691F3A073.dds",
+      "remaining_20261202_A0847_raw": "A1C3BCDC7606956F.dds"
+    },
+    "80f0eeb1aa9182b2370c2543be2f1a97b5d3cefdbfea90f5ff76030ee18e7380": {
+      "remaining_20261202_A1409_pot": "5B89A403C90EB1A3.dds",
+      "remaining_20261202_A1409_raw": "BC96A438C8CB3354.dds",
+      "remaining_20261202_A1410_pot": "0EDCF0F6FCB7E0C2.dds",
+      "remaining_20261202_A1410_raw": "454A87DEAD01AD27.dds"
+    },
+    "811f99868d7f462e55b591602bc9a257b9b76827fbdb1ba06dfa94287c3d912e": {
+      "remaining_20261202_A1833_pot": "95C25931E552E620.dds",
+      "remaining_20261202_A1833_raw": "469F48DBCAFA625C.dds",
+      "remaining_20261202_A1834_pot": "D6FD8EE1AFC29FA9.dds",
+      "remaining_20261202_A1834_raw": "70F79A5BF385F079.dds"
+    },
+    "819528855684dea2ae7ab533105ae44c4b99fd447d98419cba5cde41ffe0eb2b": {
+      "remaining_20261202_A1665_pot": "5894679A6FB2841F.dds",
+      "remaining_20261202_A1665_raw": "8E76C71CC1847AE6.dds",
+      "remaining_20261202_A1666_pot": "9807110B1DA8B9A7.dds",
+      "remaining_20261202_A1666_raw": "C00DAD9570F8F7A6.dds"
+    },
+    "82b099a88de6e6ca1be588e6b30703ec63a67c8e084f356b07b701edfe0d41e4": {
+      "remaining_20261202_A0979_pot": "067DF78B2D05CADF.dds",
+      "remaining_20261202_A0979_raw": "82A87720C2B684EF.dds",
+      "remaining_20261202_A0980_pot": "6E030DE7D77D7E70.dds",
+      "remaining_20261202_A0980_raw": "63E30F524AA01ED1.dds"
+    },
+    "82e1995083a96b7085c5d36d46fe6cf24b10e51a56ce10a3a927fe4461a4bc46": {
+      "remaining_20261202_A1606_pot": "C2FB2CB63FA0342B.dds",
+      "remaining_20261202_A1606_raw": "0FCBD31B4ED012DD.dds",
+      "remaining_20261202_A1607_pot": "B467B3237B1EAC11.dds",
+      "remaining_20261202_A1607_raw": "E3F80A6A592E84AA.dds"
+    },
+    "8323bc255abe06d2d89f091b9c6ff660538fede4c9d2cef18ac584a5ab8ad53f": {
+      "remaining_20261202_A0662_pot": "828BC7744E206B84.dds",
+      "remaining_20261202_A0662_raw": "6EE7A55F527EAB06.dds",
+      "remaining_20261202_A0663_pot": "459B80AC19073AC8.dds",
+      "remaining_20261202_A0663_raw": "9EFDBB6E12058A84.dds"
+    },
+    "8485d8e760ec49e068e12cab7031cc06883fbe7560db68756563562042ed1ee2": {
+      "remaining_20261202_A0447_pot": "26B38AAACB47A3A4.dds",
+      "remaining_20261202_A0447_raw": "D6F65E2AA9C62329.dds",
+      "remaining_20261202_A0448_pot": "752BE714C268ED19.dds",
+      "remaining_20261202_A0448_raw": "AC5A0847E9DE40A7.dds"
+    },
+    "84c542488eb6ca1a604777b8100da123b86f3a8f54a96cd1f14c448e2e8840ff": {
+      "remaining_20261202_A1658_pot": "AA589303682FFE8B.dds",
+      "remaining_20261202_A1658_raw": "D2469094C9C5345C.dds",
+      "remaining_20261202_A1659_pot": "9190014BC1D80E4B.dds",
+      "remaining_20261202_A1659_raw": "09F895582CDFB5D9.dds"
+    },
+    "8546f5623a9ff962e27f2d735074b811a2d1b5ce0fc8e8e213f3828d2aaaac2e": {
+      "remaining_20261202_A0053_pot": "730EDA7D1EC0CC81.dds",
+      "remaining_20261202_A0053_raw": "598A26E5D8BF2E7F.dds",
+      "remaining_20261202_A0054_pot": "962BE3C6C7370B87.dds",
+      "remaining_20261202_A0054_raw": "5B0633A385C56241.dds"
+    },
+    "859f57bbe11dbde3a7ed258ba523335550f7e12250a86ac950792041130ec1f8": {
+      "remaining_20261202_A0943_pot": "79014AE515293658.dds",
+      "remaining_20261202_A0943_raw": "86BA5B7BEBBA6BCB.dds",
+      "remaining_20261202_A0944_pot": "972D2481B90F6C8C.dds",
+      "remaining_20261202_A0944_raw": "05DB0F110957AFB9.dds"
+    },
+    "85a02aac52872be01e21cded43162260c36f31839a94234b5a74967822cc85a5": {
+      "remaining_20261202_A0413_pot": "857AA61836293630.dds",
+      "remaining_20261202_A0413_raw": "034CB1141100F827.dds",
+      "remaining_20261202_A0414_pot": "A3E0F218238D02F2.dds",
+      "remaining_20261202_A0414_raw": "A54086586B2BABFE.dds"
+    },
+    "86947f6eea7b4fa83f1e9f4f3dfebbd764fac1326467b2c16a0c974ce97ce377": {
+      "remaining_20261202_A0343_pot": "7FAD58C2DDC45402.dds",
+      "remaining_20261202_A0343_raw": "3CA83F10D9378796.dds",
+      "remaining_20261202_A0344_pot": "68429CBC0BA05929.dds",
+      "remaining_20261202_A0344_raw": "C41043CE1E7AA0EE.dds"
+    },
+    "86dc06ea13b50cb3d875f633bb7b38c371cae4615c490ff6b86737be5c61f03c": {
+      "remaining_20261202_A0535_pot": "FC0470BFD056B1F2.dds",
+      "remaining_20261202_A0535_raw": "A32F50ACFEC28F63.dds",
+      "remaining_20261202_A0536_pot": "49AD52EA57DBB8BC.dds",
+      "remaining_20261202_A0536_raw": "7E487C811E3B12D9.dds"
+    },
+    "87be3c213a9ab18347b715844e5761e981197808f0de5e2957336718fac839db": {
+      "EventHistoryBanner_y01__d6c9de18b29f": "3625BE96E9F7294A.dds",
+      "remaining_20261202_A1629_pot": "3E636CC677E2A6B5.dds",
+      "remaining_20261202_A1629_raw": "A5EFB95FF9096A99.dds",
+      "remaining_20261202_A1630_pot": "67AE6DC3928C8B5E.dds",
+      "remaining_20261202_A1630_raw": "637932D3A2515BAB.dds"
+    },
+    "87c88295b9468a918abe67504670a87a8bb2fdaa262573fd5b5dde4391ea2a67": {
+      "remaining_20261202_A0680_pot": "C6133FF40A1312E9.dds",
+      "remaining_20261202_A0680_raw": "1917C6893C704951.dds",
+      "remaining_20261202_A0681_pot": "825C829E43E584C3.dds",
+      "remaining_20261202_A0681_raw": "DCB7D83EF2EE6519.dds"
+    },
+    "883bc3b715be547827cb8dd15cb3a0a67ed2ac6c9516a02e45cf78e6346435ef": {
+      "MenuSubjugation__af5fef5174c2": "8437A9FD8241C55F.dds"
+    },
+    "898442e788c71d1fe0f11262e2b1bb6cf193c3950474c299a2bb4a968e80e159": {
+      "EventHistoryBanner_y11__174a48c4f6d7": "5E622DF1CEBEFC81.dds",
+      "remaining_20261202_A0165_pot": "DC23B77F80137CB9.dds",
+      "remaining_20261202_A0165_raw": "60C71F3A4DBF7F9C.dds",
+      "remaining_20261202_A0166_pot": "A6FD65292EA34EC8.dds",
+      "remaining_20261202_A0166_raw": "AC5D000DBFA5F7C4.dds"
+    },
+    "8ac06471b736a7d2953d2099b0824a14a2bd22ad89230729bbcbe64c887bc23c": {
+      "remaining_20261202_A1400_pot": "D271C2FD94F2B403.dds",
+      "remaining_20261202_A1400_raw": "DC70A316CC00E710.dds",
+      "remaining_20261202_A1401_pot": "A81022F49C6535FF.dds",
+      "remaining_20261202_A1401_raw": "FA2107AF7663D7AA.dds"
+    },
+    "8d676eebc4b7f7c89cbff04a9b148ff235f6422ee29a5b7e11bd1140df95fa13": {
+      "EventHistoryBanner_y05__068a1a8531e1": "D1665C5AC0992E9B.dds",
+      "remaining_20261202_A0048_pot": "5B19E07DC0B049C5.dds",
+      "remaining_20261202_A0048_raw": "8F3EA5F48AEA7D7F.dds",
+      "remaining_20261202_A0049_pot": "0399177B102C364E.dds",
+      "remaining_20261202_A0049_raw": "6643FD97AC4BA863.dds"
+    },
+    "8dbfe2fa8df793e990b52f7af69f12d648d95756551edab129efdd3647016389": {
+      "DataRemove__cd6846b812db": "FA84205C86F6953F.dds"
+    },
+    "8e59d5a30fd17f1787b498a9426c0612f09701188b300d094445a61cfe48bdf4": {
+      "EventHistoryBanner_y02__86cf4b4e753b": "1A2F756C3DF03AC5.dds",
+      "remaining_20261202_A0889_pot": "0293BFA170A62B6E.dds",
+      "remaining_20261202_A0889_raw": "FC5557E13BF5AAED.dds",
+      "remaining_20261202_A0890_pot": "492EA66544247023.dds",
+      "remaining_20261202_A0890_raw": "C59025893784FF9E.dds"
+    },
+    "8f1ab64fde9fcd3c4662f2707ec32c81bdd75f087f914afe2e8249a070234522": {
+      "remaining_20261202_A1674_pot": "EA7B30B4A02C42E1.dds",
+      "remaining_20261202_A1674_raw": "70FC029075637ADC.dds",
+      "remaining_20261202_A1675_pot": "E9F4460198CB9BDE.dds",
+      "remaining_20261202_A1675_raw": "B9ACCFDDC073523F.dds"
+    },
+    "8fc70854fc1c143f555b226c7602e5752d2eab3f581d7ab3376b7decafd9e185": {
+      "remaining_20261202_A0127_pot": "4CFEED40CF3ABA71.dds",
+      "remaining_20261202_A0127_raw": "AB1B74B88A5850E7.dds",
+      "remaining_20261202_A0128_pot": "EB8513C63E27B365.dds",
+      "remaining_20261202_A0128_raw": "BF457C5061FED8D3.dds"
+    },
+    "8fdb627f3c384ff605956a886b781e740dbaf5f9ee1bc66ee775473d31d2feaa": {
+      "remaining_20261202_A1368_pot": "A2A53D2EBC938D91.dds",
+      "remaining_20261202_A1368_raw": "D6A07831D0F1BADE.dds",
+      "remaining_20261202_A1369_pot": "93B7D8525AC11A0B.dds",
+      "remaining_20261202_A1369_raw": "F4C3925C9E26FBDA.dds"
+    },
+    "91dc84225fb12a87395ba9630756beb8d4361065f3e214d0c22d9e6c26273d8c": {
+      "MenuMissionEmpire__8d8d20f00c62": "938A5FB82864DAD5.dds",
+      "remaining_20261202_A0936_pot": "D6B0368E58198E9C.dds"
+    },
+    "92611bb90629204b6f09f4eff9ea223c5e2d40f6989bc1069eef025c3016601b": {
+      "remaining_20261202_A0656_pot": "58595FCEE29227CC.dds",
+      "remaining_20261202_A0656_raw": "82669621D2521CB5.dds",
+      "remaining_20261202_A0657_pot": "49FA48A62A487C74.dds",
+      "remaining_20261202_A0657_raw": "0371ADEF3A662CB0.dds"
+    },
+    "92cb733f02fb1de7f10e5e0dc692a94ae5e9a867c55f0d5be73177d309508f1f": {
+      "remaining_20261202_A0118_pot": "C37921720033E7D2.dds",
+      "remaining_20261202_A0118_raw": "29C21EA7AE8441EB.dds"
+    },
+    "95ada578c9c7d43b329d89ffc61dc63eedb4bcf707730d9abe8f11a2e77475c1": {
+      "remaining_20261202_A0747_pot": "A2DDABD528A6F85D.dds",
+      "remaining_20261202_A0747_raw": "14732528681A2CB6.dds",
+      "remaining_20261202_A0748_pot": "758631B2BFF3BE38.dds",
+      "remaining_20261202_A0748_raw": "0B1F5D314ED115E3.dds"
+    },
+    "95fbfcb609704d3e7a3e8a440d239076d43141bc0ef3a7f3dbea70d634903943": {
+      "remaining_20261202_A1487_pot": "4859DD68AF7CCC16.dds",
+      "remaining_20261202_A1487_raw": "F7BC4E38964D2E49.dds",
+      "remaining_20261202_A1488_pot": "7EF88C520FCBACDC.dds",
+      "remaining_20261202_A1488_raw": "0ADB8F10A3F29574.dds"
+    },
+    "96886c386ae9521c057b214688306ae295b26e1dc91d84df583c78300e2cfde1": {
+      "remaining_20261202_A1068_pot": "DD685DD17F6554B4.dds",
+      "remaining_20261202_A1068_raw": "A2D3CF2FB2905FEC.dds",
+      "remaining_20261202_A1069_pot": "6F957F6DDAB6DF13.dds",
+      "remaining_20261202_A1069_raw": "D7C6D4413BE600B0.dds"
+    },
+    "9784e229d39893168dd2c4b405182f2a90f5a865320a6ce4ba1980647a746ade": {
+      "remaining_20261202_A0853_pot": "CC4FCEAD92260E21.dds",
+      "remaining_20261202_A0853_raw": "CAFA208580BCF346.dds",
+      "remaining_20261202_A0854_pot": "A598614D96CF6E05.dds",
+      "remaining_20261202_A0854_raw": "CADDDE1392D7E773.dds"
+    },
+    "9785c98e1edc7b999ddc692b216973ccac8522c51ef33ddbe54e3cc4e6e6ed8c": {
+      "remaining_20261202_A0588_pot": "B12D472E2B3C81E5.dds",
+      "remaining_20261202_A0588_raw": "D92AEAF3C5B4ACAF.dds",
+      "remaining_20261202_A0589_pot": "67437A0EB8FCE1FA.dds",
+      "remaining_20261202_A0589_raw": "0C0BCEEE6D08ACAD.dds"
+    },
+    "978608edb881b92a57dd1f60eaf0327d189c26f14470b82d244297fe159830c3": {
+      "remaining_20261202_A0838_pot": "57A4F53A92CEB0E3.dds",
+      "remaining_20261202_A0838_raw": "90C870CBD9119153.dds",
+      "remaining_20261202_A0839_pot": "A55591DA99B9D8C9.dds",
+      "remaining_20261202_A0839_raw": "980A2EFEC3A23FBD.dds"
+    },
+    "97d0b12e3fc70e95b0c7d2f9ebc35d8c295dd4af5d61bd3584b40d72c0d4facf": {
+      "remaining_20261202_A0220_pot": "82A95355E53030EF.dds",
+      "remaining_20261202_A0220_raw": "7E90E03AF39E413A.dds",
+      "remaining_20261202_A0221_pot": "D3F1EDFA70878D10.dds",
+      "remaining_20261202_A0221_raw": "CB904CA9BEEF7782.dds"
+    },
+    "9805a3e9227e0f7ae44e235565a138d41fe69f977cd5c01adf8ccee4d27a2cf0": {
+      "remaining_20261202_A1844_pot": "EBA3C0CBC680C421.dds",
+      "remaining_20261202_A1844_raw": "F249F7D1FF0C88C1.dds",
+      "remaining_20261202_A1845_pot": "73CCB51CECB9C1FF.dds",
+      "remaining_20261202_A1845_raw": "F2CF437FF9BDF2EB.dds"
+    },
+    "98c5a59eb1439674a80f905196ed0ed8a133cbecd26d5359c725e80751963368": {
+      "remaining_20261202_A0966_pot": "FF09D2ECA211889B.dds",
+      "remaining_20261202_A0966_raw": "9607FC0D9910ECD5.dds"
+    },
+    "99fa67413dcb44a63858f2acc4846b0074d8b37459f36103825f8ef98c99a98d": {
+      "remaining_20261202_A0153_pot": "DB42E7ED26A4E72A.dds",
+      "remaining_20261202_A0153_raw": "0B7F7CBD072FB61A.dds"
+    },
+    "9a2c675f577ada4d662be5881e6f92102b74be057c21888b4732f49d264a8744": {
+      "MenuProgressiveBeginnerMission__af4d8e547bac": "C036353BA7A5375E.dds"
+    },
+    "9aac7cd7fea66b558364230878a26afb6513aad1786a2e52750f976a6e1e1338": {
+      "remaining_20261202_A0349_pot": "4C084025E386473D.dds",
+      "remaining_20261202_A0349_raw": "2452EB934B0D173D.dds"
+    },
+    "9bc3155d62a2e431791ecbbcafb9122acbc279386de017bd03431d2d9c614e14": {
+      "remaining_20261202_A0648_pot": "7859932F12045213.dds",
+      "remaining_20261202_A0648_raw": "214B791A927EBF73.dds",
+      "remaining_20261202_A0649_pot": "5A967528297BB47B.dds",
+      "remaining_20261202_A0649_raw": "D4ECC3DBEB02EBB0.dds"
+    },
+    "9bde4d20f7dbd2ab4783bcde6942ec5e46b7d571e15348d1d7a8a72501404de8": {
+      "remaining_20261202_A1432_pot": "F04E4E0F35357823.dds",
+      "remaining_20261202_A1432_raw": "F9CB6CA6EFDF4418.dds",
+      "remaining_20261202_A1433_pot": "C7ED2B944FDEC47A.dds",
+      "remaining_20261202_A1433_raw": "F530DAFBD360306F.dds"
+    },
+    "9c8ad571402806302e8edd07e6ba59467ac8695654d759372dc238e666fb683c": {
+      "remaining_20261202_A0615_pot": "E0EA56908E4507A5.dds",
+      "remaining_20261202_A0615_raw": "9EED5D97F91C59A8.dds",
+      "remaining_20261202_A0616_pot": "F354F6080B6F850C.dds",
+      "remaining_20261202_A0616_raw": "085DE0667E70EB87.dds"
+    },
+    "9dfacf7ebc67fd0984e4e4b52aae511231fdeccb7b10f55ccdd46142b6b1ad8c": {
+      "remaining_20261202_A1847_pot": "54EB0A751DAEA189.dds",
+      "remaining_20261202_A1847_raw": "E97DF8BA92B62E5C.dds",
+      "remaining_20261202_A1848_pot": "7662054382B115A5.dds",
+      "remaining_20261202_A1848_raw": "0AA9F5A5C24DE821.dds"
+    },
+    "9e6c084f94d003b19b1508824fd6204bfdae53b0abbd593164a67c8e5f2133a0": {
+      "remaining_20261202_A1767_pot": "915AE133DA454818.dds",
+      "remaining_20261202_A1767_raw": "C9D4D22CE15CC433.dds",
+      "remaining_20261202_A1768_pot": "7254E2B677D03572.dds",
+      "remaining_20261202_A1768_raw": "2A0CD878EEBCDAFA.dds"
+    },
+    "9eb953b736c8bb055231158428f8467a13124c094d128719ba902eea05d7c11b": {
+      "remaining_20261202_A1603_pot": "FDC48BB2F6F64B29.dds",
+      "remaining_20261202_A1603_raw": "8720A03EA465637B.dds",
+      "remaining_20261202_A1604_pot": "31285C6D632BF3A9.dds",
+      "remaining_20261202_A1604_raw": "FEB666278283BA62.dds"
+    },
+    "9f4ab3eab43d395c480255b58ef1b77a63a88818f41f12d43331f4dcbe8f7da2": {
+      "standalone__6beb0f7e796d": "95B742FD1C9CB2FD.dds"
+    },
+    "a0e50e070234392d79dda3c0c1c6df07b7cde65a63b82556f3e35aca7b55f42d": {
+      "remaining_20261202_A1661_pot": "3289A7E1BE973586.dds",
+      "remaining_20261202_A1661_raw": "15319EF54F5474CB.dds"
+    },
+    "a25c6b9f32b1204c55381250b54f882ea41b6910bca0f306d0ca8e6a623f8dc7": {
+      "remaining_20261202_A0910_pot": "94034F6203370DB5.dds",
+      "remaining_20261202_A0910_raw": "88460EB64536B8F5.dds",
+      "remaining_20261202_A0911_pot": "C36BA51F07FE7F93.dds",
+      "remaining_20261202_A0911_raw": "44D095D02960B4D6.dds"
+    },
+    "a32bf3bfabe03b422c472e7b405ff96528a1d7e0b72cdd30703e580c09d0e468": {
+      "remaining_20261202_A0392_pot": "AFBF9B110F88EC8F.dds",
+      "remaining_20261202_A0392_raw": "6C3766DDFD134156.dds",
+      "remaining_20261202_A0393_pot": "59337A364CE31D2B.dds",
+      "remaining_20261202_A0393_raw": "4D7C21D2BFB69183.dds"
+    },
+    "a38d053a2da62b6e7b44587ce372d6289216b4327baeb21725ab87921f7aa77c": {
+      "remaining_20261202_A1284_pot": "E3D607CFF0A713F4.dds",
+      "remaining_20261202_A1284_raw": "DE5997E04B8D6719.dds",
+      "remaining_20261202_A1285_pot": "7844CCBB643B8EA7.dds",
+      "remaining_20261202_A1285_raw": "02B1ADFA5579A065.dds"
+    },
+    "a397fca21d68bdc48ffaedc43e5fb22861562cd4742a2c99701a5b4b03dcfbdd": {
+      "remaining_20261202_A1054_pot": "3121BA3EFEC133BE.dds",
+      "remaining_20261202_A1054_raw": "EE051FC81B6A00E7.dds"
+    },
+    "a3a861e3d797381ad642ed81e042c16ba995a4befeb7b7a015175d40a80249ad": {
+      "remaining_20261202_A0948_pot": "59779C02D1C1AE16.dds",
+      "remaining_20261202_A0948_raw": "2ADCC32700B32B2E.dds",
+      "remaining_20261202_A0949_pot": "EC6F24C70ACFC42E.dds",
+      "remaining_20261202_A0949_raw": "0EA8BC29837F3A40.dds"
+    },
+    "a3bc057f3566cecfa3cb2d4429683e35f62bef270a9107e18c4ecedfdd6a0dd5": {
+      "remaining_20261202_A1359_pot": "1A1C0AFE8FB9FD43.dds",
+      "remaining_20261202_A1359_raw": "BB895FC79BA038BF.dds"
+    },
+    "a424706e2a6f4a52b094d99cc94ee0c092437854e3210a28e19ec1adb3a9db92": {
+      "remaining_20261202_A1713_pot": "A30FC24BBBC246B6.dds",
+      "remaining_20261202_A1713_raw": "55B7FDDED88DF22D.dds",
+      "remaining_20261202_A1714_pot": "3E9FCC7474049E71.dds",
+      "remaining_20261202_A1714_raw": "E97C623FF2351466.dds"
+    },
+    "a428e9a24a9145d4520976503a1a785e17d14fa2e09aa4c4f2370a5a5f15a87c": {
+      "remaining_20261202_A0696_pot": "966D65A31B44E139.dds",
+      "remaining_20261202_A0696_raw": "7C778AB053388545.dds"
+    },
+    "a4e36fff3328c52530b0382ece876346705128a7bdb134f7211681ded7b1b94c": {
+      "00_Common__8fa80eac187e": "DA0CF7DC422C1C6F.dds"
+    },
+    "a5a5e8f80fdd90f32dfa8a66bb584c8c5661cb77d246d1a1f6b97ce1514b5a19": {
+      "remaining_20261202_A1147_pot": "DF9F675730422A42.dds",
+      "remaining_20261202_A1147_raw": "CB4DF6D6E53A2B05.dds",
+      "remaining_20261202_A1150_pot": "BB06BB6ACFE569D7.dds",
+      "remaining_20261202_A1150_raw": "6F1DEE5C34B9AE1B.dds"
+    },
+    "a647238c6a4405e0841dcce3d7b98678294b056672cbe03381ed632d9bf94866": {
+      "remaining_20261202_A0192_pot": "8C6049F682F8C3D5.dds",
+      "remaining_20261202_A0192_raw": "1CA88015126FB692.dds",
+      "remaining_20261202_A0193_pot": "F2859C3ACA5F81CD.dds",
+      "remaining_20261202_A0193_raw": "FDB6ED77AAD69332.dds"
+    },
+    "a76bc9196617cea82ecf5895db0b272d4758308bf9f1a152c5d5958623f74f64": {
+      "MenuQuestSelect__0423b97d800e": "85F2B5017DFA69ED.dds"
+    },
+    "a8bb53787473144edcba60a1c15cead8fba8c4397dced2de59918c2e8d802f88": {
+      "MenuTower__5b010d2ce906": "995F40E6C8BA57D4.dds"
+    },
+    "a9078b30c2ad8a24475c18ffcbb336097065792303ba05a76146ed86ce052073": {
+      "remaining_20261202_A1699_pot": "BE389D7EAD28FCCA.dds",
+      "remaining_20261202_A1699_raw": "A0D4CD0E0DEC8B05.dds",
+      "remaining_20261202_A1700_pot": "02FC54BECFF7B5EA.dds",
+      "remaining_20261202_A1700_raw": "4642CE8A418D5387.dds"
+    },
+    "a97b02482d24516c25bbae86b53bfc15c61a89ac0419cc8c95e677dc02582133": {
+      "remaining_20261202_A0962_pot": "AB5061B6807AEAF7.dds",
+      "remaining_20261202_A0962_raw": "7161828C796CFC5F.dds",
+      "remaining_20261202_A0963_pot": "B609414802513C0B.dds",
+      "remaining_20261202_A0963_raw": "E3B101EED59AE0D7.dds"
+    },
+    "a9c2b65a6f13f02062ff68b2ee907ef6e16d4340d5261283673e0fcf94b228a6": {
+      "remaining_20261202_A1340_pot": "520D7863C261E691.dds",
+      "remaining_20261202_A1340_raw": "57B1C637045CB0F5.dds",
+      "remaining_20261202_A1341_pot": "935D92CC684C2198.dds",
+      "remaining_20261202_A1341_raw": "EE4D277A6D876A2E.dds"
+    },
+    "aacf36a29522ee26a631257d53a725c426a973032b02a63c3bc8f820aa47539f": {
+      "remaining_20261202_A1000_pot": "F1C85A9B7F07A297.dds",
+      "remaining_20261202_A1000_raw": "C0C5AECD194C70D0.dds",
+      "remaining_20261202_A1001_pot": "72E77A3CD7EBD7B5.dds",
+      "remaining_20261202_A1001_raw": "C502AC76ED3F0A6D.dds"
+    },
+    "ab4441fd593d1980c8de08aa0c719449702e228c727a38a1cc42c981e70bac6a": {
+      "remaining_20261202_A1839_pot": "4B19157594FB2E07.dds",
+      "remaining_20261202_A1839_raw": "35F40335C5F75E98.dds",
+      "remaining_20261202_A1840_pot": "EB6B27DB123DAA9A.dds",
+      "remaining_20261202_A1840_raw": "614CAF5338CAD2AF.dds"
+    },
+    "ab572ad4ceedac95b3dbd6da465ccdee31156b3698b71261439e0529f4f815d5": {
+      "remaining_20261202_A0332_pot": "93E6B120CAE50FCE.dds",
+      "remaining_20261202_A0332_raw": "ED90F46CFB52B0F8.dds",
+      "remaining_20261202_A0333_pot": "C16683635EE21DD3.dds",
+      "remaining_20261202_A0333_raw": "D4EF991D51803013.dds"
+    },
+    "adb5c09e2d1d4d63368b4cdf45f0ba3cc4290ad261cf63486c10e1375035da72": {
+      "remaining_20261202_A0754_pot": "129D1ACDEF117787.dds",
+      "remaining_20261202_A0754_raw": "21DCFECC0E324E39.dds",
+      "remaining_20261202_A0755_pot": "99C7EF000549DFEC.dds",
+      "remaining_20261202_A0755_raw": "17363385DED5035A.dds"
+    },
+    "afda7429ff92718440909301a482573d7d2a4ef316d82ec991da6fccdb1c6dbe": {
+      "MenuUnitTop__b595bfd3d31b": "A925966BBDF990A6.dds"
+    },
+    "afe631143856ba37b6dbca96215dc3787935deb00be467160caaade3b67b924b": {
+      "remaining_20261202_A0028_pot": "76EBC9F58B9E987E.dds",
+      "remaining_20261202_A0028_raw": "F3B05D16F149DD34.dds",
+      "remaining_20261202_A0029_pot": "DD73A156C9DA0A77.dds",
+      "remaining_20261202_A0029_raw": "580282283C605AD6.dds"
+    },
+    "affbb9307b54019a77c7a486b2c9d7ec969e521265502a912dbfaf90fe1e825a": {
+      "MenuGlory__ff48193666d1": "0C0DC3D45E42DD74.dds"
+    },
+    "b23c5b8bbacad76d1e21c8e9c6c484afa068eaef71365f811a0a653135994a96": {
+      "remaining_20261202_A0460_pot": "EE5A8227AB300F75.dds",
+      "remaining_20261202_A0460_raw": "A01180B662EE0CDA.dds",
+      "remaining_20261202_A0461_pot": "DDD6A42112258728.dds",
+      "remaining_20261202_A0461_raw": "0B0A334989AC8EFA.dds"
+    },
+    "b285ba8b9ded351d8dd7cafa73014e1078aca24a3eb99782ff3ff0c53d4da3a0": {
+      "remaining_20261202_A0253_pot": "9E6AB399C4B52BE0.dds",
+      "remaining_20261202_A0253_raw": "7237BF317740A452.dds",
+      "remaining_20261202_A0254_pot": "2AB8D5F3414CB7C2.dds",
+      "remaining_20261202_A0254_raw": "E57F0B2F8B8BF065.dds"
+    },
+    "b29ef33be5a2eae459ed46c9f575f04e9ef40433941d9a061764e319cb0344cd": {
+      "EventHistoryBanner_y09__c36f96d8e617": "F0D2C4B4EE86900C.dds",
+      "remaining_20261202_A1478_pot": "BEBF844E32D99CFB.dds",
+      "remaining_20261202_A1478_raw": "D875EC959C606D2A.dds",
+      "remaining_20261202_A1479_pot": "961E964E1347CA92.dds",
+      "remaining_20261202_A1479_raw": "63F897A372192386.dds"
+    },
+    "b316898c59d56db39202bc7093994d032f2bca6a7c890716c37ea4e1184e8bf0": {
+      "EventHistoryBanner_y03__b86f1c1709c7": "F0A33CBA8B5E615D.dds",
+      "remaining_20261202_A1389_pot": "0114732B662C6251.dds",
+      "remaining_20261202_A1389_raw": "4E4DF34C39E8B03D.dds",
+      "remaining_20261202_A1390_pot": "D9B43809ED48EA5B.dds",
+      "remaining_20261202_A1390_raw": "CF0B5642820D6C16.dds"
+    },
+    "b356c922c8897069f8885273d377e2aa5f839e8b5300754571b65fa1ad3a5940": {
+      "remaining_20261202_A1467_pot": "BD448D783BCAE531.dds",
+      "remaining_20261202_A1467_raw": "93D2B4A1AE2CA443.dds"
+    },
+    "b46d9392e7965b157b1883160fbc324a52c231d23bf9810fa04f9d290f3a0680": {
+      "tex_weather__42b817b4f5b8__native": "161528E2FFCED7F2.dds",
+      "tex_weather__42b817b4f5b8__pot": "F57702DCFD2309EB.dds"
+    },
+    "b470a23421257e400e6c8288a17e7b33fd7641347c92c29cb4c02b997bd96863": {
+      "EventHistoryBanner_y10__73615d12245e": "528BD4808DFD3032.dds",
+      "remaining_20261202_A0774_pot": "1B33AC38DB5F0C3E.dds",
+      "remaining_20261202_A0774_raw": "91352E0A7AB3DB2A.dds",
+      "remaining_20261202_A0775_pot": "C518882BB77BCF44.dds",
+      "remaining_20261202_A0775_raw": "95FC9A7DEC6F1EB9.dds"
+    },
+    "b7d405974ce1b2abaf632040d555b0b8629f779d3b1615360f475c157ddd46fc": {
+      "remaining_20261202_A0984_pot": "8D2337C36A0E7C9C.dds",
+      "remaining_20261202_A0984_raw": "AD639744BCB7DD84.dds",
+      "remaining_20261202_A0985_pot": "E4C6BE8DA4049CB2.dds",
+      "remaining_20261202_A0985_raw": "DB56829E90D90B49.dds"
+    },
+    "b7ded42609d521e0782c3214ca05caf53c929105c0f23bff592ebace83d73283": {
+      "remaining_20261202_A0206_pot": "836B47385C29B8CB.dds",
+      "remaining_20261202_A0206_raw": "962285195BCD0ED4.dds"
+    },
+    "b8d39d1e1f0eaf2a9ad5c135bbe49ee0b0ec1cc2fcd2a13a0e0421aca45efdf8": {
+      "remaining_20261202_A1397_pot": "8BA16BAFC70F2388.dds",
+      "remaining_20261202_A1397_raw": "07C2BF46AD1203D4.dds",
+      "remaining_20261202_A1398_pot": "56D58D752105BC89.dds",
+      "remaining_20261202_A1398_raw": "EADF7E1059D3E792.dds"
+    },
+    "b92206415956ebc11844123b7b43cff7bea676f0fda396349ea520592a0ef1aa": {
+      "remaining_20261202_A0463_pot": "2BDE4EADC62F252F.dds",
+      "remaining_20261202_A0463_raw": "B67BD654D5611C3F.dds",
+      "remaining_20261202_A0464_pot": "1BA7FB40012E1B6F.dds",
+      "remaining_20261202_A0464_raw": "CCB9635DBD066BFF.dds"
+    },
+    "b9cd80e950d3f1e67a984795629d49697f9ef3862613f5469c68d9ddb0125c1d": {
+      "remaining_20261202_A0063_pot": "182D2B0117C22EB5.dds",
+      "remaining_20261202_A0063_raw": "3B8CCE8789834B12.dds",
+      "remaining_20261202_A0064_pot": "9611EFEAA7ED9C4D.dds",
+      "remaining_20261202_A0064_raw": "5B901B93682EA82E.dds",
+      "remaining_20261202_A1644_pot": "182D2B0117C22EB5.dds",
+      "remaining_20261202_A1644_raw": "3B8CCE8789834B12.dds",
+      "remaining_20261202_A1645_pot": "9611EFEAA7ED9C4D.dds",
+      "remaining_20261202_A1645_raw": "5B901B93682EA82E.dds"
+    },
+    "bb0ea2b3f52a835e9aa2ead47d903b4c3ff15fb9910269fe64414ff8cff736f8": {
+      "remaining_20261202_A1116_pot": "4CFE9C229552DD61.dds",
+      "remaining_20261202_A1116_raw": "A6BE0F75A6F3485E.dds",
+      "remaining_20261202_A1117_pot": "1EDFA6A1F2699655.dds",
+      "remaining_20261202_A1117_raw": "60287B1A5D8D262C.dds"
+    },
+    "bc86c50912b5613dfba06c370316263b14798a8d1a48cda77653ae1320380991": {
+      "remaining_20261202_A0791_pot": "3AA156AD90C3C294.dds",
+      "remaining_20261202_A0791_raw": "4B1D3DDC93BDD836.dds",
+      "remaining_20261202_A0792_pot": "8E3BD1C2F63764A7.dds",
+      "remaining_20261202_A0792_raw": "5E70BC4F70F3EE93.dds"
+    },
+    "bd5df5f0fc21557f7dd1e8ce1ea727a2d402a5665628e0ad8d8e4d01488cff4b": {
+      "remaining_20261202_A1421_pot": "EC8B5FD28BA7BDCF.dds",
+      "remaining_20261202_A1421_raw": "3423D3D0D886A638.dds",
+      "remaining_20261202_A1422_pot": "313118FF8802E41A.dds",
+      "remaining_20261202_A1422_raw": "CD003254C76640F1.dds"
+    },
+    "be4b4ac5438ef3a20b929e92534c8b3edd7beba649ba656ad2264587fec8120a": {
+      "remaining_20261202_A1334_pot": "866C1C06484B447A.dds",
+      "remaining_20261202_A1334_raw": "7BCF5381C798631E.dds",
+      "remaining_20261202_A1335_pot": "D68466DC36849012.dds",
+      "remaining_20261202_A1335_raw": "BFD852F64389AF2A.dds"
+    },
+    "bf475e8eb247931071c27136cc05484a00fb5e9ac66a7f582afbdfb386f751a4": {
+      "remaining_20261202_A0099_pot": "F82CC6441C5778EF.dds",
+      "remaining_20261202_A0099_raw": "323BD40827CFB1A3.dds",
+      "remaining_20261202_A0100_pot": "ACCC398743723947.dds",
+      "remaining_20261202_A0100_raw": "DE93BF6BDB9A6CC4.dds"
+    },
+    "c069e57e98b75b730a6d1953c55f738be8ef380594cfa91bef961a524ecdf924": {
+      "remaining_20261202_A0170_pot": "48EAC66AF391C1EC.dds",
+      "remaining_20261202_A0170_raw": "EC993435F55E2CBD.dds",
+      "remaining_20261202_A0171_pot": "C95C648269533CCD.dds",
+      "remaining_20261202_A0171_raw": "2825CDE875ABC872.dds"
+    },
+    "c1831963970d5c23fc72262e98e374281dd2047f7e35885d0896ab1e779b759a": {
+      "remaining_20261202_A1451_pot": "DF3ABACE85DF31F7.dds",
+      "remaining_20261202_A1451_raw": "3613A189DA66A47D.dds",
+      "remaining_20261202_A1452_pot": "F8A412C198C70494.dds",
+      "remaining_20261202_A1452_raw": "024666FDE3926FC1.dds"
+    },
+    "c22bd61f07847ae9a93cf83e7972c6083b66f39e3ef5806283cd3c98aa40d5b8": {
+      "remaining_20261202_A1589_pot": "0D58BE5AE14C42C7.dds",
+      "remaining_20261202_A1589_raw": "B4165B1D18ABED21.dds",
+      "remaining_20261202_A1590_pot": "AA4827475715C0BC.dds",
+      "remaining_20261202_A1590_raw": "817A2A2D3642A4DA.dds"
+    },
+    "c26f50b8cd46e10807518dd170161d8b0347f48b9a3d96ca303c9ce898c1e16b": {
+      "remaining_20261202_A0011_pot": "6990163C80F670BE.dds",
+      "remaining_20261202_A0011_raw": "5E1B2D4355F51772.dds",
+      "remaining_20261202_A0012_pot": "2006EC7E02C63606.dds",
+      "remaining_20261202_A0012_raw": "24E1B3E2246C760D.dds"
+    },
+    "c277188ea5c2e7213222ff42494c3b37c9fcda37a73c96a700679bf6ce919017": {
+      "MenuUnitListCommon__b21f95386573": "E658F3FEE217F8E6.dds"
+    },
+    "c33f4575ed1224e662d14dd3cb81601c55469ee605d99ed3e2c1954ad0e5d07b": {
+      "remaining_20261202_A0519_pot": "425797874434FCFD.dds",
+      "remaining_20261202_A0519_raw": "1533568E5A6491F7.dds",
+      "remaining_20261202_A0520_pot": "5D131C18929A92D7.dds",
+      "remaining_20261202_A0520_raw": "59947FD4D44D3494.dds"
+    },
+    "c36aa81f616c311a39495ffc94de8c45534864647419f76be027f5121d62fa79": {
+      "MenuUnitListGift__7fac5f9cc719": "AF1BF09FF55456CF.dds"
+    },
+    "c36eebf774e7ad514be97ddfd297982351902d5b117109f6b9546ff1def384f0": {
+      "MenuStampCard__8b8e9603ab52": "D721833D9C9E37F1.dds",
+      "remaining_20261202_A0920_pot": "3A5230EA281DD789.dds"
+    },
+    "c46a8a49ee03718bf36a7188828bddd46a1cd0d3c1dbfa131c88cfb552ecc79e": {
+      "EventHistoryBanner_y07__7aed2a525179": "EE96018C6BA88F7A.dds",
+      "remaining_20261202_A0811_pot": "9E0A971CC2DC6B69.dds",
+      "remaining_20261202_A0811_raw": "3CA71C9AA08AF5A7.dds",
+      "remaining_20261202_A0812_pot": "812BA11EE309AA91.dds",
+      "remaining_20261202_A0812_raw": "FC59CEF6A69793C7.dds"
+    },
+    "c535b561367e928f9b82b77d07d28e46c4e2143d2091c96863311f2ce5cff4cc": {
+      "remaining_20261202_A0074_pot": "6D126CC06D127BD2.dds",
+      "remaining_20261202_A0074_raw": "D2EA89D6C99548F8.dds",
+      "remaining_20261202_A0075_pot": "E392DDF3F97EBEE6.dds",
+      "remaining_20261202_A0075_raw": "E83E6E8EE1366EE0.dds"
+    },
+    "c6a6945854982bda82d0f1a672715c2bd9da184777d454ef33c52417b7203ae1": {
+      "remaining_20261202_A0430_pot": "C065540EF102AB1F.dds",
+      "remaining_20261202_A0430_raw": "715CDC2412EB3915.dds",
+      "remaining_20261202_A0431_pot": "14010690A8B5A267.dds",
+      "remaining_20261202_A0431_raw": "AE6D7A520A6DFE4F.dds"
+    },
+    "c84e8ac86537164d1879d8ff72b115cba7ed01fcba04b8f4a578901e14245f55": {
+      "remaining_20261202_A1695_pot": "D31646978A6391CA.dds",
+      "remaining_20261202_A1695_raw": "C34152F9CE024E5C.dds",
+      "remaining_20261202_A1696_pot": "D992B829B875CAA3.dds",
+      "remaining_20261202_A1696_raw": "C95CA77729B74057.dds"
+    },
+    "c92b68f5188b5c395fd11a2647cfa86d94070c811acb38e3da0d148886b4b42c": {
+      "remaining_20261202_A1554_pot": "47BE10D45BCF485D.dds",
+      "remaining_20261202_A1554_raw": "DA6BB9ECC78E686B.dds",
+      "remaining_20261202_A1555_pot": "3362841293792F2F.dds",
+      "remaining_20261202_A1555_raw": "2530D3A73FC710FA.dds"
+    },
+    "c9790331c0a656edbf3f9ea54e6e98c6168638c489d09e72a3113b78936e6d1f": {
+      "standalone__90ccd6199883": "BA55719BB1C02CB4.dds"
+    },
+    "c981d95ab2984c9bad7826a25cd41f15dbf9a24b158a638ad769ccf89d27b4a9": {
+      "remaining_20261202_A1750_pot": "CA2CA4C916F12A22.dds",
+      "remaining_20261202_A1750_raw": "DB236C4413A24920.dds",
+      "remaining_20261202_A1751_pot": "E0C9BE329D13C362.dds",
+      "remaining_20261202_A1751_raw": "CA60375E17917E67.dds"
+    },
+    "c9c29bf09b4afc3e5db3178e04d320a00c6d7cbcf43e846db6a2f160db4ddc95": {
+      "remaining_20261202_A0992_pot": "E3841E0A6F12395B.dds",
+      "remaining_20261202_A0992_raw": "4C278A4B9E55895F.dds",
+      "remaining_20261202_A0993_pot": "BA6F94824539ADFC.dds",
+      "remaining_20261202_A0993_raw": "31BAF7BEFE069FAA.dds"
+    },
+    "cafbe7c9d8e66932b92e49f8be00c019cf97f903379a26185b8d18643d45ba7a": {
+      "remaining_20261202_A1597_pot": "5F2EEDE37A256D9A.dds",
+      "remaining_20261202_A1597_raw": "844054A71CBD32E8.dds"
+    },
+    "cb277e1b42b60f0e9f91db7038e26e5fb591086deb03ad7f7dc4718352eb5e2e": {
+      "remaining_20261202_A0677_pot": "6B217E892717F355.dds",
+      "remaining_20261202_A0677_raw": "59E6BAF296F7C7AA.dds",
+      "remaining_20261202_A0678_pot": "6855C3FD2BDDAEE6.dds",
+      "remaining_20261202_A0678_raw": "B2B163ED6B8D676D.dds"
+    },
+    "cb535d5bd91f2cdad58f346b17f45eca05275db09b94dd3b59df30415cc73d72": {
+      "remaining_20261202_A0877_pot": "6C5B4FFC15570526.dds",
+      "remaining_20261202_A0877_raw": "7614DF748D7B59BF.dds",
+      "remaining_20261202_A0878_pot": "43130527C8A4438E.dds",
+      "remaining_20261202_A0878_raw": "1D2922D0B856AE30.dds"
+    },
+    "cdb8fc0e6fe99f29d79ecedae446fb7c59361b5f32a319ef776576a7145db801": {
+      "remaining_20261202_A1107_pot": "23E3C1F332C484F0.dds",
+      "remaining_20261202_A1107_raw": "A1A9225CBE03B5B5.dds",
+      "remaining_20261202_A1108_pot": "9AA980E9D8594BB7.dds",
+      "remaining_20261202_A1108_raw": "066DC05BD595E94A.dds"
+    },
+    "cdc1cc15062adf525280ea868ce97d142c8daef03777c55bf9e02b4e45376703": {
+      "remaining_20261202_A0797_pot": "08469F40C40A9E9D.dds",
+      "remaining_20261202_A0797_raw": "63D67978BB55B3C9.dds"
+    },
+    "cebb2d24e033d74585a68e2d6cf6ab58232d187055d6675ab426d058c5b32c0c": {
+      "remaining_20261202_A0869_pot": "60C2A6C4447D992D.dds",
+      "remaining_20261202_A0869_raw": "25533D50EC01F753.dds",
+      "remaining_20261202_A0870_pot": "B3FB9AA23B795341.dds",
+      "remaining_20261202_A0870_raw": "28A5405EDD35606B.dds"
+    },
+    "cedde8142b0c4464db2dc6ae48d02050b154c0d7f26cd76135233be5dd62bee2": {
+      "remaining_20261202_A1869_pot": "F3D5FE7C7E48A3E9.dds",
+      "remaining_20261202_A1869_raw": "8CA8ABD648A62365.dds",
+      "remaining_20261202_A1870_pot": "AB70C8DC51D37426.dds",
+      "remaining_20261202_A1870_raw": "E7D9372D3741B77A.dds"
+    },
+    "cf99c48cdc5c1a268e27fd3ee9c309af9783d2f62e293009774a146a27c0b439": {
+      "remaining_20261202_A1795_pot": "EE2F10D27F40EF7C.dds",
+      "remaining_20261202_A1795_raw": "0DB32583F8843DA9.dds",
+      "remaining_20261202_A1796_pot": "FDEAFA61292D28CB.dds",
+      "remaining_20261202_A1796_raw": "53E5DD220DCD6EFD.dds"
+    },
+    "d01f95df7eb9f1593ebf7865fc521dc5437d697f287b15cf22afc3ce687ad753": {
+      "remaining_20261202_A1552_pot": "524629DD21ED9D01.dds",
+      "remaining_20261202_A1552_raw": "B7ED20A1C577743A.dds",
+      "remaining_20261202_A1553_pot": "2FE0492C4DB16671.dds",
+      "remaining_20261202_A1553_raw": "EEB08AE053D0A321.dds"
+    },
+    "d06fe2c64aa731ab203a43d9c8f730483340e4ec3df80d2bfb8b2a2c0d3a7a95": {
+      "remaining_20261202_A1668_pot": "68A7097830F796C7.dds",
+      "remaining_20261202_A1668_raw": "CD749618CEF0BF68.dds",
+      "remaining_20261202_A1669_pot": "A7620B43B4770E95.dds",
+      "remaining_20261202_A1669_raw": "936A6C7361810DE8.dds"
+    },
+    "d11ed2ff9f7d8e0131bcbb0c87bc5a5e9e58735ee41a768bbe26e5c84997ef23": {
+      "remaining_20261202_A0750_pot": "B20074CB0DBA732C.dds",
+      "remaining_20261202_A0750_raw": "16E8078C3A08F1BA.dds"
+    },
+    "d36c41edd4882241d0968620b281d0debbb2f0f61ddc44ceaf1514e3d6d6336c": {
+      "remaining_20261202_A1622_pot": "9B5E1582B3CF67E6.dds",
+      "remaining_20261202_A1622_raw": "449F581A49A4CA93.dds",
+      "remaining_20261202_A1623_pot": "D9851A69579984DD.dds",
+      "remaining_20261202_A1623_raw": "042168C2E59E00F6.dds"
+    },
+    "d424a5023f82a707084ee3c10bc09b338b4ab61ad3eb7bfa0977b8862bb530e3": {
+      "remaining_20261202_A0211_pot": "324A56E9946A9891.dds",
+      "remaining_20261202_A0211_raw": "975902DFB0B933C3.dds",
+      "remaining_20261202_A0212_pot": "34B1B364E9BC6CE8.dds",
+      "remaining_20261202_A0212_raw": "7AD4DFEEBE79E901.dds"
+    },
+    "d444533e4f2e33be53ee14a97b1142b1fd63c22263a9b31c1b8b2360a7c6fc1a": {
+      "remaining_20261202_A0898_pot": "1ECB5BC2C89ACDD8.dds",
+      "remaining_20261202_A0898_raw": "8874A7E262578354.dds",
+      "remaining_20261202_A0899_pot": "CD64F5183ACEF8B3.dds",
+      "remaining_20261202_A0899_raw": "A293CD81B70A8E61.dds"
+    },
+    "d555efaa757bc1aadc2bfa490e18a5be505326c61ce6752f287514a39ebb36a3": {
+      "remaining_20261202_A0131_pot": "4B67F02806C22187.dds",
+      "remaining_20261202_A0131_raw": "F454A66EBF1D757E.dds"
+    },
+    "d64ab03576bb680cd4304a85c3a76c7e190be2972909a92ef823da0f3b90fb91": {
+      "remaining_20261202_A0604_pot": "E1F1A8C9EE8054BA.dds",
+      "remaining_20261202_A0604_raw": "B347B8010386FBCC.dds",
+      "remaining_20261202_A0605_pot": "7159E7D76C3C29F0.dds",
+      "remaining_20261202_A0605_raw": "994644268C98C6B3.dds"
+    },
+    "d8899aa11488916a1039f03081f5645ba708bf5254b3959a4e58d85577f48574": {
+      "PaymentBonusBanner000001__049f187cfd2b": "6E1C6874F5E9E814.dds",
+      "PaymentBonusIcon000001__049f187cfd2b": "3DDBF5F63155A41B.dds"
+    },
+    "d91a3739a949b094fa4b3466ebd4de40aeac8a091fa0cfbff1d009cb992717b9": {
+      "remaining_20261202_A1431_pot": "9E3C5A347C8486DC.dds",
+      "remaining_20261202_A1431_raw": "32FA46D216575B77.dds"
+    },
+    "d9ca9c7c6bd7908b8426baa62bee6872d42e160e0a64e33ec2836e3da8ba53ee": {
+      "remaining_20261202_A1392_pot": "8C8F8D419B02CCFE.dds",
+      "remaining_20261202_A1392_raw": "5A7B18010F030F01.dds",
+      "remaining_20261202_A1393_pot": "6A88E080A449BAAA.dds",
+      "remaining_20261202_A1393_raw": "49A3676BA4834763.dds"
+    },
+    "da0b947ce30145b3cb77db6a1b8acf427a219d41ef1f0b314b445e45193f7c80": {
+      "remaining_20261202_A0861_pot": "611AC560DECDC8FE.dds",
+      "remaining_20261202_A0861_raw": "9F097662C203A806.dds",
+      "remaining_20261202_A0862_pot": "7F4B28AC11F59DA2.dds",
+      "remaining_20261202_A0862_raw": "ABE3AB96B18AB384.dds"
+    },
+    "da0d4bb3d9055f1eba5d07fdd449ec1864318c41aa904d0a603c67a1939e3c0d": {
+      "remaining_20261202_A1647_pot": "7F2333F905A36E3F.dds",
+      "remaining_20261202_A1647_raw": "A78EC772638905B6.dds",
+      "remaining_20261202_A1648_pot": "1C56E16B6AA9835D.dds",
+      "remaining_20261202_A1648_raw": "2C7A2578CB0A5893.dds"
+    },
+    "dc850ccd337c81bd56bf9698887d661855a105e37d48ae19befafcfa1b6e2a99": {
+      "remaining_20261202_A0940_pot": "2D9CFCF08F8BE220.dds",
+      "remaining_20261202_A0940_raw": "C03B5CB1E324F110.dds",
+      "remaining_20261202_A0941_pot": "66B76C79AFECBCCE.dds",
+      "remaining_20261202_A0941_raw": "AE854B48E0053C20.dds"
+    },
+    "dca4bebba90836e05279ab477b593e3fa5ced2c76a29374b604e919eade6905b": {
+      "remaining_20261202_A0976_pot": "EEAA5F8F6FF2D7C9.dds",
+      "remaining_20261202_A0976_raw": "C8E5B5EEF07D14EA.dds",
+      "remaining_20261202_A0977_pot": "7B185AD7C3663E76.dds",
+      "remaining_20261202_A0977_raw": "C483E1D96018B888.dds"
+    },
+    "dcc9f82859487da651b23236d5ece42950e8dc5c12886af4675effe98961c61c": {
+      "remaining_20261202_A0135_pot": "60809B6D70AA504E.dds",
+      "remaining_20261202_A0135_raw": "B08D959E043760B8.dds",
+      "remaining_20261202_A0136_pot": "77F555CEA2419C42.dds",
+      "remaining_20261202_A0136_raw": "214564BC53FD9080.dds"
+    },
+    "dcf58da0d5ca2c692bc744d0f71558992716aa865ee03608ae2d051219f1809c": {
+      "MenuEventPass__30895ed84d39": "80BCF7A4146FE689.dds"
+    },
+    "ddcca697a195bad8fe3ded9830de52f1a17f9502bb81734d276b2f4d0dea6e13": {
+      "remaining_20261202_A0945_pot": "9CF7412EBF99C0CC.dds",
+      "remaining_20261202_A0945_raw": "6BE79658418DA7AE.dds"
+    },
+    "dfd1129349a4448a4191caabbe9bf88f2784e185bfa0700e05e3f01011627d8e": {
+      "remaining_20261202_A0467_pot": "032009636A9E0946.dds",
+      "remaining_20261202_A0467_raw": "8D58BF221B433B68.dds",
+      "remaining_20261202_A0468_pot": "C392A5575AFA88C0.dds",
+      "remaining_20261202_A0468_raw": "4500D085764289AA.dds"
+    },
+    "e05f0873a08fd591ace2f792e2b1ca355be5eeb6635e7192e666b0f8bc2a2bab": {
+      "remaining_20261202_A0031_pot": "7652B054DABB774B.dds",
+      "remaining_20261202_A0031_raw": "1E25BF9BCA313B6B.dds",
+      "remaining_20261202_A0032_pot": "896B5A39C64A1F2C.dds",
+      "remaining_20261202_A0032_raw": "0937196315DA00B0.dds"
+    },
+    "e0b24340aa0d120840b6da4159bbf24ef8a368983ad974a5d2efc7e266506cf0": {
+      "MenuSugoroku__9d8338023aab": "B528CCA83CFC07E5.dds"
+    },
+    "e0e9564244a5ab1730924a9505679bc7925e55927bae5b1bea9cc6356780f716": {
+      "MenuSoundLibrary__b3836e14d615": "4B13B0BAE1B1FBE6.dds"
+    },
+    "e20e931d4254272fa0bda4bc90e18b2d4a98018d39d2b2a8e6562b7ea67f73e8": {
+      "remaining_20261202_A0642_pot": "3F0ECDD35BE5FCCC.dds",
+      "remaining_20261202_A0642_raw": "DC294B5269987BC9.dds"
+    },
+    "e2194dea797502193aa82923f9b76d046eb7bc194b745bce7ee3e50fd51b65f3": {
+      "remaining_20261202_A1704_pot": "C6303545F62308FC.dds",
+      "remaining_20261202_A1704_raw": "310851C85B3A0333.dds",
+      "remaining_20261202_A1705_pot": "3CFC43017EC98943.dds",
+      "remaining_20261202_A1705_raw": "B031B859C176DAD0.dds"
+    },
+    "e2662742263eea4860e70cd8607105f07ec1c559cdd9fbc81a3fecec79e4ada9": {
+      "remaining_20261202_A0154_pot": "499D67FC3042BA59.dds",
+      "remaining_20261202_A0154_raw": "09F30B3EBC6DCE73.dds",
+      "remaining_20261202_A0155_pot": "5ED4483879902180.dds",
+      "remaining_20261202_A0155_raw": "76B7C5B9AB2AE865.dds"
+    },
+    "e4afd0d857483e35a4b917dfdbc44492dd8320117391488c2a4d5c969e660888": {
+      "remaining_20261202_A1016_pot": "7C12F3EC075137B1.dds",
+      "remaining_20261202_A1016_raw": "0CC4D7F53C33FF89.dds",
+      "remaining_20261202_A1017_pot": "771B1B84E7067551.dds",
+      "remaining_20261202_A1017_raw": "EC1C45DC99891CC0.dds"
+    },
+    "e57d99473f309d4bf8aba4b4f9061c24702966dcda91e46e8598c813ce7349c2": {
+      "remaining_20261202_A0245_pot": "015AA957D07FFAC5.dds",
+      "remaining_20261202_A0245_raw": "5275D4F6471B8EC9.dds",
+      "remaining_20261202_A0246_pot": "F42D11B322270E1F.dds",
+      "remaining_20261202_A0246_raw": "653A1BD10821DDA5.dds"
+    },
+    "e5f4dcb3a30daf417aa7ed2c19a2891f5d98809f578a788bdfdee600c9041f3e": {
+      "MenuHomeRotationBanner__cc01158f3279": "D5AFB21C4B3CA56D.dds",
+      "remaining_20261202_A1541_pot": "ED4241493D05E656.dds"
+    },
+    "e7279ed1715f910f396613841ff7d2e88f1d303b576225be5aeb3e46c6a85d1f": {
+      "remaining_20261202_A0480_pot": "681DBE6EE87A449C.dds",
+      "remaining_20261202_A0480_raw": "75B00B2DA4DFDAC2.dds",
+      "remaining_20261202_A0481_pot": "0EE17D62818B0D0F.dds",
+      "remaining_20261202_A0481_raw": "B243394B1D92D89E.dds"
+    },
+    "e751b205fb131a99e853cef88f00a5599764065f26eaa22a2adf138b81535a50": {
+      "remaining_20261202_A0669_pot": "ACC0E4B2A2F9AD98.dds",
+      "remaining_20261202_A0669_raw": "320FF97544B7B5A4.dds",
+      "remaining_20261202_A0670_pot": "D0E6FE7D7921BE81.dds",
+      "remaining_20261202_A0670_raw": "016431F4CE17EC31.dds"
+    },
+    "e7959140feb0f0b0c6dae4c205cd2a5845696774f548bf3d4778c35aec4e43fd": {
+      "remaining_20261202_A0733_pot": "605ACAA3AC4E53F6.dds",
+      "remaining_20261202_A0733_raw": "63161541F8A43777.dds"
+    },
+    "e83bef2fbeaa383a8c70e06c76dc8282e292e046ec788342d874a20c54335b36": {
+      "remaining_20261202_A1485_pot": "21873FD66843DAC6.dds",
+      "remaining_20261202_A1485_raw": "31716F3154A9CF16.dds",
+      "remaining_20261202_A1486_pot": "5BEE4CBFCFA4F882.dds",
+      "remaining_20261202_A1486_raw": "477F49800E713265.dds"
+    },
+    "e8b3746c00a6c9f2163f3c3fa582b1f05405c7f5de6351a2e29209a59cac7fae": {
+      "remaining_20261202_A0424_pot": "9AD60874F040DCB9.dds",
+      "remaining_20261202_A0424_raw": "936D6F0976E9DF80.dds",
+      "remaining_20261202_A0425_pot": "5D8CCDF69D677D3F.dds",
+      "remaining_20261202_A0425_raw": "59BD9309512DE76C.dds"
+    },
+    "e8c63b5de979e77f8d58ec1a919ba3cb82d4081ab1bf49cd261b07a9ad095619": {
+      "remaining_20261202_A1651_pot": "7D83B570232CD2D9.dds",
+      "remaining_20261202_A1651_raw": "B38B28060F6B5186.dds",
+      "remaining_20261202_A1652_pot": "9D8288BD72BBC7CF.dds",
+      "remaining_20261202_A1652_raw": "25A4E147729DE798.dds"
+    },
+    "ea466729f246ff05733d4726aa566afb848f342bd19b02e0a6daed5d53f3015b": {
+      "remaining_20261202_A0599_pot": "9887DFDB89F29744.dds",
+      "remaining_20261202_A0599_raw": "9EBC18E9D1862957.dds",
+      "remaining_20261202_A0600_pot": "9FC606CA9AEE718F.dds",
+      "remaining_20261202_A0600_raw": "204C52461DBCE145.dds"
+    },
+    "eb65a76be3528e128cd6596ec1919424a1e7244c083cf5319b071a5b79dad416": {
+      "remaining_20261202_A1109_pot": "AD49AC498BD1CE58.dds",
+      "remaining_20261202_A1109_raw": "4D35A11E9F5B3775.dds"
+    },
+    "eb93047e1c564f25da24881978544985e1d77b2efd28e1e72e08c5af43a993c3": {
+      "remaining_20261202_A1290_pot": "829E183C24BD7B88.dds",
+      "remaining_20261202_A1290_raw": "E7000242C2086535.dds",
+      "remaining_20261202_A1291_pot": "27613BA18474ACE3.dds",
+      "remaining_20261202_A1291_raw": "42489F1E1151682C.dds"
+    },
+    "eba0a51dabbfe0f53f0ef423d4b4c6db7a56126f27fc7bc2a29b913ddffdb38a": {
+      "remaining_20261202_A0276_pot": "2BDE4EADC62F252F.dds",
+      "remaining_20261202_A0276_raw": "B67BD654D5611C3F.dds",
+      "remaining_20261202_A0277_pot": "1BA7FB40012E1B6F.dds",
+      "remaining_20261202_A0277_raw": "CCB9635DBD066BFF.dds"
+    },
+    "eba3633c8f1deaa4d02672e8fb27f73b5c1d690d46c562d54e55740f2017578c": {
+      "remaining_20261202_A1047_pot": "F456E782BC9128BB.dds",
+      "remaining_20261202_A1047_raw": "FC8B4439D4A97F4C.dds",
+      "remaining_20261202_A1048_pot": "11CCDEDA3505A822.dds",
+      "remaining_20261202_A1048_raw": "4B7C4D169BD343DF.dds"
+    },
+    "ebee7403822d162dad78d8d53ddc4d1e99a9b83247e92164a5abecfa0d76c87d": {
+      "remaining_20261202_A0908_pot": "27872D1CBE71673F.dds",
+      "remaining_20261202_A0908_raw": "FE195B3D21E36283.dds",
+      "remaining_20261202_A0909_pot": "B9290574C140FF55.dds",
+      "remaining_20261202_A0909_raw": "DB2A97889744C215.dds"
+    },
+    "ec910cdf274f02e806887c0d5163d8df63431a3c88b275deae834e34a4a4314f": {
+      "remaining_20261202_A1806_pot": "A23C88B1E23C4DAA.dds",
+      "remaining_20261202_A1806_raw": "24CC86D2C7035AEF.dds",
+      "remaining_20261202_A1807_pot": "57F3A8C9549DC384.dds",
+      "remaining_20261202_A1807_raw": "2A263576EB225E11.dds"
+    },
+    "ed67f3c69775e983a304c7fa02c16470574a153afe7899b3c66abdf1b4ae703d": {
+      "remaining_20261202_A0819_pot": "9DB1B8EF64434ECE.dds",
+      "remaining_20261202_A0819_raw": "CA8F27AE8EE5FD13.dds",
+      "remaining_20261202_A0820_pot": "695FA12813A761FF.dds",
+      "remaining_20261202_A0820_raw": "5681A23A28912218.dds"
+    },
+    "edc917a32b02cfb069ed5f89900b3506621e1f3e8d4adc4236f5c4400c4dadfe": {
+      "remaining_20261202_A0776_pot": "80EEB438C21EB14E.dds",
+      "remaining_20261202_A0776_raw": "DEE8F15764B286C6.dds",
+      "remaining_20261202_A0777_pot": "2C619DAAEAFD260B.dds",
+      "remaining_20261202_A0777_raw": "34433975A89E00F4.dds"
+    },
+    "ee95958fc12b33e342cbe24cd1fa4697f0f393d5090f1de7bca55634a5456eef": {
+      "MenuBackButton__eeb2d5f82cf8": "16ACE7B8D373C7D4.dds"
+    },
+    "eee12db0c1e98522f77dfed7103f534784b5042b202854e953a54cc2cdb0bf06": {
+      "remaining_20261202_A0564_pot": "02C66C99EB957DD6.dds",
+      "remaining_20261202_A0564_raw": "A8C7A5293F66A937.dds"
+    },
+    "efbcd12fb298996168b9c913253e4b88105853e97165198f341e5f44f7a04a16": {
+      "remaining_20261202_A0751_pot": "A74B43CFA273C7E3.dds",
+      "remaining_20261202_A0751_raw": "24D2E844B8180DEF.dds",
+      "remaining_20261202_A0752_pot": "91CBC3A7F395B1AC.dds",
+      "remaining_20261202_A0752_raw": "03126F9229531B10.dds"
+    },
+    "eff3780a9cc26d3e09be9bdd7244c4d2425afe828056d9ff4b1e45041579b42b": {
+      "remaining_20261202_A0771_pot": "8E08BDE5FA1320FF.dds",
+      "remaining_20261202_A0771_raw": "06F738E96F7C9312.dds",
+      "remaining_20261202_A0772_pot": "4AF141F598961E5F.dds",
+      "remaining_20261202_A0772_raw": "A65310E7CB2F1A92.dds"
+    },
+    "f0e23b6b6705c691f42e635b7e0e27233594439854c9ec1b889c5c8d075bdb9d": {
+      "MenuMissionTop__e885adcc853b": "63D07479ED609C02.dds",
+      "remaining_20261202_A1717_pot": "F59B3986DF07CB41.dds"
+    },
+    "f2622e2e20b9379cd4c86585fac67d23bcc9c10df1db1c2eb0e1e571a6961ff4": {
+      "remaining_20261202_A0687_pot": "7C0860D88A8530D0.dds",
+      "remaining_20261202_A0687_raw": "C766E3DCFB2E40E3.dds",
+      "remaining_20261202_A0688_pot": "5630FD951D68B696.dds",
+      "remaining_20261202_A0688_raw": "3AB19861CAB56D4F.dds"
+    },
+    "f2be8aeb3e50294391fa72106ee8201a4c7a2d0c728b97c2ac6c9373b9810aa2": {
+      "remaining_20261202_A0896_pot": "54303B65F24DA0A9.dds",
+      "remaining_20261202_A0896_raw": "BA8276A4443C2CE5.dds",
+      "remaining_20261202_A0897_pot": "76A8F55F32874A37.dds",
+      "remaining_20261202_A0897_raw": "96E65FB57F079480.dds"
+    },
+    "f35a9922700c44447714325a43efa9c50802b20fe0573576aaf2acc6ee55d480": {
+      "MenuChallengeMission__7a8bdf4998b4": "52FD64BDA4D7EB46.dds"
+    },
+    "f3f5d17fcd2bab1f826387cbb451c58f754aced0b0ab4c7e340197b18181b525": {
+      "remaining_20261202_A0157_pot": "C3D762F6951B8CAB.dds",
+      "remaining_20261202_A0157_raw": "16A2FA7090DB617F.dds",
+      "remaining_20261202_A0158_pot": "D9CCC55F71E2570C.dds",
+      "remaining_20261202_A0158_raw": "A2EC64E3D37317A3.dds"
+    },
+    "f46b4ad61b4dc2160beedafae4a22ee3da26736b055ca194788c3047debe6f77": {
+      "remaining_20261202_A0093_pot": "4DF4708DDD9E2148.dds",
+      "remaining_20261202_A0093_raw": "79D1C3DDB5496040.dds",
+      "remaining_20261202_A0094_pot": "4FF940631D259D14.dds",
+      "remaining_20261202_A0094_raw": "2D4DDC56A641BD9D.dds"
+    },
+    "f4cba2e936f5837bdea305394e1a6729cc2cf56e5e1b8cb151e64c6969ded8e5": {
+      "MenuOverlayPaymentBonus__487cce8a52ca": "FDC8DA874BA2B93E.dds"
+    },
+    "f5f03b0c97f493fc0088feb70b5819e122d82f4768819eff211cd794a288999f": {
+      "remaining_20261202_A0327_pot": "FB2B54B8954EEF75.dds",
+      "remaining_20261202_A0327_raw": "0250CC9BAEF7DE18.dds",
+      "remaining_20261202_A0328_pot": "C5675CE62435A5EA.dds",
+      "remaining_20261202_A0328_raw": "D31DC933CE6C09F8.dds"
+    },
+    "f7c392ab69af1839a82647023711939c107069154c967c5995e150ede27c7d50": {
+      "remaining_20261202_A1601_pot": "AC2C846C0955C782.dds",
+      "remaining_20261202_A1601_raw": "2B4236134310B534.dds",
+      "remaining_20261202_A1602_pot": "7F55E9C3411652E7.dds",
+      "remaining_20261202_A1602_raw": "B0B632635BEA0B12.dds"
+    },
+    "f8873cf2cbbad413fd809492e3379185eb7758be26333a5c90d259b4f4f093f4": {
+      "remaining_20261202_A1574_pot": "CC49B510AEC05A66.dds",
+      "remaining_20261202_A1574_raw": "E233E6B540CAC691.dds",
+      "remaining_20261202_A1575_pot": "1D1C7EE160CD7429.dds",
+      "remaining_20261202_A1575_raw": "EF0B0F80DF03791C.dds"
+    },
+    "f937cff0ea66bec40bade78057e02a478fd280eeb13b3be8cf24b8681e43d89e": {
+      "remaining_20261202_A1619_pot": "B0A55B5AF44B7AF8.dds",
+      "remaining_20261202_A1619_raw": "F464EA5CAEA95187.dds",
+      "remaining_20261202_A1620_pot": "FE070B94E168781D.dds",
+      "remaining_20261202_A1620_raw": "71A3FE101D936AA0.dds"
+    },
+    "f9a82a8601306062cc478cbe0f7281484e9c44c5a3511433cfc55e5c02287019": {
+      "remaining_20261202_A0922_pot": "C629A8F35E3575E9.dds",
+      "remaining_20261202_A0922_raw": "0A20FFB15259AEEC.dds",
+      "remaining_20261202_A0923_pot": "F96D649A856103E7.dds",
+      "remaining_20261202_A0923_raw": "6C7EF09C5796812A.dds"
+    },
+    "f9b18abc19316b8238115e244df7554d9722ef4ecd09b3bb30b8933e4d02cde0": {
+      "remaining_20261202_A0653_pot": "ECE03C17B31D71AF.dds",
+      "remaining_20261202_A0653_raw": "6ED4ED80BD980108.dds",
+      "remaining_20261202_A0654_pot": "07507D4B1F678B51.dds",
+      "remaining_20261202_A0654_raw": "4E5BF11D5525EBEA.dds"
+    },
+    "fb137231316e718e962c3dcdbd82705691898f63a63828351d5e3eb6c9b157d5": {
+      "remaining_20261202_A0082_pot": "71D447B43491366B.dds",
+      "remaining_20261202_A0082_raw": "7A41F06CCE84952B.dds",
+      "remaining_20261202_A0083_pot": "9A34814EB426A87D.dds",
+      "remaining_20261202_A0083_raw": "966AB4F6800093D1.dds"
+    },
+    "fc5ad858ae2d26d2e466951316b0d64ad9a8fc6a3df3a50a7ee56f2f779c7569": {
+      "MenuUnitLibraryPortal__cc86741d800f": "EF2AD3BC37CEF161.dds"
+    },
+    "fc6f149b5a5dc75b693c80407d9fbedbf32f9637d16721160a324e2da398bb0b": {
+      "remaining_20261202_A0295_pot": "BCA3C5EFB23E2410.dds",
+      "remaining_20261202_A0295_raw": "98EC023CF7155CC5.dds"
+    },
+    "fe1ab559723947508779355823fb1a618382bf46d93be58a1124b7eb0b938e6a": {
+      "MenuTower__e5d40387dd72": "995F40E6C8BA57D4.dds"
+    },
+    "fe920b9b937aa09f53d74008c9ecf1fdc6ff2bebe79fd24fc4bc18fad419a874": {
+      "remaining_20261202_A1440_pot": "BBEC0CC59B292FF1.dds",
+      "remaining_20261202_A1440_raw": "529443BDA9EFB6C1.dds",
+      "remaining_20261202_A1441_pot": "9C022E641F6B193C.dds",
+      "remaining_20261202_A1441_raw": "58846DED849B2E09.dds"
+    },
+    "ff51b77f04cb2e9700f84f5a2a2c729c01006ffeb2b5791671e10b8ed5602c0a": {
+      "EventHistoryBanner_y04__9167fbc006af": "B4F8FDF8EB41E95F.dds",
+      "remaining_20261202_A0959_pot": "9C593AFF52593BE5.dds",
+      "remaining_20261202_A0959_raw": "9B217CC4CCE9D187.dds",
+      "remaining_20261202_A0960_pot": "ED4C9651A996FCD0.dds",
+      "remaining_20261202_A0960_raw": "58E81A703285E121.dds"
+    },
+    "ffab1d5d4a91f9575413df57b2fb3b3feeef9490189cf0be540b438418dc7657": {
+      "remaining_20261202_A1327_pot": "A35577956C347FF7.dds",
+      "remaining_20261202_A1327_raw": "2D009FC03841C14A.dds",
+      "remaining_20261202_A1328_pot": "F69D3AE6337F8F26.dds",
+      "remaining_20261202_A1328_raw": "7F84C70DF1EBF692.dds"
+    }
+  }
+}

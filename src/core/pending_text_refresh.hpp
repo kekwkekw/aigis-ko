@@ -17,14 +17,22 @@ public:
         uint32_t thread = 0;
         uint64_t revision = 0, serial = 0;
         std::array<uint32_t, 10> initialColors{};
+        float origScaleX = 1.0f;
     };
     explicit PendingTextRefresh(size_t limit = 0) : limit_(limit) {}
     bool Track(uintptr_t identity, std::string_view source, std::string_view key, uint32_t thread,
-               const std::array<uint32_t, 10>& initialColors = {}) {
+               const std::array<uint32_t, 10>& initialColors = {}, float origScaleX = 1.0f) {
         std::lock_guard lock(mutex_);
         if (limit_ && !entries_.contains(identity) && entries_.size() >= limit_) return false;
-        entries_[identity] = {std::string(source), std::string(key), thread, 0, ++serial_, initialColors};
+        entries_[identity] = {std::string(source), std::string(key), thread, 0, ++serial_, initialColors, origScaleX};
         return true;
+    }
+    void Defer(uintptr_t identity, uint64_t serial) {
+        std::lock_guard lock(mutex_);
+        const auto it = entries_.find(identity);
+        if (it != entries_.end() && it->second.serial == serial) {
+            it->second.revision = 0;
+        }
     }
     bool Forget(uintptr_t identity) {
         std::lock_guard lock(mutex_);

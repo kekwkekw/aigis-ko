@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #include "hdtrans_engine.hpp"
+#include "dictionary_version.hpp"
 
 #include <windows.h>
 
@@ -78,22 +79,6 @@ bool ResolveEnginePaths(const std::wstring& rootPath,
         *detailOut = "dicts.hdsnap not found in '" + WideToUtf8(subData) + "' or '" + WideToUtf8(base) + "'";
     }
     return false;
-}
-
-std::string ReadDictsRawVersion(const std::wstring& dataDir) {
-    const std::wstring txtPath = dataDir + L"\\dicts.txt";
-    FILE* f = nullptr;
-    if (_wfopen_s(&f, txtPath.c_str(), L"rb") != 0 || !f) {
-        return {};
-    }
-    char buf[128] = {};
-    const size_t n = std::fread(buf, 1, sizeof(buf) - 1, f);
-    std::fclose(f);
-    std::string ver(buf, n);
-    while (!ver.empty() && (ver.back() == '\r' || ver.back() == '\n' || ver.back() == ' ')) {
-        ver.pop_back();
-    }
-    return ver;
 }
 
 bool WidePathToAnsi(const std::wstring& widePath, std::string& outAnsi) {

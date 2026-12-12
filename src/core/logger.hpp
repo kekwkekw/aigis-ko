@@ -9,7 +9,7 @@ namespace aigiskr::core {
 std::wstring GetModuleDirectory(void* hmod = nullptr);
 std::string WideToUtf8(std::wstring_view w);
 std::wstring Utf8ToWide(std::string_view s);
-std::string SanitizeCommandLine(const wchar_t* cmdline);
+
 bool ComputeFileSha256Hex(const std::wstring& path, std::string& hexOut, uint64_t& sizeOut);
 
 class Logger {

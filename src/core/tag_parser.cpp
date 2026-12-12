@@ -40,6 +40,12 @@ bool IsPrintfSpecifier(char c) noexcept {
     }
 }
 
+bool IsEngineStyleTagCode(char c) noexcept {
+    // ALTextDraw::parseControlCode (0xAEEF30) handles %c[...], %r[...], %h[...], %l[...]
+    // (%s[...] is intentionally excluded so printf "%s[%d]" stays Parameter+Parameter).
+    return c == 'c' || c == 'r' || c == 'h' || c == 'l';
+}
+
 bool IsKnownEngineAngleTag(std::string_view inner) noexcept {
     // Uppercase ASCII tag names / underscores / digits like <TIME>, <ATK>, <HERO_POW>
     if (inner.empty()) {
@@ -79,7 +85,7 @@ TagKind ClassifyTag(std::string_view token) {
     if (token == "%%") {
         return TagKind::Literal;
     }
-    if (token.size() >= 4 && token.rfind("%c[", 0) == 0 && token.back() == ']') {
+    if (token.size() >= 4 && token[0] == '%' && IsEngineStyleTagCode(token[1]) && token[2] == '[' && token.back() == ']') {
         return TagKind::Style;
     }
     if (token.size() >= 3 && token.front() == '<' && token.back() == '>') {
@@ -102,8 +108,8 @@ std::vector<ProtectedTagSpan> ExtractProtectedTagSpans(std::string_view text) {
     for (size_t i = 0; i < n;) {
         const char ch = text[i];
 
-        // 1. Style color tag: %c[...]
-        if (ch == '%' && i + 2 < n && text[i + 1] == 'c' && text[i + 2] == '[') {
+        // 1. Engine style/control bracket tag: %c[...], %r[...], %h[...], %l[...]
+        if (ch == '%' && i + 2 < n && IsEngineStyleTagCode(text[i + 1]) && text[i + 2] == '[') {
             const size_t close = text.find(']', i + 3);
             if (close != std::string_view::npos) {
                 const size_t nl = text.find('\n', i + 3);
@@ -117,7 +123,13 @@ std::vector<ProtectedTagSpan> ExtractProtectedTagSpans(std::string_view text) {
         }
 
         // 2. Escaped literal percent %%
+        // Guard: if immediately followed by an engine style tag (%c[, %r[, %h[, %l[), treat the first '%'
+        // as an ordinary percent sign (e.g. "+5%%c[ffffff]") so the second '%' starts the style tag.
         if (ch == '%' && i + 1 < n && text[i + 1] == '%') {
+            if (i + 3 < n && IsEngineStyleTagCode(text[i + 2]) && text[i + 3] == '[') {
+                ++i;
+                continue;
+            }
             spans.push_back({i, 2, TagKind::Literal});
             i += 2;
             continue;
@@ -155,14 +167,20 @@ std::vector<ProtectedTagSpan> ExtractProtectedTagSpans(std::string_view text) {
             }
         }
 
-        // 4. Angle bracket tag <...> (single line, non-empty, no nested '<')
+        // 4. Angle bracket tag <...> (single line, non-empty, ASCII-only so Japanese glosses like 雷鎚<トールハンマー> translate)
         if (ch == '<') {
             const size_t close = text.find('>', i + 1);
             if (close != std::string_view::npos && close > i + 1) {
                 const std::string_view inner = text.substr(i + 1, close - i - 1);
-                if (inner.find('\n') == std::string_view::npos &&
-                    inner.find('\r') == std::string_view::npos &&
-                    inner.find('<') == std::string_view::npos) {
+                bool allAscii = true;
+                for (char ic : inner) {
+                    const unsigned char uic = static_cast<unsigned char>(ic);
+                    if (uic < 0x20u || uic > 0x7Eu || ic == '<') {
+                        allAscii = false;
+                        break;
+                    }
+                }
+                if (allAscii) {
                     const size_t len = close - i + 1;
                     spans.push_back({i, len, ClassifyTag(text.substr(i, len))});
                     i = close + 1;
@@ -171,14 +189,20 @@ std::vector<ProtectedTagSpan> ExtractProtectedTagSpans(std::string_view text) {
             }
         }
 
-        // 5. Square bracket parameter tag [...] (single line, non-empty, ASCII delimiters)
+        // 5. Square bracket parameter tag [...] (single line, non-empty, ASCII-only so Japanese prefixes like [絢爛]柳川城 translate)
         if (ch == '[') {
             const size_t close = text.find(']', i + 1);
             if (close != std::string_view::npos && close > i + 1) {
                 const std::string_view inner = text.substr(i + 1, close - i - 1);
-                if (inner.find('\n') == std::string_view::npos &&
-                    inner.find('\r') == std::string_view::npos &&
-                    inner.find('[') == std::string_view::npos) {
+                bool allAscii = true;
+                for (char ic : inner) {
+                    const unsigned char uic = static_cast<unsigned char>(ic);
+                    if (uic < 0x20u || uic > 0x7Eu || ic == '[') {
+                        allAscii = false;
+                        break;
+                    }
+                }
+                if (allAscii) {
                     const size_t len = close - i + 1;
                     spans.push_back({i, len, ClassifyTag(text.substr(i, len))});
                     i = close + 1;
@@ -301,20 +325,47 @@ TagValidationResult ValidateTagPreservation(std::string_view source, std::string
         return res;
     }
 
-    auto sortedSrc = res.sourceTags;
-    auto sortedDst = res.candidateTags;
-    std::sort(sortedSrc.begin(), sortedSrc.end());
-    std::sort(sortedDst.begin(), sortedDst.end());
-
-    if (sortedSrc == sortedDst) {
-        res.valid = true;
-        return res;
-    }
-
-    res.valid = false;
-    std::ostringstream oss;
-    oss << "tag_multiset_mismatch(src=" << sortedSrc.size() << ",dst=" << sortedDst.size() << ")";
-    res.reason = oss.str();
+    // Each control delimits a scope. Only named arguments commute within it.
+    auto signature = [](std::string_view text) {
+        std::vector<std::string> result, named, neutral;
+        bool styled = false, content = false;
+        size_t pos = 0;
+        auto finish = [&] {
+            std::sort(named.begin(), named.end());
+            result.insert(result.end(), named.begin(), named.end());
+            named.clear();
+            if (styled) result.emplace_back(content ? "filled" : "empty");
+            content = false;
+        };
+        for (const auto& span : ExtractProtectedTagSpans(text)) {
+            content |= text.substr(pos, span.offset - pos).find_first_not_of(" \r\n\t") != std::string_view::npos;
+            const auto token = text.substr(span.offset, span.length);
+            pos = span.offset + span.length;
+            if ((span.kind == TagKind::Parameter && token.front() == '[') ||
+                span.kind == TagKind::EngineControl) {
+                (styled ? named : neutral).emplace_back(token);
+                content = true;
+            } else {
+                if (span.kind == TagKind::Style ||
+                    span.kind == TagKind::UnknownTag) {
+                    finish();
+                    // Default white closes a color run. Other effects must stay scoped.
+                    if (span.kind == TagKind::Style) styled = token != "%c[ffffff]";
+                } else {
+                    content = true;
+                }
+                result.emplace_back(token);
+            }
+        }
+        content |= text.substr(pos).find_first_not_of(" \r\n\t") != std::string_view::npos;
+        finish();
+        std::sort(neutral.begin(), neutral.end());
+        result.emplace_back("neutral");
+        result.insert(result.end(), neutral.begin(), neutral.end());
+        return result;
+    };
+    res.valid = signature(source) == signature(candidate);
+    if (!res.valid) res.reason = "tag_order_or_scope_mismatch";
     return res;
 }
 

@@ -2,6 +2,7 @@
 
 #include "core/logger.hpp"
 #include "hdtrans_host/host_protocol.hpp"
+#include "hdtrans_host/dictionary_version.hpp"
 
 #include <windows.h>
 
@@ -86,6 +87,15 @@ bool ProbeHdTransEngineRoot(const std::wstring& rootPath, std::string* detailOut
 
     if (detailOut) *detailOut = "ready";
     return true;
+}
+
+std::string ProbeHdTransCacheVersion(const std::wstring& rootPath) {
+    const auto base = TrimTrailingSlashesW(rootPath);
+    if (base.empty()) return {};
+    const auto sub = base + L"\\hdtrans-data";
+    const auto& dir = FileExistsW(sub + L"\\dicts.hdsnap") ? sub : base;
+    const auto version = hdtrans_host::ReadDictsRawVersion(dir);
+    return version.empty() ? std::string() : "hdTrans/" + version;
 }
 
 HdTransSelectionResult ResolveHdTransSelection(const AutoTranslateConfig& cfg) {

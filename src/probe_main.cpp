@@ -1,3 +1,4 @@
+#include "core/auto_rebase_textures.hpp"
 #include "core/config.hpp"
 #include "core/logger.hpp"
 #include "diagnostics/d3d11_capture.hpp"
@@ -49,7 +50,6 @@ void RunProbeInit() {
              GetModuleHandleW(nullptr),
              g_selfModule);
     log.Logf("exe_size=%llu sha256=%s", static_cast<unsigned long long>(exeSize), exeSha.c_str());
-    log.Logf("cmdline=%s", aigiskr::core::SanitizeCommandLine(GetCommandLineW()).c_str());
     log.Logf("ini=%s enable_hooks=%d enable_text_hooks=%d log_text_events=%d enable_coverage=%d dedup=%d max_entries=%u capture_bb=%d",
              aigiskr::core::WideToUtf8(iniPath).c_str(),
              cfg.enableHooks ? 1 : 0,
@@ -59,6 +59,8 @@ void RunProbeInit() {
              cfg.deduplicate ? 1 : 0,
              cfg.maxCaptureEntries,
              cfg.captureBackbuffer ? 1 : 0);
+
+    log.Logf("[TEXTURE_UPDATE] %s", aigiskr::core::StartTextureWorker(gameDir).c_str());
 
     aigiskr::hooks::InstallProbeHooks(cfg);
 
@@ -76,6 +78,10 @@ void RunProbeInit() {
 }  // namespace
 
 extern "C" __declspec(dllexport) void InitializeASI() {
+    // Persistent hook callbacks and diagnostics workers have process lifetime.
+    HMODULE pinned = nullptr;
+    if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN,
+                            reinterpret_cast<LPCWSTR>(&g_selfModule), &pinned)) return;
     RunProbeInit();
 }
 
@@ -83,14 +89,6 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
     if (ul_reason_for_call == DLL_PROCESS_ATTACH) {
         g_selfModule = hModule;
         DisableThreadLibraryCalls(hModule);
-    } else if (ul_reason_for_call == DLL_PROCESS_DETACH) {
-        if (g_initialized.load()) {
-            const bool cleanUnload = (lpReserved == nullptr);
-            aigiskr::diagnostics::StopBackbufferCapture(cleanUnload);
-            aigiskr::hooks::ShutdownProbeHooks(cleanUnload);
-            aigiskr::core::Logger::Instance().Logf("=== AigisKR %s DETACH ===", AIGISKR_VERSION_STR);
-            aigiskr::core::Logger::Instance().Shutdown();
-        }
     }
     return TRUE;
 }

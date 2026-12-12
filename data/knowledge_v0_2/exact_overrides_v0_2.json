@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "knowledge_version": "aigis-v0.2",
+  "description": "Surgical exact overrides executed in KnowledgeLayer before calling hdTrans.",
+  "entries": [
+    {
+      "id": "EO-001",
+      "jp": "太上老君",
+      "ko": "태상노군",
+      "domain": "mission_quest",
+      "reason": "Deity proper name glossed as '노자의 존칭' by raw hdTrans",
+      "enabled": true
+    },
+    {
+      "id": "EO-002",
+      "jp": "くぐつ使いの技巧",
+      "ko": "인형사의 기교",
+      "domain": "wargod",
+      "reason": "Opaque class term + WarGod title",
+      "enabled": true
+    },
+    {
+      "id": "EO-003",
+      "jp": "ちびっこあーみー",
+      "ko": "치빗코 아미",
+      "domain": "wargod",
+      "reason": "WarGod katakana/hiragana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-004",
+      "jp": "ちびっこばたりおん",
+      "ko": "치빗코 바탈리온",
+      "domain": "wargod",
+      "reason": "WarGod katakana/hiragana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-005",
+      "jp": "ちびっこぶりっつくりーく",
+      "ko": "치빗코 블리츠크리그",
+      "domain": "wargod",
+      "reason": "WarGod katakana/hiragana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-006",
+      "jp": "アベンジャーズリベンジ",
+      "ko": "어벤저즈 리벤지",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-007",
+      "jp": "アルケミックメルト",
+      "ko": "알케믹 멜트",
+      "domain": "wargod",
+      "reason": "Raw hdTrans misparses katakana into '걸을 수 있는 과'",
+      "enabled": true
+    },
+    {
+      "id": "EO-008",
+      "jp": "アロースナイパーズ",
+      "ko": "애로우 스나이퍼즈",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-009",
+      "jp": "ウィッチズカース",
+      "ko": "위치즈 커스",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-010",
+      "jp": "エアロマスターアーチャー",
+      "ko": "에어로 마스터 아처",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-011",
+      "jp": "エルフィンナイト",
+      "ko": "엘핀 나이트",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-012",
+      "jp": "エンジェルスカッド",
+      "ko": "엔젤 스쿼드",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-013",
+      "jp": "エンジェルソング",
+      "ko": "엔젤 송",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-014",
+      "jp": "オールドネクロマンサー",
+      "ko": "올드 네크로맨서",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-015",
+      "jp": "クロノウィッチーズ",
+      "ko": "크로노 위치즈",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-016",
+      "jp": "ジューンブライドの花嫁",
+      "ko": "준 브라이드의 신부",
+      "domain": "wargod",
+      "reason": "Avoid redundant '6월의 신부의 신부'",
+      "enabled": true
+    },
+    {
+      "id": "EO-017",
+      "jp": "セーラーズハイウェイブ",
+      "ko": "세일러즈 하이 웨이브",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-018",
+      "jp": "ソルジャーズブレイブ",
+      "ko": "솔저즈 브레이브",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-019",
+      "jp": "ドラゴンシャーマンの祈り",
+      "ko": "드래곤 샤먼의 기도",
+      "domain": "wargod",
+      "reason": "WarGod class title",
+      "enabled": true
+    },
+    {
+      "id": "EO-020",
+      "jp": "ドルイドの祭儀",
+      "ko": "드루이드의 제의",
+      "domain": "wargod",
+      "reason": "WarGod title",
+      "enabled": true
+    },
+    {
+      "id": "EO-021",
+      "jp": "ハロウィントリッカーズ",
+      "ko": "할로윈 트리커즈",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-022",
+      "jp": "バレンタインの秘めごと",
+      "ko": "발렌타인의 비밀",
+      "domain": "wargod",
+      "reason": "Opaque idiomatic WarGod title",
+      "enabled": true
+    },
+    {
+      "id": "EO-023",
+      "jp": "バンデットメナス",
+      "ko": "산적 메너스",
+      "domain": "wargod",
+      "reason": "Raw hdTrans corrupts katakana into '번으로 와 이룬다'",
+      "enabled": true
+    },
+    {
+      "id": "EO-024",
+      "jp": "バードエアフォース",
+      "ko": "버드 에어포스",
+      "domain": "wargod",
+      "reason": "WarGod title",
+      "enabled": true
+    },
+    {
+      "id": "EO-025",
+      "jp": "パイレーツハイタイド",
+      "ko": "해적 하이 타이드",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-026",
+      "jp": "パリィングヘビーアーマー",
+      "ko": "패링 헤비 아머",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-027",
+      "jp": "ヒーラーズブレス",
+      "ko": "힐러즈 블레스",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-028",
+      "jp": "マブダチコンビ",
+      "ko": "절친 콤비",
+      "domain": "wargod",
+      "reason": "WarGod slang title",
+      "enabled": true
+    },
+    {
+      "id": "EO-029",
+      "jp": "メイジレイダー",
+      "ko": "메이지 레이더",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-030",
+      "jp": "レンジャーズハント",
+      "ko": "레인저즈 헌트",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-031",
+      "jp": "天馬騎士の騎行",
+      "ko": "천마기사의 기행",
+      "domain": "wargod",
+      "reason": "WarGod title",
+      "enabled": true
+    },
+    {
+      "id": "EO-032",
+      "jp": "疾風のドラゴンライド",
+      "ko": "질풍의 드래곤 라이드",
+      "domain": "wargod",
+      "reason": "Avoid literal '드래곤 놀이 기구'",
+      "enabled": true
+    },
+    {
+      "id": "EO-033",
+      "jp": "追撃のローグスタッブ",
+      "ko": "추격의 로그 스태브",
+      "domain": "wargod",
+      "reason": "WarGod katakana compound",
+      "enabled": true
+    },
+    {
+      "id": "EO-034",
+      "jp": "風水五行玄妙なりて",
+      "ko": "풍수오행 현묘하니",
+      "domain": "wargod",
+      "reason": "Archaic WarGod title",
+      "enabled": true
+    },
+    {
+      "id": "EO-035",
+      "jp": "神官戦士の戦祈祷",
+      "ko": "신관전사의 전기도",
+      "domain": "wargod",
+      "reason": "WarGod compound title",
+      "enabled": true
+    },
+    {
+      "id": "EO-036",
+      "jp": "政務官の職務",
+      "ko": "정무관의 직무",
+      "domain": "wargod",
+      "reason": "Avoid '세무관'",
+      "enabled": true
+    },
+    {
+      "id": "EO-037",
+      "jp": "ビショップの奇跡拝領",
+      "ko": "비숍의 기적 배령",
+      "domain": "wargod",
+      "reason": "WarGod title",
+      "enabled": true
+    },
+    {
+      "id": "EO-038",
+      "jp": "制圧砲術士",
+      "ko": "제압 포술사",
+      "domain": "wargod",
+      "reason": "WarGod title spacing",
+      "enabled": true
+    },
+    {
+      "id": "EO-039",
+      "jp": "神の加護あれ！",
+      "ko": "신의 가호가 있기를!",
+      "domain": "wargod",
+      "reason": "R3.3/R3.4 live WarGod title idiomatic failure fixed in v0.1 P0 hotfix",
+      "enabled": true
+    },
+    {
+      "id": "EO-040",
+      "jp": "東のもののふたち",
+      "ko": "동방의 무사들",
+      "domain": "wargod",
+      "reason": "R3.3/R3.4 live/blind archaic WarGod title fixed in v0.1 P0 hotfix",
+      "enabled": true
+    },
+    {
+      "id": "EO-041",
+      "jp": "受け取れないものがありました。",
+      "ko": "수령할 수 없는 항목이 있었습니다.",
+      "domain": "ui",
+      "reason": "Avoid '납득할 수 없는 것이 있었습니다.' mistranslation on present box batch claim",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "knowledge_version": "aigis-v0.3",
+  "description": "Pre-translation normalization and disambiguation rules.",
+  "rules": [
+    {
+      "id": "PR-001",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "ユニ[ \\t]*\\n[ \\t]*ット",
+      "replace": "ユニット",
+      "reason": "Heal broken UI linewrap inside ユニット",
+      "enabled": true
+    },
+    {
+      "id": "PR-002",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "ユニッ[ \\t]*\\n[ \\t]*ト",
+      "replace": "ユニット",
+      "reason": "Heal broken UI linewrap inside ユニット",
+      "enabled": true
+    },
+    {
+      "id": "PR-003",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "アビ[ \\t]*\\n[ \\t]*リティ",
+      "replace": "アビリティ",
+      "reason": "Heal broken UI linewrap inside アビリティ",
+      "enabled": true
+    },
+    {
+      "id": "PR-004",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "アビリ[ \\t]*\\n[ \\t]*ティ",
+      "replace": "アビリティ",
+      "reason": "Heal broken UI linewrap inside アビリティ",
+      "enabled": true
+    },
+    {
+      "id": "PR-005",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "ダメ[ \\t]*\\n[ \\t]*ージ",
+      "replace": "ダメージ",
+      "reason": "Heal broken UI linewrap inside ダメージ",
+      "enabled": true
+    },
+    {
+      "id": "PR-006",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "ダメー[ \\t]*\\n[ \\t]*ジ",
+      "replace": "ダメージ",
+      "reason": "Heal broken UI linewrap inside ダメージ",
+      "enabled": true
+    },
+    {
+      "id": "PR-007",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "トーク[ \\t]*\\n[ \\t]*ン",
+      "replace": "トークン",
+      "reason": "Heal broken UI linewrap inside トークン",
+      "enabled": true
+    },
+    {
+      "id": "PR-008",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "ブロ[ \\t]*\\n[ \\t]*ック",
+      "replace": "ブロック",
+      "reason": "Heal broken UI linewrap inside ブロック",
+      "enabled": true
+    },
+    {
+      "id": "PR-009",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "ブロッ[ \\t]*\\n[ \\t]*ク",
+      "replace": "ブロック",
+      "reason": "Heal broken UI linewrap inside ブロック",
+      "enabled": true
+    },
+    {
+      "id": "PR-010",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "ヒッ[ \\t]*\\n[ \\t]*ト",
+      "replace": "ヒット",
+      "reason": "Heal broken UI linewrap inside ヒット",
+      "enabled": true
+    },
+    {
+      "id": "PR-011",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "コス[ \\t]*\\n[ \\t]*ト",
+      "replace": "コスト",
+      "reason": "Heal broken UI linewrap inside コスト",
+      "enabled": true
+    },
+    {
+      "id": "PR-012",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "スキ[ \\t]*\\n[ \\t]*ル",
+      "replace": "スキル",
+      "reason": "Heal broken UI linewrap inside スキル",
+      "enabled": true
+    },
+    {
+      "id": "PR-013",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "チケ[ \\t]*\\n[ \\t]*ット",
+      "replace": "チケット",
+      "reason": "Heal broken UI linewrap inside チケット",
+      "enabled": true
+    },
+    {
+      "id": "PR-014",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "チケッ[ \\t]*\\n[ \\t]*ト",
+      "replace": "チケット",
+      "reason": "Heal broken UI linewrap inside チケット",
+      "enabled": true
+    },
+    {
+      "id": "PR-015",
+      "kind": "regex",
+      "priority": 500,
+      "pattern": "対象属[ \\t]*\\n[ \\t]*性",
+      "replace": "対象属性",
+      "reason": "Heal broken UI linewrap inside 対象属性",
+      "enabled": true
+    },
+    {
+      "id": "PR-020",
+      "kind": "literal",
+      "priority": 450,
+      "pattern": "＜",
+      "replace": "《",
+      "reason": "Shield fullwidth notice open bracket from J2K ASCII '<' conversion",
+      "enabled": true
+    },
+    {
+      "id": "PR-021",
+      "kind": "literal",
+      "priority": 450,
+      "pattern": "＞",
+      "replace": "》",
+      "reason": "Shield fullwidth notice close bracket from J2K ASCII '>' conversion",
+      "enabled": true
+    },
+    {
+      "id": "PR-022",
+      "kind": "literal",
+      "priority": 450,
+      "pattern": "［",
+      "replace": "〔",
+      "reason": "Shield fullwidth square open bracket from J2K ASCII '[' conversion",
+      "enabled": true
+    },
+    {
+      "id": "PR-023",
+      "kind": "literal",
+      "priority": 450,
+      "pattern": "］",
+      "replace": "〕",
+      "reason": "Shield fullwidth square close bracket from J2K ASCII ']' conversion",
+      "enabled": true
+    },
+    {
+      "id": "PR-030",
+      "kind": "literal",
+      "priority": 350,
+      "pattern": "とっておきの",
+      "replace": "秘蔵の",
+      "reason": "Avoid '취해 먼 바다' literalism for とっておき",
+      "enabled": true
+    },
+    {
+      "id": "PR-031",
+      "kind": "literal",
+      "priority": 345,
+      "pattern": "とっておき",
+      "replace": "秘蔵の",
+      "reason": "Avoid '취해 먼 바다' literalism for とっておき",
+      "enabled": true
+    },
+    {
+      "id": "PR-032",
+      "kind": "literal",
+      "priority": 340,
+      "pattern": "全敵",
+      "replace": "全ての敵",
+      "not_preceded_by": [
+        "完",
+        "安",
+        "万"
+      ],
+      "reason": "Prevent 全敵 -> 전적 (war record)",
+      "enabled": true
+    },
+    {
+      "id": "PR-033",
+      "kind": "literal",
+      "priority": 340,
+      "pattern": "硬直なし",
+      "replace": "硬直無し",
+      "reason": "Prevent 硬直なしで -> 경직된 해로",
+      "enabled": true
+    },
+    {
+      "id": "PR-034",
+      "kind": "literal",
+      "priority": 340,
+      "pattern": "出撃枠",
+      "replace": "出撃人数",
+      "reason": "Prevent 出撃枠 -> 출격범위",
+      "enabled": true
+    },
+    {
+      "id": "PR-035",
+      "kind": "literal",
+      "priority": 340,
+      "pattern": "撤退",
+      "replace": "退却",
+      "reason": "Normalize 撤退 -> 退却 so J2K produces 퇴각 with full Korean conjugation",
+      "enabled": true
+    },
+    {
+      "id": "PR-036",
+      "kind": "literal",
+      "priority": 335,
+      "pattern": "持ち越せません",
+      "replace": "繰り越せません",
+      "reason": "Normalize carry-over phrasing to 이월할 수 없습니다",
+      "enabled": true
+    },
+    {
+      "id": "PR-037",
+      "kind": "literal",
+      "priority": 330,
+      "pattern": "狼達",
+      "replace": "狼たち",
+      "reason": "Prevent 狼達 -> 낭들",
+      "enabled": true
+    },
+    {
+      "id": "PR-038",
+      "kind": "literal",
+      "priority": 325,
+      "pattern": "敵に攻撃を弾かれない",
+      "replace": "敵によって攻撃を弾かれない",
+      "reason": "Disambiguate passive agent from active subject",
+      "enabled": true
+    },
+    {
+      "id": "PR-039",
+      "kind": "literal",
+      "priority": 320,
+      "pattern": "吾と",
+      "replace": "私と",
+      "not_preceded_by": [
+        "東",
+        "大",
+        "真"
+      ],
+      "reason": "Prevent archaic '오와' for noble first-person 吾",
+      "enabled": true
+    },
+    {
+      "id": "PR-040",
+      "kind": "literal",
+      "priority": 320,
+      "pattern": "吾にも",
+      "replace": "私にも",
+      "not_preceded_by": [
+        "東",
+        "大",
+        "真"
+      ],
+      "reason": "Prevent archaic '오에도' for noble first-person 吾",
+      "enabled": true
+    },
+    {
+      "id": "PR-041",
+      "kind": "literal",
+      "priority": 320,
+      "pattern": "吾は",
+      "replace": "私は",
+      "not_preceded_by": [
+        "東",
+        "大",
+        "真"
+      ],
+      "reason": "Prevent archaic '오는' for noble first-person 吾",
+      "enabled": true
+    },
+    {
+      "id": "PR-042",
+      "kind": "literal",
+      "priority": 320,
+      "pattern": "吾が",
+      "replace": "私が",
+      "not_preceded_by": [
+        "東",
+        "大",
+        "真",
+        "我"
+      ],
+      "reason": "Prevent archaic '오가' for noble first-person 吾",
+      "enabled": true
+    }
+  ]
+}

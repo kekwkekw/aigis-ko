@@ -47,25 +47,6 @@ std::wstring Utf8ToWide(std::string_view s) {
     return out;
 }
 
-std::string SanitizeCommandLine(const wchar_t* cmdline) {
-    std::string utf8 = cmdline ? WideToUtf8(cmdline) : std::string();
-    const char* secretKeys[] = {
-        "/viewer_id=", "/onetime_token=", "/open_id=", "/pf_access_token=",
-        "/token=", "/access_token=", "/session="
-    };
-    for (const char* key : secretKeys) {
-        size_t pos = 0;
-        while ((pos = utf8.find(key, pos)) != std::string::npos) {
-            size_t valStart = pos + strlen(key);
-            size_t valEnd = utf8.find_first_of(" \t\r\n\"", valStart);
-            if (valEnd == std::string::npos) valEnd = utf8.size();
-            utf8.replace(valStart, valEnd - valStart, "<REDACTED>");
-            pos = valStart + 10;
-        }
-    }
-    return utf8;
-}
-
 bool ComputeFileSha256Hex(const std::wstring& path, std::string& hexOut, uint64_t& sizeOut) {
     HANDLE hFile = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
     if (hFile == INVALID_HANDLE_VALUE) return false;
@@ -118,8 +99,9 @@ bool ComputeFileSha256Hex(const std::wstring& path, std::string& hexOut, uint64_
 }
 
 Logger& Logger::Instance() {
-    static Logger instance;
-    return instance;
+    // Avoid acquiring g_logMutex during process detach. Each record is flushed on write.
+    static auto* instance = new Logger;
+    return *instance;
 }
 
 Logger::~Logger() {

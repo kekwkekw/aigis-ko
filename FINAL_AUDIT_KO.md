@@ -1,37 +1,40 @@
-# AigisKR v0.1.0 최종 배포 검수
+# AigisKR 0.1.1 최종 검수
 
-2026-11-24 재정리 (원본 기준 후보 rc.11 / 2026-11-20) / 판정: **RELEASE READY WITH DOCUMENTED DEFERRALS**.
+2026년 12월 12일 · Windows x86 · 천년전쟁 아이기스 R 5.2.0
 
-## 검수 결과
+**판정은 정식 배포 가능입니다.** 게임에서 확인한 rc.4의 번역과 이미지, 실행 코드를 유지하고 버전 0.1.1로 재빌드했습니다. 정식본 검수에는 깨끗한 설치와 실제 공개한 0.1.0에서의 업데이트를 모두 포함했습니다.
+
+## 정식본에서 확인한 항목
 
 | 항목 | 결과 |
 |---|---|
-| 번역 코어·실제 hdTrans 호스트 회귀 | 289 PASS / 0 FAIL |
-| 두 번의 독립 패키징 | binary/source ZIP·manifest·checksums 100% 동일 |
-| 설치 ZIP·대응 소스 ZIP CRC와 경로 검사 | PASS (`testzip=None`, 경로 위반 0) |
-| 설치 파일별 SHA-256 | 133/133 일치 |
-| rc.11 실행 구성 요소 보존 | ASI·Host·TT·winmm·hdTrans·번역 DB·83 DDS 등 125개 파일 바이트 동일 |
-| 신규 이미지 검수 | 20개 위치 정적 PASS, 18개 개별 표시 확인 |
-| 목표 텍스처 로딩 | 15/15 |
-| 최근 실기 주입 실패·폰트 오류·관찰 crash/hang | 0 |
-| 대응 소스 ZIP만으로 x86 전체 빌드 (`AigisKR.asi`, `AigisKR.HdTransHost.exe`, `translation_core_tests.exe`) | PASS |
-| 설치 Host 및 소스로 재빌드한 Host의 실제 번역·정상 종료 | 각각 PASS |
-| 공식 hdTrans 번들 provenance | 14개 파일 SHA 일치 |
-| 원본 EXE/게임 캐시 보존 | 3932개 해시 동일 |
-| 기존 canonical 이미지 보존 | 510개 해시 동일 |
-| 사용자 설정·번역 캐시 | 보존 |
+| 설치 ZIP | 2,975파일 경로·크기·SHA-256 및 CRC 일치 |
+| 대응 소스 ZIP | 3,382파일 CRC 통과. 번들 hdTrans 상류 소스 3,149파일 포함 |
+| Win32 빌드 | 동반 소스의 플러그인, 번역 호스트, 이미지 갱신기, 코어 시험 빌드 성공 |
+| 배포 도구와 이미지 갱신기 | 각각 7건과 27건 통과 |
+| 새 설치 | 번역 코어 및 실제 번들 호스트 395건 통과 |
+| 공개 0.1.0 덮어쓰기 | 같은 시험 395건 통과. 사용자 번역·자동 캐시·사용자 사전 표본 3개 유지 |
+| 이미지 재구축 | 입력 1,591개 검사. rc.4와 원본별 연결 결과 일치. 새로 생성할 DDS 0개 |
+| 최초 설치 후 반복 검사 | 두 설치 환경에서 각각 두 번 실행. 배포 파일 해시 변경 0건 |
+| 번역 데이터 | 일반 2,780건, 문맥별 5건, 템플릿 41건. rc.4와 데이터 해시 일치 |
 
-정식 설치 ZIP은 rc.11 검증 실행 구성 요소(125개 파일)를 바이트 단위로 그대로 유지하면서 루트 `LICENSE`(`AGPL-3.0-only`), 동기화된 문서(`README_KO.md`, `KNOWN_LIMITATIONS.md`, `RELEASE_NOTES_KO.md`, `THIRD_PARTY_NOTICES.md`, `LICENSES/hdTrans/SOURCE.txt`, BOM 제거된 `LICENSES/MinHook-BSD-2-Clause.txt`), `diagnostics.ps1`(`0.1.0` 표기)을 반영했다. 대응 소스 ZIP과 공개 저장소에는 `AigisKR.asi` 전체 소스(`CMakeLists.txt`, `src/`, `tests/`, `packaging/`, `third_party/safetyhook`, `third_party/Hooking.Patterns`), `tools/hdtrans_host/`, `docs/patches/texture_toolkit_partial_patch_r3_2.patch`, `upstream/hdTrans-0.9.5/`를 함께 포함했다.
+최종 rc.4 기준으로 플러그인·호스트·갱신기 3개 실행 파일과 갱신기 버전에 종속되는 색인, 안내 문서 3개와 설치 기록이 바뀌었습니다. 소스의 실행 코드와 기존 번역 이미지, Texture Toolkit, hdTrans 0.9.9와 아이기스 용어집 v0.3은 그대로 유지했습니다.
 
-## 보류 항목
+업데이트 시험은 [GitHub에 게시한 0.1.0](https://github.com/kekwkekw/aigis-ko/releases/tag/v0.1.0) 설치 ZIP을 사용했습니다. SHA-256은 `71cc51d2524d81343d09d7668071bd9eedbc8da94a966ad239458837a383e15e`입니다. 배포본에 포함된 기본 INI 파일은 덮어씁니다. 변경한 설정은 백업하세요.
 
-사용자 결정에 따라 잠금 전장 변형(N06/03_0662)과 별도 홈 배너(B01/03_0487)는 개별 화면 검수를 보류한다. 두 항목의 원고·텍스처 로딩·정적 통합은 확인했다. 이전의 미노출 이벤트·∞ 스킬 중단·차지 상태와 현재 프레임이 없는 03_0756도 기존 보류를 유지한다.
+## rc.4에서 실기로 확인한 항목
 
-이는 모든 게임 상태의 UI FINAL FREEZE 판정이 아니다. 명시된 지원 범위와 알려진 제한 사항을 가진 정식 배포 판정이다. 이전 후보의 negative missing-replacement 및 cold-cache 즉시 갱신 검증은 해당 구성 요소가 동일하므로 그 증거를 이어받으며, 이번 회차에서 새로 시행했다고 표기하지 않는다.
+로그인, 홈, 일일·월간 임무, 미션과 퀘스트, 유닛 상세, 신전, 상점, 일반 회상을 확인했습니다. 메뉴 순회 중 자동 번역 388건이 모두 완료됐습니다. 알바 일반 회상에서 대사 5개가 화면 재진입 없이 갱신됐고, 이후 보정한 원문 9개가 이전 캐시보다 우선하는 것도 확인했습니다. 게임 종료 후 번역 호스트와 이미지 갱신기가 종료됐습니다. 버전 재빌드 후에는 별도 게임 세션을 열지 않았습니다.
+
+## 범위와 보류 사항
+
+검수 자료 기준 1,317개 등록 위치가 모두 연결됐습니다. 배포본은 번역 이미지 1,458개, DDS 1,462개를 포함합니다. 빈 동적 틀 4곳, 겨울 로그인 원화 1곳, 내부 더미 2곳은 그대로 두어 갱신 결과에 PARTIAL이 표시됩니다. 이벤트 히스토리 11종은 검토한 영역만 바꿉니다.
+
+다음 게임 업데이트의 변경 사항과 아직 내려받지 않은 자료, 일부 로그인 보너스·잠금 전장·특수 스킬·이벤트 화면, 장시간 연속 실행, 다른 해상도는 미확인입니다. [제한 사항](KNOWN_LIMITATIONS.md)을 참고하세요.
 
 ## 배포 파일
 
-- `AigisKR-0.1.0.zip`: 126,214,929 bytes / SHA-256 `71cc51d2524d81343d09d7668071bd9eedbc8da94a966ad239458837a383e15e`
-- `AigisKR-0.1.0-sources.zip`: 30,959,557 bytes / SHA-256 `7d4eee1cd68c5503a24b8dc658abcd18da5c9c48f468195ebfaa872af3f66006`
+- 설치용 `AigisKR-0.1.1.zip` · 633,437,337바이트 · SHA-256 `7046e87dd715ed335bbef552466b0bd8fe00db85978600ae1987bd0263d49d15`
+- 대응 소스 `AigisKR-0.1.1-sources.zip` · 32,481,731바이트 · SHA-256 `402424a121d871225704520992f0fa32fb74e5eece91d7d039ff23ba3389faaf`
 
-파일별 명세는 `RELEASE_MANIFEST.json`, 전체 체크섬은 `SHA256SUMS.txt`를 참조한다. 사용자 EXE·게임 캐시·DMM 인증 정보·개인 로그·스크린샷은 정식 ZIP이나 공개 저장소에 포함하지 않는다.
+[설치 안내](README_KO.md) · [설치 파일 명세](RELEASE_MANIFEST.json) · [빌드 입력](release.lock.json) · [체크섬](SHA256SUMS.txt)
